@@ -16,7 +16,7 @@ Texts under `Docs/Gamers/` become the help and device pages. `Docs/maintainers/A
 ## Add an illustration
 
 1. Reuse an existing texture by linking to its relative path in the mod. Put a new illustration in `assets/<medium>/<subject>/` here. Keep new subject folders as specific as the collection needs. Record image credits and identify studies and historical reproductions in the article.
-2. Commit the new artwork before linking to it. In the mod Markdown, link to the promo file under `https://github.com/umanamente/umanamente.github.io/blob/<full-commit>/assets/<path>`. Append `?raw=true` to the inline image URL. Use the plain file URL as its full-size link.
+2. Commit the new artwork before linking to it. In the mod Markdown, link to the promo file under `https://github.com/umanamente/rfe/blob/<full-commit>/assets/<path>`. Append `?raw=true` to the inline image URL. Use the plain file URL as its full-size link.
 3. Commit the Markdown in the mod and refresh the promo revision. The importer reads pinned assets directly from Git, including older versions of updated files. Pictures are converted to WebP with a width of up to 1,600 pixels, and a picture that links to a film becomes a player. The originals stay here. Only referenced media are exported. A missing revision or file fails the import.
 
 ## Check the result

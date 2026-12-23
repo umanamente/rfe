@@ -1,7 +1,7 @@
 {
   "name": "RimFactory Evolved",
   "site": "https://umanamente.github.io",
-  "base": "",
+  "base": "/rfe",
   "locales": {
     "root": {
       "label": "English",
@@ -9,7 +9,7 @@
     }
   },
   "mediaRepositories": [
-    "https://github.com/umanamente/umanamente.github.io",
+    "https://github.com/umanamente/rfe",
     "https://github.com/umanamente/rimfactory-evolved-promo"
   ],
   "mod": {

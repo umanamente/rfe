@@ -12,9 +12,9 @@ npm ci
 npm run build
 ```
 
-The result goes to `website/public/steam/<language>/<plate>.svg` with a PNG copy beside it. Both are committed, so the site publishes them as they are, for example `<site>/steam/russian/save.svg`.
+The result goes to `website/public/s/<code>/<plate>.svg` with a PNG copy beside it. Both are committed, so the site publishes them as they are, for example `https://umanamente.github.io/rfe/s/ru/save.svg`. A Steam description holds 8000 bytes at most and links to about 25 pictures, so the addresses are short. The list `folders` in `plates.mjs` gives the code of each language.
 
-The banner `website/public/steam/banner.jpg` and the animations in `website/public/steam/devices/` have no captions and serve every language. The description names the devices in text below each animation, from left to right.
+The banner `website/public/s/banner.jpg` and the animations in `website/public/s/d/` have no captions and serve every language. The description names the devices in text below each animation, from left to right.
 
 **Keep the file names.** Workshop descriptions link to these addresses. After a change of the site address, replace the links in every description.
 

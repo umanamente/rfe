@@ -1,6 +1,6 @@
 # Publishing
 
-GitHub Pages serves <https://umanamente.github.io/> from this repository. The first version went out on 23 December 2026. Every change in `main` is published after the check.
+GitHub Pages serves <https://umanamente.github.io/rfe/> from this repository. The first version went out on 23 December 2026. Every change in `main` is published after the check.
 
 | Workflow | Starts | Does |
 |---|---|---|
@@ -30,7 +30,7 @@ These steps are done. They are needed only after publishing was stopped. `indexe
 
 1. Make this repository public, or use a paid plan that allows Pages for private repositories.
 2. In Settings → Pages choose **GitHub Actions** as the source.
-3. Set `indexed` to `true` in [site.json](../config/site.json) if search engines may list the site. The address is `https://umanamente.github.io/`. GitHub serves it only from a repository named `umanamente.github.io`.
+3. Set `indexed` to `true` in [site.json](../config/site.json) if search engines may list the site. The address is `https://umanamente.github.io/rfe/`: GitHub takes the folder from the name of this repository, `rfe`, and `base` in site.json must match it.
 4. In Settings → Secrets and variables → Actions add the variable `PUBLISH_SITE` with the value `true`.
 5. If the mod is public too, [remove the key](#while-the-mod-is-private).
 6. Run **Publish the site**.

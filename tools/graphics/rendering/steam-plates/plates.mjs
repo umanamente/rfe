@@ -4,7 +4,7 @@
  *   npm ci && npm run build              all languages
  *   npm run build -- russian german      selected languages
  *
- * Texts come from publications/steam-workshop/plates/texts.json. The files go to website/public/steam/<language>/,
+ * Texts come from publications/steam-workshop/plates/texts.json. The files go to website/public/s/<code>/,
  * so their addresses stay the same after every build. Text becomes outlines: an SVG inside <img> cannot load fonts.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -17,7 +17,10 @@ import sharp from 'sharp';
 const here = dirname(fileURLToPath(import.meta.url)), root = resolve(here, '../../../..');
 const texts = JSON.parse(readFileSync(join(root, 'publications/steam-workshop/plates/texts.json'), 'utf8'));
 const lettering = JSON.parse(readFileSync(join(here, 'lettering.json'), 'utf8'));
-const output = join(root, 'website/public/steam');
+const output = join(root, 'website/public/s');
+
+// Steam limits a description to 8000 bytes, and every link counts. That is why the folders have short names.
+const folders = { english: 'en', russian: 'ru', ukrainian: 'uk', schinese: 'zh', tchinese: 'tw', koreana: 'ko', brazilian: 'br', italian: 'it', finnish: 'fi', french: 'fr', german: 'de', spanish: 'es', latam: 'mx', czech: 'cs', danish: 'da', dutch: 'nl', greek: 'el', hungarian: 'hu', japanese: 'ja', norwegian: 'no', polish: 'pl', portuguese: 'pt', romanian: 'ro', swedish: 'sv', turkish: 'tr', vietnamese: 'vi' };
 
 const color = { ink: '#101B20', dark: '#0C171C', panel: '#1D2D35', amber: '#FFBD38', light: '#FFE58D', rust: '#BC7021', white: '#F4F7F7', steel: '#8FA5AB', mint: '#36D6C3', green: '#7BD84A', red: '#E5484D' };
 const n = value => +value.toFixed(2);
@@ -189,7 +192,8 @@ function languagePlate([title, details], language, face, supported) {
 const chosen = process.argv.slice(2);
 for (const language of chosen) if (!texts[language]) throw new Error(`Unknown language "${language}". Known: ${Object.keys(texts).join(', ')}`);
 for (const language of chosen.length ? chosen : Object.keys(texts)) {
-  const folder = join(output, language), face = styles(language);
+  if (!folders[language]) throw new Error(`${language} has no short folder name`);
+  const folder = join(output, folders[language]), face = styles(language);
   // The English page needs no plate about its language.
   // A language that the mod does not speak yet has only the plates that texts.json gives it.
   const { supported = true, ...own } = texts[language];
