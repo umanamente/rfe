@@ -1,6 +1,6 @@
 # Publishing
 
-GitHub Pages serves the site from this repository. **Publishing is off** until the owner turns it on.
+GitHub Pages serves <https://umanamente.github.io/> from this repository. The first version went out on 23 December 2026. Every change in `main` is published after the check.
 
 | Workflow | Starts | Does |
 |---|---|---|
@@ -24,7 +24,9 @@ The workflows need to read the mod. Create an SSH key pair, add the public half 
 
 Until then every run after the opening shows a warning about it.
 
-## Turn publishing on
+## Turn publishing on again
+
+These steps are done. They are needed only after publishing was stopped. `indexed` is still `false`, so search engines do not list the site.
 
 1. Make this repository public, or use a paid plan that allows Pages for private repositories.
 2. In Settings → Pages choose **GitHub Actions** as the source.
