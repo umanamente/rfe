@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="128" height="128" viewBox="0 0 100 100" fill="none"
+     stroke-linejoin="round" stroke-linecap="round">
+  <title>Yellow directional sign</title>
+  <defs>
+    <path id="sign" d="M12 19H33L56 50L33 81H12L35 50Z M47 19H68L91 50L68 81H47L70 50Z"/>
+  </defs>
+  <use xlink:href="#sign" stroke="#10181C" stroke-width="9"/>
+  <use xlink:href="#sign" stroke="#F8DC92" stroke-width="1.6" fill="#FEC43C" fill-rule="evenodd"/>
+</svg>

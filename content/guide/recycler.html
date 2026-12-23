@@ -1,0 +1,57 @@
+<header>
+  <h1>Smart recycler</h1>
+  <p class="lead">It takes weapons, clothing and dead mechanoids apart and gives back a part of the materials.</p>
+  <img src="live/devices/PRF_Recycler.webp" alt="">
+</header>
+
+<controls>
+  <div class="seg" data-name="load" role="group" aria-label="What the belt brings"><button data-v="0">Everything</button><button data-v="1"><img src="live/textures/Site/Items/Weapon.webp" alt="">Weapons</button><button data-v="2"><img src="live/textures/Site/Items/Apparel.webp" alt="">Clothes</button><button data-v="3"><img src="live/textures/Site/Items/Stone.webp" alt="">Stone chunks</button></div>
+  <label class="sw"><input id="recycler-feed" type="checkbox"><i></i>Supply</label>
+  <label class="sw"><input id="recycler-power" type="checkbox"><i></i>Power</label>
+</controls>
+
+<hint>The first recycler has a bill for weapons, the second for clothes and the third for stone chunks. The work goes three times faster here than in the game.</hint>
+
+<article>
+  <h2>What it can take apart</h2>
+  <div class="wide"><table class="spec">
+    <thead><tr><th></th><th>Weapon or clothing</th><th>Dead mechanoid</th><th>Stone chunk</th><th>Anything else</th></tr></thead>
+    <tbody>
+      <tr><th>What you get</th><td>about a quarter of the materials</td><td>the same as at a machining table</td><td>nothing</td><td>nothing</td></tr>
+      <tr><th>Work</th><td>{{PRF_Recycle_Weapon.recipeWork}}</td><td>as in the game’s bill</td><td>{{PRF_Destroy_Chunks.recipeWork}}</td><td>{{PRF_Destroy_Anything.recipeWork}}</td></tr>
+    </tbody>
+  </table></div>
+
+  <p class="note">Components are lost when an item is taken apart. Only simple materials such as steel, cloth and leather come back.</p>
+
+  <h2>How to build it</h2>
+  <div class="wide"><table class="spec">
+    <thead><tr><th></th><th>Smart recycler</th></tr></thead>
+    <tbody>
+      <tr><th>Size</th><td>{{PRF_Recycler.size}}</td></tr>
+      <tr><th>Steel</th><td>{{PRF_Recycler.steel}}</td></tr>
+      <tr><th>Components</th><td>{{PRF_Recycler.components}}</td></tr>
+      <tr><th>Machine frame</th><td>{{PRF_Recycler.frame}}</td></tr>
+      <tr><th>Basic AI chip</th><td>{{PRF_Recycler.basicChips}}</td></tr>
+      <tr><th>Robotic arms</th><td>{{PRF_Recycler.arms}}</td></tr>
+      <tr><th>Power</th><td>{{PRF_Recycler.power}}</td></tr>
+      <tr><th>Research</th><td>{{PRF_Recycler.research}}</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Set it up</h2>
+  <ol class="steps">
+    <li><b>Limit the bill.</b> Set the quality and the hit points it may take. A bill for tattered clothes keeps the good ones safe.</li>
+    <li><b>Bring the items.</b> Put them on the cells around the machine. A belt, a stockpile or an advanced I/O port will do. <button class="try" data-do="load=1;feed=1;power=1">Send only weapons</button></li>
+    <li><b>Choose the output cell.</b> The yellow cell can lie on a belt that leads to storage.</li>
+    <li><b>Color the rotors.</b> The rotor lights show from afar what the machine is doing. Choose amber, ice, red or no light for work, waiting and a breakdown. <button class="try" data-do="feed=0;power=1">Let them wait</button></li>
+  </ol>
+
+  <h2>If something goes wrong</h2>
+  <dl class="faults">
+    <div><dt>Useful equipment was destroyed</dt><dd>Limit quality, hit points and item kinds in the bill.</dd></div>
+    <div><dt>“Destroy anything” took something good</dt><dd>That bill works fast and gives nothing back. Set its filter before you turn it on.</dd></div>
+    <div><dt>The recycler does not take an item</dt><dd>Check the bill filter and whether the item is forbidden. <button class="try" data-do="load=3;feed=1;power=1">Send stone</button></dd></div>
+    <div><dt>It stopped with a finished item</dt><dd>The output cell is occupied.</dd></div>
+  </dl>
+</article>

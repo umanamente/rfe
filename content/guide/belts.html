@@ -1,0 +1,52 @@
+<header>
+  <h1>Conveyors</h1>
+  <p class="lead">Belts, turntables and tunnels carry stacks between machines and stockpiles. You can lay your own line right on this page.</p>
+  <img src="live/devices/PRF_Conveyor_Splitter_I.webp" alt="">
+</header>
+
+<controls>
+  <div class="seg tools" data-name="tool" role="group" aria-label="Tool"><button data-v="belt1"><img src="live/devices/PRF_Conveyor_Simple_I.webp" alt="">Belt</button><button data-v="belt2"><img src="live/devices/PRF_Conveyor_Simple_II.webp" alt="">Fast</button><button data-v="belt3"><img src="live/devices/PRF_Conveyor_Simple_III.webp" alt="">Express</button><button data-v="table"><img src="live/devices/PRF_Conveyor_Splitter_I.webp" alt="">Turntable</button><button data-v="erase">Eraser</button></div>
+  <div class="adds"><span>Drop an item</span><button data-item="0" aria-label="Steel" title="Steel"><img src="live/textures/Site/Items/Steel.webp" alt=""></button><button data-item="1" aria-label="Wood" title="Wood"><img src="live/textures/Site/Items/Wood.webp" alt=""></button><button data-item="2" aria-label="Cloth" title="Cloth"><img src="live/textures/Site/Items/Cloth.webp" alt=""></button></div>
+  <label class="sw"><input id="belts-sort" type="checkbox"><i></i>Turntable filters</label>
+  <label class="sw"><input id="belts-haul" type="checkbox"><i></i>Empty the stockpiles</label>
+  <label class="sw"><input id="belts-tunnels" type="checkbox"><i></i>Show tunnels</label>
+  <label class="sw"><input id="belts-power" type="checkbox"><i></i>Power</label>
+  <button class="plain reset">Reset the line</button>
+</controls>
+
+<hint>Drag across the floor with a mouse or a finger to lay a belt. Go back along the line to shorten it.</hint>
+
+<article>
+  <h2>Belt speeds</h2>
+  <table class="spec speeds">
+    <thead><tr><th></th><th>Speed</th><th>Steel</th><th>Research</th></tr></thead>
+    <tbody>
+      <tr><th><img src="live/devices/PRF_Conveyor_Simple_I.webp" alt="">Conveyor belt</th><td>{{PRF_Conveyor_Simple_I.beltSpeed}} cells per second</td><td>{{PRF_Conveyor_Simple_I.steel}}</td><td>{{PRF_Conveyor_Simple_I.research}}</td></tr>
+      <tr><th><img src="live/devices/PRF_Conveyor_Simple_II.webp" alt="">Fast conveyor belt</th><td>{{PRF_Conveyor_Simple_II.beltSpeed}} cells per second</td><td>{{PRF_Conveyor_Simple_II.steel}}</td><td>{{PRF_Conveyor_Simple_II.research}}</td></tr>
+      <tr><th><img src="live/devices/PRF_Conveyor_Simple_III.webp" alt="">Express conveyor belt</th><td>{{PRF_Conveyor_Simple_III.beltSpeed}} cells per second</td><td>{{PRF_Conveyor_Simple_III.steel}}</td><td>{{PRF_Conveyor_Simple_III.research}}</td></tr>
+    </tbody>
+  </table>
+
+  <p class="note">One cell carries one stack and uses {{PRF_Conveyor_Simple_I.power}}. Belts of different speeds connect to each other.</p>
+
+  <h2>What a line is made of</h2>
+  <div class="models">
+    <figure><img src="live/devices/PRF_Conveyor_Splitter_I.webp" alt="Conveyor turntable"><figcaption><b>Conveyor turntable</b><span>Merges belts and shares cargo between outputs. Every output has its own filter and priority, and equal outputs take turns.</span><button class="try" data-do="sort=0">Share evenly</button></figcaption></figure>
+    <figure><img src="live/devices/PRF_Conveyor_Connector_To_UG.webp" alt="Tunnel"><figcaption><b>Tunnel</b><span>An entrance, an underground belt and an exit. It passes under walls, machines and other belts at express speed.</span><button class="try" data-do="tunnels=1">Look under the floor</button></figcaption></figure>
+    <figure><img src="live/devices/PRF_Conveyor_Wall_I.webp" alt="Wall belt"><figcaption><b>Wall belt</b><span>Goes into a finished wall and keeps the rooms sealed, so it suits a freezer. It takes the speed of the fastest belt next to it.</span></figcaption></figure>
+  </div>
+
+  <h2>Lay a line</h2>
+  <ol class="steps">
+    <li><b>Drag from the start to the end.</b> The arrow shows the direction, and corners form by themselves. <button class="try" data-do="tool=belt3">Take the express belt</button></li>
+    <li><b>End the line at a stockpile.</b> The last belt puts cargo on the floor or into the storage in front of it.</li>
+    <li><b>Give it power.</b> Surface belts pass power to each other. Without it the cargo ends up on the floor. <button class="try" data-do="power=0">Cut the power</button></li>
+  </ol>
+
+  <h2>If something goes wrong</h2>
+  <dl class="faults">
+    <div><dt>Cargo waits at the end of the line</dt><dd>The stockpile is full or does not accept the item. The belt goes on by itself once there is room. <button class="try" data-do="haul=0;power=1">Fill the stockpiles</button></dd></div>
+    <div><dt>An item stays on the turntable</dt><dd>No filter lets it through. Leave one low-priority output for everything else.</dd></div>
+    <div><dt>Belts do not connect</dt><dd>They point at each other. Turn one around.</dd></div>
+  </dl>
+</article>

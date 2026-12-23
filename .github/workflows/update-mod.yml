@@ -1,0 +1,66 @@
+name: Follow the releases of the mod
+
+# Once a day: a new release of the mod is built and checked, then written to config/site.json and handed to "Publish the site".
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-mod
+  cancel-in-progress: false
+
+jobs:
+  find:
+    # The daily run starts together with publishing.
+    if: github.event_name != 'schedule' || vars.PUBLISH_SITE == 'true'
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.find.outputs.tag }}
+      revision: ${{ steps.find.outputs.revision }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: main, persist-credentials: false }
+      - uses: actions/checkout@v7
+        with:
+          repository: umanamente/rimfactory-evolved
+          path: mod
+          ssh-key: ${{ secrets.MOD_READ_KEY }}
+          sparse-checkout: LICENSE
+      - id: find
+        run: git -C mod ls-remote --tags origin | node tools/publishing/release.mjs find >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: find
+    if: needs.find.outputs.tag != ''
+    uses: ./.github/workflows/check.yml
+    with:
+      tag: ${{ needs.find.outputs.tag }}
+      revision: ${{ needs.find.outputs.revision }}
+    secrets:
+      MOD_READ_KEY: ${{ secrets.MOD_READ_KEY }}
+
+  record:
+    needs: [find, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    env:
+      TAG: ${{ needs.find.outputs.tag }}
+      REVISION: ${{ needs.find.outputs.revision }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: main }
+      - run: |
+          node tools/publishing/release.mjs set "$TAG" "$REVISION"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Follow the mod to $TAG" config/site.json
+          git push
+      # A push with this token does not start other workflows, so the publishing one is started here.
+      - run: gh workflow run publish.yml --ref main

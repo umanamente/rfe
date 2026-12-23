@@ -1,0 +1,58 @@
+<header>
+  <h1>Fish farms</h1>
+  <p class="lead">Big tanks that raise fish from bills. They need fish food and power, but no lake, sea or fisher.</p>
+  <img src="live/devices/PRF_T1_Aquaculture.webp" alt="">
+</header>
+
+<controls>
+  <div class="seg" data-name="look" role="group" aria-label="Camera"><button data-v="0">Near</button><button data-v="1">As in the game</button></div>
+  <label class="sw"><input id="fish-feed" type="checkbox"><i></i>Bring fish food</label>
+  <label class="sw"><input id="fish-take" type="checkbox"><i></i>Take the fish away</label>
+  <label class="sw"><input id="fish-power" type="checkbox"><i></i>Power</label>
+</controls>
+
+<hint>Fish food travels past both tanks on the front belt. The fish leave on the belt behind them.</hint>
+
+<article>
+  <h2>Two kinds of water</h2>
+  <div class="models">
+    <figure><img src="live/devices/PRF_T1_Aquaculture.webp" alt="Freshwater fish farm"><figcaption><b>Freshwater fish farm</b><span>Turns {{PRF_FreshwaterFish.uses:PRF_FishFood}} fish food into one catch of freshwater fish. It takes about 50 seconds.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_T2_Aquaculture.webp" alt="Saltwater fish farm"><figcaption><b>Saltwater fish farm</b><span>Raises sea fish, which take more food and more work. The machine itself is half again as fast.</span></figcaption></figure>
+  </div>
+
+  <div class="wide"><table class="spec">
+    <thead><tr><th></th><th>Freshwater</th><th>Saltwater</th></tr></thead>
+    <tbody>
+      <tr><th>Fish food for a catch</th><td>{{PRF_FreshwaterFish.uses:PRF_FishFood}}</td><td>{{PRF_OceanwaterFish.uses:PRF_FishFood}}</td></tr>
+      <tr><th>Work for a catch</th><td>{{PRF_FreshwaterFish.recipeWork}}</td><td>{{PRF_OceanwaterFish.recipeWork}}</td></tr>
+      <tr><th>Machine speed</th><td>{{PRF_T1_Aquaculture.speed|percent}}</td><td>{{PRF_T2_Aquaculture.speed|percent}}</td></tr>
+      <tr><th>Size</th><td>{{PRF_T1_Aquaculture.size}}</td><td>{{PRF_T2_Aquaculture.size}}</td></tr>
+      <tr><th>Power</th><td>{{PRF_T1_Aquaculture.power}}</td><td>{{PRF_T2_Aquaculture.power}}</td></tr>
+      <tr><th>Steel</th><td>{{PRF_T1_Aquaculture.steel}}</td><td>{{PRF_T2_Aquaculture.steel}}</td></tr>
+      <tr><th>Plasteel</th><td>{{PRF_T1_Aquaculture.plasteel}}</td><td>{{PRF_T2_Aquaculture.plasteel}}</td></tr>
+      <tr><th>Components</th><td>{{PRF_T1_Aquaculture.components}}</td><td>{{PRF_T2_Aquaculture.components}}</td></tr>
+      <tr><th>Advanced components</th><td>{{PRF_T1_Aquaculture.advanced}}</td><td>{{PRF_T2_Aquaculture.advanced}}</td></tr>
+      <tr><th>Research</th><td>{{PRF_T1_Aquaculture.research}}</td><td>{{PRF_T2_Aquaculture.research}}</td></tr>
+    </tbody>
+  </table></div>
+
+  <p>Both also take an advanced machine frame, {{PRF_T1_Aquaculture.arms|word}} robotic arms and an advanced AI core.</p>
+
+  <p class="note">The farms appear only together with Odyssey or a fishing mod: Vanilla Fishing Expanded, Fishing Nets, [RF] Fishing, FishIndustry or Thanks For All The Fish. That expansion or mod also decides which fish you can catch.</p>
+
+  <h2>Set it up</h2>
+  <ol class="steps">
+    <li><b>Make fish food.</b> A butcher table turns raw meat and plants into {{Make_PRF_FishFood.makes}} portions at a time.</li>
+    <li><b>Bring it to the tank.</b> The farm takes food from the cells around it. A belt or a stockpile next to the tank will do. <button class="try" data-do="look=0;feed=1;power=1">Start the food belt</button></li>
+    <li><b>Add a bill.</b> <b>Do until you have X</b> keeps a steady supply without filling the freezer.</li>
+    <li><b>Choose the output.</b> Use <b>Output</b> to pick the cell where the fish appear. <button class="try" data-do="look=0;take=1">Clear the output belt</button></li>
+  </ol>
+
+  <h2>If something goes wrong</h2>
+  <dl class="faults">
+    <div><dt>The tank waits for food</dt><dd>No food within reach, or the bill does not allow it. <button class="try" data-do="look=0;feed=0">Stop the food</button></dd></div>
+    <div><dt>The tank stopped after a catch</dt><dd>The output cell is full. The fish stay inside until there is room. <button class="try" data-do="look=0;take=0">Block the output</button></dd></div>
+    <div><dt>The water went dark</dt><dd>There is no power, or the machine broke down. Progress is kept. <button class="try" data-do="power=0">Cut the power</button></dd></div>
+    <div><dt>The farms are not in the menu</dt><dd>You need Odyssey or one of the fishing mods.</dd></div>
+  </dl>
+</article>

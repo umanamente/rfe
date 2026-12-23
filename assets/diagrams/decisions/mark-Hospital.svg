@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="128" height="128" viewBox="0 0 100 100" fill="none"
+     stroke-linejoin="round" stroke-linecap="round">
+  <title>Medicine</title>
+  <defs>
+    <path id="sign" d="M37 14H63V37H86V63H63V86H37V63H14V37H37Z"/>
+  </defs>
+  <use xlink:href="#sign" stroke="#10181C" stroke-width="9"/>
+  <use xlink:href="#sign" stroke="#9FF5DD" stroke-width="1.6" fill="#5FF0C3" fill-rule="evenodd"/>
+</svg>

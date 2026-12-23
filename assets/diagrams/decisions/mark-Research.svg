@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="128" height="128" viewBox="0 0 100 100" fill="none"
+     stroke-linejoin="round" stroke-linecap="round">
+  <title>Research</title>
+  <defs>
+    <path id="sign" d="M34 14H66V24H61V39L84 74Q87 84 76 84H24Q13 84 16 74L39 39V24H34Z M48 24V42L38 57H62L52 42V24Z"/>
+  </defs>
+  <use xlink:href="#sign" stroke="#10181C" stroke-width="9"/>
+  <use xlink:href="#sign" stroke="#C0E0FF" stroke-width="1.6" fill="#9ACBFF" fill-rule="evenodd"/>
+</svg>

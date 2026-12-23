@@ -1,0 +1,52 @@
+<header>
+  <h1>Refueling machine</h1>
+  <p class="lead">The fueling dispenser is a small pump that keeps a generator, a furnace or a mortar filled. Nobody has to carry logs in the night.</p>
+  <img src="live/devices/PRF_FuelingMachine.webp" alt="">
+</header>
+
+<controls>
+  <label class="range">Fill up to <output></output><input id="fuel-level" type="range" min="10" max="30" step="5"></label>
+  <label class="sw"><input id="fuel-wood" type="checkbox"><i></i>Logs</label>
+  <label class="sw"><input id="fuel-chem" type="checkbox"><i></i>Chemfuel</label>
+  <label class="sw"><input id="fuel-shell" type="checkbox"><i></i>Shells</label>
+  <label class="sw"><input id="fuel-power" type="checkbox"><i></i>Power</label>
+</controls>
+
+<hint>Click a generator to empty its tank. The next dispenser check fills it again.</hint>
+
+<article>
+  <p>All goods come on one belt here. Each dispenser takes only what its building can burn or shoot, and lets the rest go by. The bars show the fuel, and at the mortars the time to the next shot.</p>
+
+  <div class="wide"><table class="spec">
+    <thead><tr><th></th><th>Fueling dispenser</th></tr></thead>
+    <tbody>
+      <tr><th>Size</th><td>{{PRF_FuelingMachine.size}}</td></tr>
+      <tr><th>Power</th><td>{{PRF_FuelingMachine.power}}</td></tr>
+      <tr><th>Works</th><td>about every 4 seconds</td></tr>
+      <tr><th>Steel</th><td>{{PRF_FuelingMachine.steel}}</td></tr>
+      <tr><th>Components</th><td>{{PRF_FuelingMachine.components}}</td></tr>
+      <tr><th>Small machine frame</th><td>{{PRF_FuelingMachine.smallFrames}}</td></tr>
+      <tr><th>Robotic arm</th><td>{{PRF_FuelingMachine.arms}}</td></tr>
+      <tr><th>Construction skill</th><td>{{PRF_FuelingMachine.build}}</td></tr>
+      <tr><th>Research</th><td>{{PRF_FuelingMachine.research}}</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Set it up</h2>
+  <ol class="steps">
+    <li><b>Place it next to the building.</b> Turn it so that the yellow cell lies on the building that needs fuel. One dispenser serves one building.</li>
+    <li><b>Bring the fuel.</b> It takes fuel from all eight cells around it, from the floor, a shelf or a belt. An advanced I/O port works too.</li>
+    <li><b>Set the level.</b> The dispenser has no settings. It fills up to the target fuel level of the building. <button class="try" data-do="level=10">Fill only to 10</button></li>
+    <li><b>Load your mortars.</b> It puts in a shell whenever the barrel is empty. <button class="try" data-do="wood=0;chem=0;shell=1;power=1">Only shells</button></li>
+  </ol>
+
+  <p class="note">Belts can carry several fuels at once. Send the end of the belt into storage, so that no goods block it.</p>
+
+  <h2>If something goes wrong</h2>
+  <dl class="faults">
+    <div><dt>The building gets no fuel</dt><dd>Check that the yellow cell lies on it, and that the right fuel is near the dispenser. <button class="try" data-do="wood=0">Stop the logs</button></dd></div>
+    <div><dt>Fuel lies there but stays</dt><dd>It is forbidden, or a colonist has reserved it.</dd></div>
+    <div><dt>The tank is never full</dt><dd>The target fuel level is set lower. Change it on the building. <button class="try" data-do="level=30;wood=1;chem=1;power=1">Fill up to 30</button></dd></div>
+    <div><dt>All dispensers stand still</dt><dd>They need a little power. Keep a battery for the restart, because an empty generator cannot start its own dispenser. <button class="try" data-do="power=0">Cut the power</button></dd></div>
+  </dl>
+</article>

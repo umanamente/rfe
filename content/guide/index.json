@@ -1,0 +1,48 @@
+[
+  { "name": "Logistics", "articles": [
+    {"id": "belts", "title": "Conveyors", "devices": 10},
+    {"id": "pullers", "title": "Transfer arms", "devices": 5},
+    {"id": "wagons", "title": "Wagons", "devices": 4},
+    {"id": "hopper", "title": "Smart hopper", "devices": 1}
+  ] },
+  { "name": "Production", "articles": [
+    {"id": "workbenches", "title": "S.A.L. machines", "devices": 9},
+    {"id": "assemblers", "title": "Assemblers", "devices": 6},
+    {"id": "parts", "title": "Basic assembler", "devices": 1},
+    {"id": "furnaces", "title": "Furnaces", "devices": 4},
+    {"id": "recycler", "title": "Smart recycler", "devices": 1},
+    {"id": "refinery", "title": "Metal refinery", "devices": 1},
+    {"id": "art", "title": "Art machine", "devices": 1},
+    {"id": "fuel", "title": "Refueling machine", "devices": 1}
+  ] },
+  { "name": "Animals", "articles": [
+    {"id": "slaughter", "title": "Slaughterhouses", "devices": 2},
+    {"id": "harvest", "title": "Shearing and milking", "devices": 4},
+    {"id": "fish", "title": "Fish farms", "devices": 2}
+  ] },
+  { "name": "Fields and food", "articles": [
+    {"id": "cultivators", "title": "Cultivators", "devices": 7},
+    {"id": "sprinklers", "title": "Sprinklers", "devices": 2},
+    {"id": "kitchen", "title": "Auto-cookers", "devices": 3},
+    {"id": "brewery", "title": "Butchering and brewing", "devices": 3}
+  ] },
+  { "name": "Storage", "articles": [
+    {"id": "crates", "title": "Crates and chutes", "devices": 5},
+    {"id": "ports", "title": "Ports and storage", "devices": 7}
+  ] },
+  { "name": "Mining and drones", "articles": [
+    {"id": "drills", "title": "Mines and drills", "devices": 5},
+    {"id": "drones", "title": "Drone stations", "devices": 4}
+  ] },
+  { "name": "Power and science", "articles": [
+    {"id": "batteries", "title": "Batteries", "devices": 4},
+    {"id": "breakers", "title": "Safety devices", "devices": 2},
+    {"id": "research", "title": "Research terminal", "devices": 1}
+  ] },
+  { "name": "Furnishing", "articles": [
+    {"id": "lighting", "title": "Lighting", "devices": 4},
+    {"id": "floors", "title": "Industrial floors", "devices": 6},
+    {"id": "signs", "title": "Floor signs", "devices": 21},
+    {"id": "steles", "title": "Steles", "devices": 3}
+  ] }
+]

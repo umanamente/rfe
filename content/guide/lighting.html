@@ -1,0 +1,59 @@
+<header>
+  <h1>Lighting</h1>
+  <p class="lead">Four lamps of the mod light workshops, corridors, greenhouses and roads. Two of them sit inside walls and take no floor space.</p>
+  <img src="live/devices/PRF_IndustrialLamp.webp" alt="">
+</header>
+
+<controls>
+  <label class="range">Time of day <output></output><input id="lighting-hour" type="range" min="0" max="23.5" step="0.5"></label>
+  <div class="seg" data-name="lamp" role="group" aria-label="Lamp to place"><button data-v="0">Floor</button><button data-v="1">Wall</button><button data-v="2">Industrial</button><button data-v="3">Sun</button></div>
+  <div class="seg" data-name="color" role="group" aria-label="Color of the lamps"><button data-v="0">Own color</button><button data-v="1">White</button><button data-v="2">Red</button><button data-v="3">Green</button><button data-v="4">Blue</button><button data-v="5">Pink</button></div>
+  <div class="seg" data-name="pink" role="group" aria-label="Color of the sun lamp"><button data-v="0">White sun lamp</button><button data-v="1">Magenta</button></div>
+  <label class="sw"><input id="lighting-power" type="checkbox"><i></i>Power</label>
+</controls>
+
+<hint>Click a free cell or a wall to place a lamp. Click a lamp to remove it.</hint>
+
+<article>
+  <p>The light spreads from cell to cell and stops at walls, so an open door lets it out. A greenhouse, a corridor and a hall stand behind the road. The person walks more slowly where it is dark.</p>
+
+  <h2>Which lamp to build</h2>
+  <div class="models">
+    <figure><img src="live/devices/PRF_WallLight.webp" alt="Adv. wall lamp"><figcaption><b>Adv. wall lamp</b><span>For corridors and small rooms. It sits in the wall and leaves the floor free.</span><button class="try" data-do="lamp=1;hour=22;power=1">Place wall lamps</button></figcaption></figure>
+    <figure><img src="live/devices/PRF_SunWallLight.webp" alt="Adv. sun wall lamp"><figcaption><b>Adv. sun wall lamp</b><span>For greenhouses. Crops within {{PRF_SunWallLight.growLight}} cells get full light, as long as no wall is in between.</span><button class="try" data-do="hour=12;power=1">Look at noon</button></figcaption></figure>
+    <figure><img src="live/devices/PRF_IndustrialLamp.webp" alt="Industrial lamp"><figcaption><b>Industrial lamp</b><span>For large halls. One lamp reaches {{PRF_IndustrialLamp.light}} cells.</span><button class="try" data-do="lamp=2;hour=22;power=1">Place industrial lamps</button></figcaption></figure>
+    <figure><img src="live/devices/PRF_Floorspotlight.webp" alt="Floor spotlight"><figcaption><b>Floor spotlight</b><span>For roads and yards. People walk over it.</span><button class="try" data-do="lamp=0;hour=22;power=1">Place floor lamps</button></figcaption></figure>
+  </div>
+
+  <div class="wide"><div class="wide"><table class="spec">
+    <thead><tr><th></th><th>Wall lamp</th><th>Sun wall lamp</th><th>Industrial lamp</th><th>Floor spotlight</th></tr></thead>
+    <tbody>
+      <tr><th>Radius of light</th><td>{{PRF_WallLight.light}} cells</td><td>{{PRF_SunWallLight.light}} cells</td><td>{{PRF_IndustrialLamp.light}} cells</td><td>{{PRF_Floorspotlight.light}} cells</td></tr>
+      <tr><th>Power</th><td>{{PRF_WallLight.power}}</td><td>{{PRF_SunWallLight.power}}</td><td>{{PRF_IndustrialLamp.power}}</td><td>{{PRF_Floorspotlight.power}}</td></tr>
+      <tr><th>Place</th><td>Inside a wall</td><td>Inside a wall</td><td>On the floor</td><td>In the floor, people walk over it</td></tr>
+      <tr><th>Color</th><td>Any</td><td>White or magenta</td><td>Any</td><td>Any</td></tr>
+      <tr><th>Grows crops</th><td>No</td><td>Within {{PRF_SunWallLight.growLight}} cells</td><td>No</td><td>No</td></tr>
+      <tr><th>Works at</th><td>Any time</td><td>{{PRF_SunWallLight.from}} to {{PRF_SunWallLight.until}}</td><td>Any time</td><td>Any time</td></tr>
+      <tr><th>Steel</th><td>{{PRF_WallLight.steel}}</td><td>{{PRF_SunWallLight.steel}}</td><td>{{PRF_IndustrialLamp.steel}}</td><td>{{PRF_Floorspotlight.steel}}</td></tr>
+      <tr><th>Silver</th><td>{{PRF_WallLight.silver}}</td><td>{{PRF_SunWallLight.silver}}</td><td>{{PRF_IndustrialLamp.silver}}</td><td>{{PRF_Floorspotlight.silver}}</td></tr>
+      <tr><th>Components</th><td>{{PRF_WallLight.components}}</td><td>{{PRF_SunWallLight.components}}</td><td>{{PRF_IndustrialLamp.components}}</td><td>{{PRF_Floorspotlight.components}}</td></tr>
+      <tr><th>Research</th><td>{{PRF_WallLight.research}}</td><td>{{PRF_SunWallLight.research}}</td><td>{{PRF_IndustrialLamp.research}}</td><td>{{PRF_Floorspotlight.research}}</td></tr>
+    </tbody>
+  </table></div></div>
+
+  <h2>Set it up</h2>
+  <ol class="steps">
+    <li><b>Choose the lamp.</b> All four are in the <b>Furniture</b> menu.</li>
+    <li><b>Put a wall lamp on a finished wall.</b> It shines out of every open side of the wall, so one lamp can light two rooms.</li>
+    <li><b>Connect power.</b> Lamps use power as long as they are on. The sun lamp switches itself off for the night rest of the plants.</li>
+    <li><b>Pick a color.</b> Select the lamp and use its color button. <button class="try" data-do="hour=23;color=4;power=1">Blue light at night</button></li>
+  </ol>
+
+  <h2>If something goes wrong</h2>
+  <dl class="faults">
+    <div><dt>Distant cells stay dark</dt><dd>A wall blocks the light. Put a lamp into that wall or add another one.</dd></div>
+    <div><dt>A wall lamp cannot be placed</dt><dd>It needs a built wall or smoothed rock. Rough rock does not work.</dd></div>
+    <div><dt>Crops stop growing at night</dt><dd>That is normal. Plants rest, and the sun lamp saves power. <button class="try" data-do="hour=2;power=1">See the night</button></dd></div>
+    <div><dt>All lamps are dark</dt><dd>There is no power. <button class="try" data-do="power=0;hour=22">Cut the power</button></dd></div>
+  </dl>
+</article>

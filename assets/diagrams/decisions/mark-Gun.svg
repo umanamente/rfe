@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="128" height="128" viewBox="0 0 100 100" fill="none"
+     stroke-linejoin="round" stroke-linecap="round">
+  <title>Armory</title>
+  <defs>
+    <circle id="ring" cx="50" cy="50" r="27"/>
+    <path id="ticks" d="M50 13V35 M87 50H65 M50 87V65 M13 50H35"/>
+  </defs>
+  <use xlink:href="#ring" stroke="#10181C" stroke-width="19.5"/>
+  <use xlink:href="#ticks" stroke="#10181C" stroke-width="18.5"/>
+  <circle cx="50" cy="50" r="10.25" fill="#10181C"/>
+  <use xlink:href="#ring" stroke="#FEC43C" stroke-width="11"/>
+  <use xlink:href="#ticks" stroke="#FEC43C" stroke-width="10"/>
+  <circle cx="50" cy="50" r="6" fill="#FEC43C"/>
+</svg>

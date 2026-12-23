@@ -1,0 +1,59 @@
+<header>
+  <h1>Assemblers</h1>
+  <p class="lead">Large machines that work without a bench or a colonist. They get their recipes from a portable database, and the best ones improve with practice.</p>
+  <img src="live/devices/PRF_TypeTwoAssembler_I.webp" alt="">
+</header>
+
+<controls>
+  <div class="seg" data-name="order" role="group" aria-label="What to make"><button data-v="0"><img src="live/textures/Site/Items/Component.webp" alt="">Components</button><button data-v="1"><img src="live/textures/Site/Items/Chip.webp" alt="">Chips</button><button data-v="2"><img src="live/textures/Site/Items/Helmet.webp" alt="">Helmets</button></div>
+  <label class="range">Overclock <output></output><input id="assemblers-speed" type="range" min="0" max="1" step="0.25"></label>
+  <label class="sw"><input id="assemblers-feed" type="checkbox"><i></i>Supply</label>
+  <label class="sw"><input id="assemblers-power" type="checkbox"><i></i>Power</label>
+</controls>
+
+<hint>From left to right: assembler, adaptive, quantum prime and quantum overclocked. Practice goes much faster here than in the game, so you can watch the speed grow.</hint>
+
+<article>
+  <h2>Which one to build</h2>
+  <div class="models">
+    <figure><img src="live/devices/PRF_PartAssembler.webp" alt="Basic assembler"><figcaption><b>Basic assembler</b><span>Makes components, chips and frames for the mod’s devices. It has its own recipes and needs no database. <a href="#parts" data-open="parts">Read more</a></span></figcaption></figure>
+    <figure><img src="live/devices/PRF_TypeOneAssembler_I.webp" alt="Assembler"><figcaption><b>Assembler</b><span>Makes any recipe from its database. Its speed and skill never change.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_TypeTwoAssembler_I.webp" alt="Adaptive assembler"><figcaption><b>Adaptive assembler</b><span>Gets faster and better while it repeats a recipe. Give it long orders.</span><button class="try" data-do="order=2;feed=1;power=1">Order helmets</button></figcaption></figure>
+    <figure><img src="live/devices/PRF_TypeTwoAssembler_II.webp" alt="Quantum assembler (prime)"><figcaption><b>Quantum assembler (prime)</b><span>Slow, but its best work is legendary.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_TypeTwoAssembler_III.webp" alt="Quantum assembler (overclocked)"><figcaption><b>Quantum assembler (overclocked)</b><span>For large amounts. Quality never rises above normal.</span><button class="try" data-do="speed=1;feed=1;power=1">Overclock it</button></figcaption></figure>
+    <figure><img src="live/devices/PRF_RecipeDatabase.webp" alt="Portable recipe database"><figcaption><b>Portable recipe database</b><span>Learns recipes from a workbench and shares them with the assemblers around it.</span></figcaption></figure>
+  </div>
+
+  <div class="wide"><table class="spec">
+    <thead><tr><th></th><th>Assembler</th><th>Adaptive</th><th>Quantum prime</th><th>Quantum overclocked</th></tr></thead>
+    <tbody>
+      <tr><th>Steel</th><td>{{PRF_TypeOneAssembler_I.steel}}</td><td>{{PRF_TypeTwoAssembler_I.steel}}</td><td>{{PRF_TypeTwoAssembler_II.steel}}</td><td>{{PRF_TypeTwoAssembler_III.steel}}</td></tr>
+      <tr><th>Plasteel</th><td>{{PRF_TypeOneAssembler_I.plasteel}}</td><td>{{PRF_TypeTwoAssembler_I.plasteel}}</td><td>{{PRF_TypeTwoAssembler_II.plasteel}}</td><td>{{PRF_TypeTwoAssembler_III.plasteel}}</td></tr>
+      <tr><th>Components</th><td>{{PRF_TypeOneAssembler_I.components}}</td><td>{{PRF_TypeTwoAssembler_I.components}}</td><td>{{PRF_TypeTwoAssembler_II.components}}</td><td>{{PRF_TypeTwoAssembler_III.components}}</td></tr>
+      <tr><th>Basic AI chips</th><td>{{PRF_TypeOneAssembler_I.basicChips}}</td><td>{{PRF_TypeTwoAssembler_I.basicChips}}</td><td>{{PRF_TypeTwoAssembler_II.basicChips}}</td><td>{{PRF_TypeTwoAssembler_III.basicChips}}</td></tr>
+      <tr><th>Advanced AI cores</th><td>{{PRF_TypeOneAssembler_I.cores}}</td><td>{{PRF_TypeTwoAssembler_I.cores}}</td><td>{{PRF_TypeTwoAssembler_II.cores}}</td><td>{{PRF_TypeTwoAssembler_III.cores}}</td></tr>
+      <tr><th>Qubit processors</th><td>{{PRF_TypeOneAssembler_I.qubits}}</td><td>{{PRF_TypeTwoAssembler_I.qubits}}</td><td>{{PRF_TypeTwoAssembler_II.qubits}}</td><td>{{PRF_TypeTwoAssembler_III.qubits}}</td></tr>
+      <tr><th>Work speed</th><td>constant</td><td>{{PRF_TypeTwoAssembler_I.learnLow|percent}} to {{PRF_TypeTwoAssembler_I.learnHigh|percent}}</td><td>{{PRF_TypeTwoAssembler_II.learnLow|percent}} to {{PRF_TypeTwoAssembler_II.learnHigh|percent}}</td><td>{{PRF_TypeTwoAssembler_III.learnLow|percent}} to {{PRF_TypeTwoAssembler_III.learnHigh|percent}}</td></tr>
+      <tr><th>Quality</th><td>depends on skill</td><td>{{PRF_TypeTwoAssembler_I.qualityLow}} to {{PRF_TypeTwoAssembler_I.qualityHigh}}</td><td>{{PRF_TypeTwoAssembler_II.qualityLow}} to {{PRF_TypeTwoAssembler_II.qualityHigh}}</td><td>up to {{PRF_TypeTwoAssembler_III.qualityHigh}}</td></tr>
+      <tr><th>Power</th><td>{{PRF_TypeOneAssembler_I.power}}</td><td>{{PRF_TypeTwoAssembler_I.power}}</td><td>{{PRF_TypeTwoAssembler_II.power}}</td><td>{{PRF_TypeTwoAssembler_III.power}}</td></tr>
+    </tbody>
+  </table></div>
+
+  <p class="note">All of them take {{PRF_TypeOneAssembler_I.square}} cells and need an advanced machine frame and {{PRF_TypeOneAssembler_I.arms|word}} robotic arms. The assembler needs “universal auto-crafting”, the adaptive one “intelligent assemblers”, and the quantum ones “quantum intelligent assemblers”. The database costs {{PRF_RecipeDatabase.steel}} steel, a component, an audio tape reel and a small frame.</p>
+
+  <h2>Set it up</h2>
+  <ol class="steps">
+    <li><b>Teach the database.</b> Place it near a workbench, open Recipes, choose a recipe and press Learn.</li>
+    <li><b>Move it to the assemblers.</b> Uninstall it and place it inside their blue area. One database can serve several machines.</li>
+    <li><b>Add bills.</b> They work as at a workbench. The top one goes first. <button class="try" data-do="order=1;feed=1;power=1">Order chips</button></li>
+    <li><b>Bring the ingredients.</b> Put them on the white cells or place an advanced I/O port there. <button class="try" data-do="feed=0">Stop the supply</button></li>
+  </ol>
+
+  <h2>If something goes wrong</h2>
+  <dl class="faults">
+    <div><dt>The recipe list is empty</dt><dd>The database has no power, stands too far away or has not learned the recipe.</dd></div>
+    <div><dt>A learned recipe got slower</dt><dd>Practice belongs to one recipe and fades when you stop making it.</dd></div>
+    <div><dt>It lacks ingredients</dt><dd>Check the white cells, the bill filter and forbidden items.</dd></div>
+    <div><dt>Learning started again after a move</dt><dd>A move keeps finished recipes but interrupts the current one.</dd></div>
+  </dl>
+</article>

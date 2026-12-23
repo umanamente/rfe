@@ -1,0 +1,56 @@
+<header>
+  <h1>Shearing and milking</h1>
+  <p class="lead">These stations collect wool, milk and chemfuel on their own. Animals come to them for hay, and the products leave on a belt.</p>
+  <img src="live/devices/PRF_GenericAnimalHarvester_II.webp" alt="">
+</header>
+
+<controls>
+  <div class="seg" data-name="mode" role="group" aria-label="What the harvester does"><button data-v="0">Both</button><button data-v="1">Shearing</button><button data-v="2">Milking</button></div>
+  <label class="range">Harvester range <output></output><input id="harvest-range" type="range" min="0" max="3" step="1" data-parts="3"></label>
+  <div class="adds"><span>Bring in</span><button data-do="add=0" aria-label="Sheep" title="Sheep"><img src="live/textures/Site/Animals/Sheep_east.webp" alt=""></button><button data-do="add=1" aria-label="Cow" title="Cow"><img src="live/textures/Site/Animals/Cow_east.webp" alt=""></button><button data-do="add=2" aria-label="Boomalope" title="Boomalope"><img src="live/textures/Site/Animals/Boomer_east.webp" alt=""></button></div>
+  <label class="sw"><input id="harvest-feed" type="checkbox"><i></i>Hay</label>
+  <label class="sw"><input id="harvest-zone" type="checkbox"><i></i>Show range</label>
+  <label class="sw"><input id="harvest-power" type="checkbox"><i></i>Power</label>
+</controls>
+
+<hint>Click the pasture and the nearest animals will walk there. The mode and range belong to the T3 harvester in the middle.</hint>
+
+<article>
+  <h2>Which one to build</h2>
+  <div class="models">
+    <figure><img src="live/devices/PRF_Shearer.webp" alt="Shearer"><figcaption><b>Shearer</b><span>Only shears. Good for a pen of sheep or alpacas.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_Milker.webp" alt="Milker"><figcaption><b>Milker</b><span>Only milks. It also collects chemfuel from boomalopes.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_GenericAnimalHarvester.webp" alt="Animal Harvester T2"><figcaption><b>Animal Harvester T2</b><span>Shears and milks, so it can serve a mixed herd.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_GenericAnimalHarvester_II.webp" alt="Animal Harvester T3"><figcaption><b>Animal Harvester T3</b><span>Does the same work, reaches up to {{PRF_GenericAnimalHarvester_II.rangeHigh|word}} cells and can be overclocked. With RimFridge it also cools the bait.</span><button class="try" data-do="range=3;zone=1">Extend the range</button></figcaption></figure>
+  </div>
+
+  <div class="wide"><table class="spec">
+    <thead><tr><th></th><th>Shearer and milker</th><th>Harvester T2</th><th>Harvester T3</th></tr></thead>
+    <tbody>
+      <tr><th>Steel</th><td>{{PRF_Shearer.steel}}</td><td>{{PRF_GenericAnimalHarvester.steel}}</td><td>{{PRF_GenericAnimalHarvester_II.steel}}</td></tr>
+      <tr><th>Hay</th><td>{{PRF_Shearer.hay}}</td><td>{{PRF_GenericAnimalHarvester.hay}}</td><td>{{PRF_GenericAnimalHarvester_II.hay}}</td></tr>
+      <tr><th>Medium machine frame</th><td>{{PRF_Shearer.mediumFrames}}</td><td>{{PRF_GenericAnimalHarvester.mediumFrames}}</td><td>{{PRF_GenericAnimalHarvester_II.mediumFrames}}</td></tr>
+      <tr><th>Basic AI chips</th><td>{{PRF_Shearer.basicChips}}</td><td>{{PRF_GenericAnimalHarvester.basicChips}}</td><td>{{PRF_GenericAnimalHarvester_II.basicChips}}</td></tr>
+      <tr><th>Robotic arms</th><td>{{PRF_Shearer.arms}}</td><td>{{PRF_GenericAnimalHarvester.arms}}</td><td>{{PRF_GenericAnimalHarvester_II.arms}}</td></tr>
+      <tr><th>Power</th><td>{{PRF_Shearer.power}}</td><td>{{PRF_GenericAnimalHarvester.power}}</td><td>{{PRF_GenericAnimalHarvester_II.power}}</td></tr>
+      <tr><th>Range</th><td>1 cell</td><td>1 cell</td><td>{{PRF_GenericAnimalHarvester_II.range}}</td></tr>
+    </tbody>
+  </table></div>
+
+  <p class="note">All of them take {{PRF_Shearer.square}} cells. The shearer and milker need “animal stations I”, the T2 needs “animal stations II”, and the T3 also needs “advanced automated agriculture”.</p>
+
+  <h2>Set it up</h2>
+  <ol class="steps">
+    <li><b>Place it where animals walk.</b> Inside a pen or on the way to food. Leave free cells around it. <button class="try" data-do="zone=1">Show the range</button></li>
+    <li><b>Put out bait.</b> Choose the food on the Storage tab. Hay is allowed from the start. An animal comes to eat, and the station gets to work. <button class="try" data-do="feed=0">Take the hay away</button></li>
+    <li><b>Choose the harvester’s work.</b> Both, only shearing or only milking. <button class="try" data-do="mode=2">Milking only</button></li>
+    <li><b>Take the products away.</b> Connect a belt to the output cell and send milk straight to a freezer before it spoils.</li>
+  </ol>
+
+  <h2>If something goes wrong</h2>
+  <dl class="faults">
+    <div><dt>Animals do not come</dt><dd>Allow food that they eat and keep it in stock.</dd></div>
+    <div><dt>An animal gave nothing</dt><dd>Its wool or milk has not grown fully yet. The station only takes what is ready.</dd></div>
+    <div><dt>The station holds a product and waits</dt><dd>The output cell is occupied. Clear it or connect a belt.</dd></div>
+  </dl>
+</article>

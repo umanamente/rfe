@@ -1,0 +1,55 @@
+<header>
+  <h1>Auto-cookers</h1>
+  <p class="lead">They cook around the clock and never leave the kitchen. The better the cooker, the better the meals.</p>
+  <img src="live/devices/PRF_SelfCookerIII.webp" alt="">
+</header>
+
+<controls>
+  <div class="seg" data-name="menu" role="group" aria-label="Menu"><button data-v="0"><img src="live/textures/Site/Items/MealLavish.webp" alt="">Best each can</button><button data-v="1"><img src="live/textures/Site/Items/Paste.webp" alt="">Paste</button><button data-v="2"><img src="live/textures/Site/Items/MealSimple.webp" alt="">Simple meals</button></div>
+  <label class="range">Spacer cooker overclock <output></output><input id="kitchen-speed" type="range" min="0" max="1" step="0.5"></label>
+  <label class="sw"><input id="kitchen-feed" type="checkbox"><i></i>Supply</label>
+  <label class="sw"><input id="kitchen-take" type="checkbox"><i></i>Clear the meals</label>
+  <label class="sw"><input id="kitchen-power" type="checkbox"><i></i>Power</label>
+</controls>
+
+<hint>The lower belt brings rice, meat and berries, and the upper one takes the meals to the dining room. From left to right are the industrial, modern and spacer cookers.</hint>
+
+<article>
+  <h2>Which one to build</h2>
+  <div class="models">
+    <figure><img src="live/devices/PRF_SelfCookerI.webp" alt="Industrial cooker"><figcaption><b>Industrial cooker</b><span>Makes nutrient paste, simple meals and pemmican. A good start for a small colony.</span><button class="try" data-do="menu=1;feed=1;take=1;power=1">Paste for everyone</button></figcaption></figure>
+    <figure><img src="live/devices/PRF_SelfCookerII.webp" alt="Modern auto-cooker"><figcaption><b>Modern auto-cooker</b><span>Knows the recipes of the electric stove, including those from other mods.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_SelfCookerIII.webp" alt="Spacer cooker"><figcaption><b>Spacer cooker</b><span>Cooks like a master, and its meals never cause food poisoning. It can be overclocked.</span><button class="try" data-do="speed=1;feed=1;power=1">Overclock it</button></figcaption></figure>
+  </div>
+
+  <div class="wide"><table class="spec">
+    <thead><tr><th></th><th>Industrial</th><th>Modern</th><th>Spacer</th></tr></thead>
+    <tbody>
+      <tr><th>Size</th><td>{{PRF_SelfCookerI.size}}</td><td>{{PRF_SelfCookerII.size}}</td><td>{{PRF_SelfCookerIII.size}}</td></tr>
+      <tr><th>Steel</th><td>{{PRF_SelfCookerI.steel}}</td><td>{{PRF_SelfCookerII.steel}}</td><td>{{PRF_SelfCookerIII.steel}}</td></tr>
+      <tr><th>Machine frame</th><td>{{PRF_SelfCookerI.frame}}</td><td>{{PRF_SelfCookerII.frame}}</td><td>{{PRF_SelfCookerIII.frame}}</td></tr>
+      <tr><th>Chip</th><td>{{PRF_SelfCookerI.chip}}</td><td>{{PRF_SelfCookerII.chip}}</td><td>{{PRF_SelfCookerIII.chip}}</td></tr>
+      <tr><th>Robotic arms</th><td>{{PRF_SelfCookerI.arms}}</td><td>{{PRF_SelfCookerII.arms}}</td><td>{{PRF_SelfCookerIII.arms}}</td></tr>
+      <tr><th>Cooking skill</th><td>{{PRF_SelfCookerI.skill:Cooking}}</td><td>{{PRF_SelfCookerII.skill:Cooking}}</td><td>{{PRF_SelfCookerIII.skill:Cooking}}</td></tr>
+      <tr><th>Work speed</th><td>{{PRF_SelfCookerI.speed}}</td><td>{{PRF_SelfCookerII.speed}}</td><td>{{PRF_SelfCookerIII.speed}}, up to {{PRF_SelfCookerIII.topSpeed}} overclocked</td></tr>
+      <tr><th>Power</th><td>{{PRF_SelfCookerI.power}}</td><td>{{PRF_SelfCookerII.power}}</td><td>{{PRF_SelfCookerIII.power}}</td></tr>
+      <tr><th>Research</th><td>{{PRF_SelfCookerI.research}}</td><td>{{PRF_SelfCookerII.research}}</td><td>{{PRF_SelfCookerIII.research}}</td></tr>
+    </tbody>
+  </table></div>
+
+  <p class="note">The spacer cooker can triple its speed for another {{PRF_SelfCookerIII.speedPower}} and reach ingredients up to {{PRF_SelfCookerIII.rangeHigh|word}} cells away.</p>
+
+  <h2>Set it up</h2>
+  <ol class="steps">
+    <li><b>Add bills.</b> Set how many meals to keep in stock, and the cooker will stop by itself. <button class="try" data-do="menu=2;feed=1;take=1;power=1">Simple meals only</button></li>
+    <li><b>Bring raw food.</b> Put it on the white cells with a belt, or place an advanced I/O port there. Keep the supply small so that it does not spoil. <button class="try" data-do="feed=0">Stop the supply</button></li>
+    <li><b>Send meals to the cold.</b> Lead a belt from the output cell to a freezer or straight to the dining room.</li>
+  </ol>
+
+  <h2>If something goes wrong</h2>
+  <dl class="faults">
+    <div><dt>Food spoils in front of the cooker</dt><dd>Bring less at a time or cool the room.</dd></div>
+    <div><dt>A meal is missing from the list</dt><dd>It asks for a higher skill. Use a better cooker.</dd></div>
+    <div><dt>The cooker waits with a finished meal</dt><dd>The output is occupied. Clear it or connect a belt. <button class="try" data-do="take=0;feed=1;power=1">Block the meals</button></dd></div>
+  </dl>
+</article>

@@ -1,0 +1,26 @@
+{
+  "name": "steam-plates",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "build": "node plates.mjs"
+  },
+  "dependencies": {
+    "@fontsource/barlow-condensed": "5.3.1",
+    "@fontsource/black-han-sans": "5.3.1",
+    "@fontsource/do-hyeon": "5.3.1",
+    "@fontsource/fira-sans-condensed": "5.3.1",
+    "@fontsource/noto-sans-jp": "5.3.2",
+    "@fontsource/noto-sans-sc": "5.3.2",
+    "@fontsource/noto-sans-tc": "5.3.2",
+    "@fontsource/oswald": "5.3.1",
+    "@fontsource/wdxl-lubrifont-jp-n": "5.3.2",
+    "@fontsource/wdxl-lubrifont-sc": "5.3.2",
+    "@fontsource/wdxl-lubrifont-tc": "5.3.2",
+    "opentype.js": "2.0.2",
+    "sharp": "0.35.6"
+  }
+}

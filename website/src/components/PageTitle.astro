@@ -1,0 +1,8 @@
+---
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+import DevicePanel from './DevicePanel.astro';
+const { entry, lang } = Astro.locals.starlightRoute;
+const device = entry.data.device;
+---
+<Default><slot /></Default>
+{device && <DevicePanel name={device} lang={lang} />}

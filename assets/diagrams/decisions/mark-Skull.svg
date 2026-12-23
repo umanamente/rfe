@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="128" height="128" viewBox="0 0 100 100" fill="none"
+     stroke-linejoin="round" stroke-linecap="round">
+  <title>Skull</title>
+  <defs>
+    <path id="sign" d="M32 67Q16 64 16 45C16 2 84 2 84 45Q84 64 68 67V83H59V72H54V83H46V72H41V83H32Z M28 39Q24 59 42 54L45 46Z M72 39Q76 59 58 54L55 46Z M50 55L56 65H44Z"/>
+  </defs>
+  <use xlink:href="#sign" stroke="#10181C" stroke-width="9"/>
+  <use xlink:href="#sign" stroke="#F3F6EB" stroke-width="1.6" fill="#F4F2DB" fill-rule="evenodd"/>
+</svg>

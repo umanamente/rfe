@@ -1,0 +1,62 @@
+<header>
+  <h1>Furnaces</h1>
+  <p class="lead">They melt slag into steel and burn clothing nobody needs.</p>
+  <img src="live/devices/PRF_FurnaceIII.webp" alt="">
+</header>
+
+<controls>
+  <div class="seg" data-name="good" role="group" aria-label="What the belt brings"><button data-v="0"><img src="live/textures/Site/Items/Slag.webp" alt="">Slag</button><button data-v="1"><img src="live/textures/Site/Items/Apparel.webp" alt="">Old clothes</button></div>
+  <label class="sw"><input id="furnaces-feed" type="checkbox"><i></i>Supply</label>
+  <label class="sw"><input id="furnaces-fuel" type="checkbox"><i></i>Firewood</label>
+  <label class="sw"><input id="furnaces-power" type="checkbox"><i></i>Power</label>
+</controls>
+
+<hint>The furnaces take slag from the lower belt themselves and put steel on the upper one. From left to right they are the blast, industrial and advanced furnaces.</hint>
+
+<article>
+  <h2>Which furnace to build</h2>
+  <div class="models">
+    <figure><img src="live/devices/PRF_FurnaceI.webp" alt="Blast furnace"><figcaption><b>Blast furnace</b><span>The earliest one. It only burns wood and melts slowly.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_FurnaceII.webp" alt="Industrial furnace"><figcaption><b>Industrial furnace</b><span>Fifteen times faster than the blast furnace. It needs both wood and electricity.</span><button class="try" data-do="fuel=0">Leave it without wood</button></figcaption></figure>
+    <figure><img src="live/devices/PRF_FurnaceIII.webp" alt="Advanced furnace"><figcaption><b>Advanced furnace</b><span>The fastest one, and it needs no wood. It knows the recipes of the electric smelter and the crematorium.</span><button class="try" data-do="power=0">Cut the power</button></figcaption></figure>
+  </div>
+
+  <div class="wide"><table class="spec">
+    <thead><tr><th></th><th>Blast</th><th>Industrial</th><th>Advanced</th></tr></thead>
+    <tbody>
+      <tr><th>Size</th><td>{{PRF_FurnaceI.size}}</td><td>{{PRF_FurnaceII.size}}</td><td>{{PRF_FurnaceIII.size}}</td></tr>
+      <tr><th>Steel</th><td>{{PRF_FurnaceI.steel}}</td><td>{{PRF_FurnaceII.steel}}</td><td>{{PRF_FurnaceIII.steel}}</td></tr>
+      <tr><th>Other materials</th><td>{{PRF_FurnaceI.wood}} wood and {{PRF_FurnaceI.stuff}} stone or metal</td><td>{{PRF_FurnaceII.components}} components</td><td>{{PRF_FurnaceIII.plasteel}} plasteel and {{PRF_FurnaceIII.components}} components</td></tr>
+      <tr><th>Machine frame</th><td>{{PRF_FurnaceI.frame}}</td><td>{{PRF_FurnaceII.frame}}</td><td>{{PRF_FurnaceIII.frame}}</td></tr>
+      <tr><th>Basic AI chip</th><td>{{PRF_FurnaceI.basicChips}}</td><td>{{PRF_FurnaceII.basicChips}}</td><td>{{PRF_FurnaceIII.basicChips}}</td></tr>
+      <tr><th>Energy</th><td>wood</td><td>wood and {{PRF_FurnaceII.power}}</td><td>{{PRF_FurnaceIII.power}}</td></tr>
+      <tr><th>Work speed</th><td>{{PRF_FurnaceI.speed}}</td><td>{{PRF_FurnaceII.speed}}</td><td>{{PRF_FurnaceIII.speed}}</td></tr>
+      <tr><th>Research</th><td>{{PRF_FurnaceI.research}}</td><td>{{PRF_FurnaceII.research}}</td><td>{{PRF_FurnaceIII.research}}</td></tr>
+    </tbody>
+  </table></div>
+
+  <p class="note">One chunk of slag gives 15 steel. A batch of {{PRF_MetalFromSlagBulk.uses:ChunkSlagSteel|word}} gives {{PRF_MetalFromSlagBulk.makes}}, so melting in batches pays off.</p>
+
+  <h2>Other processing machines</h2>
+  <div class="models">
+    <figure><img src="live/devices/PRF_StoneWorks.webp" alt="Industrial automatic mason"><figcaption><b>Industrial automatic mason</b><span>Cuts stone into blocks without a colonist. {{PRF_StoneWorks.power}}.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_Recycler.webp" alt="Smart recycler"><figcaption><b>Smart recycler</b><span>Takes weapons, clothing and mechanoids apart for materials. <a href="#recycler" data-open="recycler">Read more</a></span></figcaption></figure>
+    <figure><img src="live/devices/PRF_MetalRefinery.webp" alt="Metal refinery"><figcaption><b>Metal refinery</b><span>Makes plasteel from steel and chemfuel. <a href="#refinery" data-open="refinery">Read more</a></span></figcaption></figure>
+  </div>
+
+  <h2>Set it up</h2>
+  <ol class="steps">
+    <li><b>Add bills.</b> They are on the Bills tab, as at an ordinary workbench. The top one goes first.</li>
+    <li><b>Bring the ingredients.</b> The white cells around the furnace are its input. A belt, a stockpile or an advanced I/O port will do. <button class="try" data-do="feed=0">Stop the supply</button></li>
+    <li><b>Choose the output cell.</b> It is the yellow one. Steel can go straight onto another belt.</li>
+    <li><b>Reuse the settings.</b> Copy them to the next furnace or join several furnaces in one bill group.</li>
+  </ol>
+
+  <h2>If something goes wrong</h2>
+  <dl class="faults">
+    <div><dt>The fire went out</dt><dd>There is no wood left. The industrial furnace also needs {{PRF_FurnaceII.power}}.</dd></div>
+    <div><dt>It lacks ingredients</dt><dd>Check the white cells, the bill filter and forbidden items.</dd></div>
+    <div><dt>The furnace waits with finished steel</dt><dd>The output cell is occupied.</dd></div>
+    <div><dt>It burned something good</dt><dd>Limit quality, hit points and item kinds in the bill. <button class="try" data-do="good=1;feed=1;fuel=1;power=1">Send old clothes</button></dd></div>
+  </dl>
+</article>

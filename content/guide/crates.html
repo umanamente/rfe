@@ -1,0 +1,56 @@
+<header>
+  <h1>Crates and chutes</h1>
+  <p class="lead">Simple storage without power. Crates pack many stacks into a small space, and chutes put goods on a belt.</p>
+  <img src="live/devices/PRF_WoodCrate_II.webp" alt="">
+</header>
+
+<controls>
+  <label class="sw"><input id="crates-supply" type="checkbox"><i></i>New goods arrive</label>
+  <label class="sw"><input id="crates-take" type="checkbox"><i></i>Colonists take goods out</label>
+  <label class="sw"><input id="crates-power" type="checkbox"><i></i>Power for arms and drones</label>
+</controls>
+
+<hint>Click a crate to empty it. Click the white floor to put down more goods. The chalk on each lid shows how full the crate is.</hint>
+
+<article>
+  <h2>What fits inside</h2>
+  <div class="models">
+    <figure><img src="live/devices/PRF_WoodCrate_I.webp" alt="Small wooden crate"><figcaption><b>Small wooden crate</b><span>{{PRF_WoodCrate_I.capacity}} stacks on {{PRF_WoodCrate_I.cells|word}} cells.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_WoodCrate_II.webp" alt="Wooden crate"><figcaption><b>Wooden crate</b><span>{{PRF_WoodCrate_II.capacity}} stacks on {{PRF_WoodCrate_II.cells|word}} cells.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_SteelCrate_I.webp" alt="Small steel crate"><figcaption><b>Small steel crate</b><span>{{PRF_SteelCrate_I.capacity}} stacks on {{PRF_SteelCrate_I.cells|word}} cells. Steel hardly burns.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_SteelCrate_II.webp" alt="Steel crate"><figcaption><b>Steel crate</b><span>{{PRF_SteelCrate_II.capacity}} stacks on {{PRF_SteelCrate_II.cells|word}} cells, as much as a big stockpile room.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_ItemSlide.webp" alt="Item chute"><figcaption><b>Item chute</b><span>Holds up to {{PRF_ItemSlide.capacity}} stacks and tips them onto the belt in front of it.</span></figcaption></figure>
+  </div>
+
+  <div class="wide"><table class="spec">
+    <thead><tr><th></th><th>Small wooden</th><th>Wooden</th><th>Small steel</th><th>Steel</th><th>Chute</th></tr></thead>
+    <tbody>
+      <tr><th>Stacks</th><td>{{PRF_WoodCrate_I.capacity}}</td><td>{{PRF_WoodCrate_II.capacity}}</td><td>{{PRF_SteelCrate_I.capacity}}</td><td>{{PRF_SteelCrate_II.capacity}}</td><td>{{PRF_ItemSlide.capacity}}</td></tr>
+      <tr><th>Size</th><td>{{PRF_WoodCrate_I.size}}</td><td>{{PRF_WoodCrate_II.size}}</td><td>{{PRF_SteelCrate_I.size}}</td><td>{{PRF_SteelCrate_II.size}}</td><td>{{PRF_ItemSlide.size}}</td></tr>
+      <tr><th>Wood</th><td>{{PRF_WoodCrate_I.wood}}</td><td>{{PRF_WoodCrate_II.wood}}</td><td>{{PRF_SteelCrate_I.wood}}</td><td>{{PRF_SteelCrate_II.wood}}</td><td>{{PRF_ItemSlide.wood}}</td></tr>
+      <tr><th>Steel</th><td>{{PRF_WoodCrate_I.steel}}</td><td>{{PRF_WoodCrate_II.steel}}</td><td>{{PRF_SteelCrate_I.steel}}</td><td>{{PRF_SteelCrate_II.steel}}</td><td>{{PRF_ItemSlide.steel}}</td></tr>
+      <tr><th>Hit points</th><td>{{PRF_WoodCrate_I.hp}}</td><td>{{PRF_WoodCrate_II.hp}}</td><td>{{PRF_SteelCrate_I.hp}}</td><td>{{PRF_SteelCrate_II.hp}}</td><td>{{PRF_ItemSlide.hp}}</td></tr>
+      <tr><th>Construction skill</th><td>{{PRF_WoodCrate_I.build}}</td><td>{{PRF_WoodCrate_II.build}}</td><td>{{PRF_SteelCrate_I.build}}</td><td>{{PRF_SteelCrate_II.build}}</td><td>{{PRF_ItemSlide.build}}</td></tr>
+      <tr><th>Research</th><td>{{PRF_WoodCrate_I.research}}</td><td>{{PRF_WoodCrate_II.research}}</td><td>{{PRF_SteelCrate_I.research}}</td><td>{{PRF_SteelCrate_II.research}}</td><td>{{PRF_ItemSlide.research}}</td></tr>
+    </tbody>
+  </table></div>
+
+  <p class="note">Things in a crate do not deteriorate. A crate does not cool, so keep fresh food in a freezer.</p>
+
+  <h2>Set it up</h2>
+  <ol class="steps">
+    <li><b>Place a crate next to the work.</b> Colonists, drones and transfer arms can all fill it and take from it. A crate beside a workbench saves a lot of walking.</li>
+    <li><b>Choose what goes in.</b> The <b>Storage</b> tab sets goods and priority. Several crates can share one storage group.</li>
+    <li><b>Find things.</b> The <b>Items</b> tab lists the contents and has a search field.</li>
+    <li><b>Load a belt with a chute.</b> Point the chute at a belt. Colonists fill it like a stockpile, and it needs no arm and no power. <button class="try" data-do="supply=1;power=1">Watch the chutes</button></li>
+  </ol>
+
+  <p>The chalk marks work like a tally. There is one stroke for every quarter that has goods in it, and a full crate gets a stroke across the others.</p>
+
+  <h2>If something goes wrong</h2>
+  <dl class="faults">
+    <div><dt>Nothing goes into a crate</dt><dd>It is full, or its <b>Storage</b> tab does not allow the goods. <button class="try" data-do="take=0;supply=1">Let the crates fill up</button></dd></div>
+    <div><dt>Colonists carry goods to the wrong place</dt><dd>Give the crate a higher priority than the other storage.</dd></div>
+    <div><dt>The chute does not empty</dt><dd>The belt in front of it is full or has no power. <button class="try" data-do="power=0">Cut the power</button></dd></div>
+  </dl>
+</article>

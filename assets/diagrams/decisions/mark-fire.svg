@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="128" height="128" viewBox="0 0 100 100" fill="none"
+     stroke-linejoin="round" stroke-linecap="round">
+  <title>Heat</title>
+  <defs>
+    <path id="sign" d="M41 85C11 79 9 49 31 35Q28 49 38 50Q53 37 43 12Q68 18 69 47L79 38C93 64 75 83 59 85Q66 72 51 56Q35 71 41 85Z"/>
+  </defs>
+  <use xlink:href="#sign" stroke="#10181C" stroke-width="9"/>
+  <use xlink:href="#sign" stroke="#F8B893" stroke-width="1.6" fill="#FE833F" fill-rule="evenodd"/>
+</svg>

@@ -1,0 +1,56 @@
+---
+import devices from '../generated/catalog.json';
+import articles from '../generated/guide.json';
+import { texts } from '../i18n/ui';
+
+interface Props { name: string; lang?: string }
+const { name, lang } = Astro.props;
+const t = texts(lang);
+const device = devices.find(d => d.defName === name)!;
+const article = articles.find(a => a.id === device.guide);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const cost = [...(device.stuffCount ? [`${device.stuffCount} ${device.stuffCategories.join(' / ')}`] : []), ...device.cost.map(c => `${c.count} ${c.name}`)];
+const rows = ([
+  [t.size, device.size ?? t.tile], [t.cost, cost.join(', ') || t.none],
+  [t.work, device.workToBuild && String(device.workToBuild)], [t.skill, device.constructionSkill && String(device.constructionSkill)],
+  [t.powerUse, device.powerUse && `${device.powerUse} W`], [t.stores, device.energyCapacity && `${device.energyCapacity} W·d`],
+  [t.researchNeeded, device.research.join(', ')],
+  [t.requires, device.requires.length > 1 ? `${t.of} ${device.requires.join(', ')}` : device.requires[0]],
+] as [string, string | null | undefined | 0][]).filter(([, value]) => value);
+---
+<section class="device not-content" aria-label={device.label}>
+  <div class="visual">
+    {device.image && <img src={`${base}/devices/${name}.webp`} alt={device.label} width="256" height="256" />}
+  </div>
+  <dl>
+    {rows.map(([label, value]) => <><dt>{label}</dt><dd>{value}</dd></>)}
+    <dt>defName</dt><dd>{device.source ? <a href={device.source}><code>{device.defName}</code></a> : <code>{device.defName}</code>}</dd>
+  </dl>
+  {article && <a class="scene" href={`${base}/guide/${article.id}/`}>
+    <img src={`${base}/live/scenes/${article.id}.webp`} alt="" width="640" height="360" />
+    <span><b>{device.similar ? t.liveSimilar : t.live}: {article.title}</b><small>{t.liveNote}</small></span>
+    <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></i>
+  </a>}
+</section>
+<style>
+  .device { display: grid; gap: 1rem 1.5rem; margin-top: 1.25rem; }
+  .visual > img { max-width: 12rem; max-height: 12rem; object-fit: contain; }
+  .visual { display: grid; gap: .75rem; justify-items: start; align-content: start; }
+  a { color: var(--sl-color-text-accent); }
+  .scene { grid-column: 1 / -1; display: flex; align-items: center; gap: 1rem; padding: .6rem 1rem .6rem .6rem; border-radius: .55rem; background: var(--strip); color: var(--sl-color-white); text-decoration: none;
+    --strip: #2a3e45; --play: #c2410c; --play-ink: #fff; }
+  :global([data-theme='light']) .scene { --strip: #fbdf9f; --play: #16302f; --play-ink: #fdf0d2; }
+  .scene img { width: 8rem; height: auto; border-radius: .35rem; }
+  .scene span { flex: 1; min-width: 0; }
+  .scene b { display: block; font: 700 1.2rem/1.3 Bitter, Georgia, serif; }
+  .scene small { font-size: var(--sl-text-sm); line-height: 1.35; opacity: .85; }
+  .scene i { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--play); color: var(--play-ink); }
+  .scene svg { width: 1.5rem; }
+  .scene:hover b { text-decoration: underline; text-decoration-color: var(--sl-color-text-accent); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+  .scene:focus-visible { outline: 3px solid var(--sl-color-text-accent); outline-offset: 3px; }
+  @media (max-width: 30rem) { .scene { gap: .75rem; padding-right: .75rem; } .scene img { width: 5.25rem; } .scene b { font-size: 1.05rem; } }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1rem; margin: 0; align-content: start; font-size: var(--sl-text-sm); }
+  dt { color: var(--sl-color-gray-3); }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  @media (min-width: 50rem) { .device { grid-template-columns: 13rem 1fr; } }
+</style>

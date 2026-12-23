@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="128" height="128" viewBox="0 0 100 100" fill="none"
+     stroke-linejoin="round" stroke-linecap="round">
+  <title>Barbed wire</title>
+  <defs>
+    <path id="sign" d="M12 27H26L17 11L35 23L47 12L42 27H88V36H42L52 51L33 39L21 50L26 36H12Z M88 73H74L83 89L65 77L53 88L58 73H12V64H58L48 49L67 61L79 50L74 64H88Z"/>
+  </defs>
+  <use xlink:href="#sign" stroke="#10181C" stroke-width="9"/>
+  <use xlink:href="#sign" stroke="#F8DC92" stroke-width="1.6" fill="#FEC43C" fill-rule="evenodd"/>
+</svg>

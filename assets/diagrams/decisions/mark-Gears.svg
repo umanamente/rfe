@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="128" height="128" viewBox="0 0 100 100" fill="none"
+     stroke-linejoin="round" stroke-linecap="round">
+  <title>Machinery</title>
+  <defs>
+    <path id="sign" d="M75.869 39.285 L77.326 43.892 L86.521 44.068 L86.521 55.932 L77.326 56.108 L75.869 60.715
+           L73.641 65.003 L80.019 71.63 L71.63 80.019 L65.003 73.641 L60.715 75.869
+           L56.108 77.326 L55.932 86.521 L44.068 86.521 L43.892 77.326 L39.285 75.869
+           L34.997 73.641 L28.37 80.019 L19.981 71.63 L26.359 65.003 L24.131 60.715
+           L22.674 56.108 L13.479 55.932 L13.479 44.068 L22.674 43.892 L24.131 39.285
+           L26.359 34.997 L19.981 28.37 L28.37 19.981 L34.997 26.359 L39.285 24.131
+           L43.892 22.674 L44.068 13.479 L55.932 13.479 L56.108 22.674 L60.715 24.131
+           L65.003 26.359 L71.63 19.981 L80.019 28.37 L73.641 34.997Z M61 50A11 11 0 1 1 39 50A11 11 0 1 1 61 50Z"/>
+  </defs>
+  <use xlink:href="#sign" stroke="#10181C" stroke-width="9"/>
+  <use xlink:href="#sign" stroke="#C0E0FF" stroke-width="1.6" fill="#9ACBFF" fill-rule="evenodd"/>
+</svg>

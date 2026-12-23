@@ -1,0 +1,54 @@
+<header>
+  <h1>Safety devices</h1>
+  <p class="lead">Breakers protect a power grid with large batteries. They take the surge of a short circuit, so that the stored power does not explode.</p>
+  <img src="live/devices/Building_RTCircuitBreaker_300k.webp" alt="">
+</header>
+
+<controls>
+  <div class="seg" data-name="add" role="group" aria-label="Cause a short circuit"><button data-v="0">Short circuit: small grid</button><button data-v="1">Large grid</button><button data-v="2">Both</button></div>
+  <label class="range">Charge of the batteries <output></output><input id="breakers-level" type="range" min="5" max="100" step="5" data-parts="100"></label>
+  <div class="seg" data-name="look" role="group" aria-label="Camera"><button data-v="0">Whole room</button><button data-v="1">Breaker 30k</button><button data-v="2">Breaker 300k</button></div>
+  <label class="sw"><input id="breakers-help" type="checkbox"><i></i>A colonist turns breakers on again</label>
+  <label class="sw"><input id="breakers-faults" type="checkbox"><i></i>Random short circuits</label>
+</controls>
+
+<hint>Click a cable or a battery to cause a short circuit. Click a breaker to turn it on or off.</hint>
+
+<article>
+  <p class="note">The breakers appear only together with the mod <b>RT Fuse</b>. That mod decides how a breaker reacts, and RimFactory Evolved adds these two large models with their moving switches.</p><p>Without a breaker, a short circuit empties all batteries of the grid in one explosion. The more power they hold, the larger the explosion is.</p>
+
+  <h2>Which breaker to build</h2>
+  <div class="models">
+    <figure><img src="live/devices/Building_RTCircuitBreaker_30k.webp" alt="Breaker 30k"><figcaption><b>Breaker 30k</b><span>Takes up to {{Building_RTCircuitBreaker_30k.surge}} W·d. That is enough for one battery of 16 kW·d or a few of 4 kW·d. In the scene, it protects one battery of 64 kW·d.</span><button class="try" data-do="level=45;help=1;add=0">A surge that it can take</button></figcaption></figure>
+    <figure><img src="live/devices/Building_RTCircuitBreaker_300k.webp" alt="Breaker 300k"><figcaption><b>Breaker 300k</b><span>Has two blades and takes up to {{Building_RTCircuitBreaker_300k.surge}} W·d. In the scene, it protects batteries of 64 and 256 kW·d.</span><button class="try" data-do="level=85;help=1;add=1">Test it at 85%</button></figcaption></figure>
+  </div>
+
+  <div class="wide"><table class="spec">
+    <thead><tr><th></th><th>Breaker 30k</th><th>Breaker 300k</th></tr></thead>
+    <tbody>
+      <tr><th>Largest surge</th><td>{{Building_RTCircuitBreaker_30k.surge}} W·d</td><td>{{Building_RTCircuitBreaker_300k.surge}} W·d</td></tr>
+      <tr><th>Size</th><td>{{Building_RTCircuitBreaker_30k.size}}</td><td>{{Building_RTCircuitBreaker_300k.size}}</td></tr>
+      <tr><th>Power</th><td>None</td><td>None</td></tr>
+      <tr><th>Steel</th><td>{{Building_RTCircuitBreaker_30k.steel}}</td><td>{{Building_RTCircuitBreaker_300k.steel}}</td></tr>
+      <tr><th>Plasteel</th><td>{{Building_RTCircuitBreaker_30k.plasteel}}</td><td>{{Building_RTCircuitBreaker_300k.plasteel}}</td></tr>
+      <tr><th>Components</th><td>{{Building_RTCircuitBreaker_30k.components}}</td><td>{{Building_RTCircuitBreaker_300k.components}}</td></tr>
+      <tr><th>Work</th><td>{{Building_RTCircuitBreaker_30k.work}}</td><td>{{Building_RTCircuitBreaker_300k.work}}</td></tr>
+      <tr><th>Research</th><td>{{Building_RTCircuitBreaker_30k.research}}</td><td>{{Building_RTCircuitBreaker_300k.research}}</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Set it up</h2>
+  <ol class="steps">
+    <li><b>Add up your batteries.</b> The breaker must take the charge of all batteries in the grid together.  <button class="try" data-do="level=100;help=1;add=0">Too much for the small breaker</button></li>
+    <li><b>Connect the breaker.</b> Put it anywhere on the same power grid. It carries power like a cable.</li>
+    <li><b>Turn it on after it trips.</b> A tripped breaker protects nothing. A colonist turns it on again, as with any other switch.  <button class="try" data-do="help=0;level=45;add=0">See it stay off</button></li>
+  </ol>
+
+  <h2>If something goes wrong</h2>
+  <dl class="faults">
+    <div><dt>There was still an explosion</dt><dd>The batteries held more than the breaker can take. Add a second breaker or split the grid. <button class="try" data-do="level=100;add=2">Overload both</button></dd></div>
+    <div><dt>The breaker does not protect the grid</dt><dd>It is turned off after the last surge. Send a colonist to turn it on.</dd></div>
+    <div><dt>The batteries are empty</dt><dd>That is normal after a short circuit. The breaker prevents the explosion, but the stored power is lost.</dd></div>
+    <div><dt>The breakers are not in the menu</dt><dd>You need the mod RT Fuse and both research projects.</dd></div>
+  </dl>
+</article>

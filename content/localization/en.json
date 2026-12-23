@@ -1,0 +1,24 @@
+{
+  "ui": {
+    "size": "Size",
+    "cost": "Cost",
+    "powerUse": "Power",
+    "stores": "Capacity",
+    "researchNeeded": "Research",
+    "requires": "Requires",
+    "tile": "Floor tile",
+    "none": "None",
+    "work": "Work",
+    "skill": "Construction skill",
+    "of": "any of",
+    "catalog": "Device catalog",
+    "catalogIntro": "All devices with default settings. Mod settings, difficulty and other mods can change these values.",
+    "search": "Name or defName",
+    "category": "Category",
+    "all": "All",
+    "shown": "Shown",
+    "nothing": "No devices match these filters.",
+    "live": "See it at work", "liveSimilar": "See similar devices at work", "liveNote": "A live demo that runs the mod’s own code"
+  },
+  "categories": {}
+}

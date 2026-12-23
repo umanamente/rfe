@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="128" height="128" viewBox="0 0 100 100" fill="none"
+     stroke-linejoin="round" stroke-linecap="round">
+  <title>Cold</title>
+  <defs>
+    <path id="branch" d="M50 50V12M39 20L50 31L61 20"/>
+    <g id="snowflake">
+      <use xlink:href="#branch"/>
+      <use xlink:href="#branch" transform="rotate(60 50 50)"/>
+      <use xlink:href="#branch" transform="rotate(120 50 50)"/>
+      <use xlink:href="#branch" transform="rotate(180 50 50)"/>
+      <use xlink:href="#branch" transform="rotate(240 50 50)"/>
+      <use xlink:href="#branch" transform="rotate(300 50 50)"/>
+    </g>
+  </defs>
+  <use xlink:href="#snowflake" stroke="#10181C" stroke-width="16.5"/>
+  <use xlink:href="#snowflake" stroke="#63DDFF" stroke-width="8"/>
+</svg>

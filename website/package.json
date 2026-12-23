@@ -1,0 +1,29 @@
+{
+  "name": "rimfactory-evolved-site",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "prepare-mod": "node ../tools/import/sync.mjs",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "node tools/check.mjs",
+    "test": "node --test tests/*.test.mjs ../tests/*.test.mjs",
+    "all": "npm run prepare-mod && npm test && npm run build && npm run check && npm run manifest",
+    "manifest": "node tools/manifest.mjs",
+    "live": "node tools/build-live.mjs",
+    "texts": "node ../tools/import/sync.mjs --texts"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "0.43.4",
+    "@shikijs/langs": "4.7.0",
+    "astro": "7.5.3",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

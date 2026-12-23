@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two examples of the 365 days. If nothing follows the RimWorld version that broke the mod, forks are allowed on day 365. If the mod is updated on day 130, the count starts again and ends on day 495." viewBox="0 0 880 360" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#f5f2e9"><rect width="880" height="360" rx="6" fill="#183438"/>
+<text x="40" y="46" font-weight="600">No update follows</text>
+<rect x="40" y="70" width="521" height="36" rx="3" fill="#efba68"/><text x="301" y="94" text-anchor="middle" fill="#122b2e">365 days without an update</text>
+<rect x="561" y="70" width="279" height="36" rx="3" fill="#7fc9bd"/><text x="701" y="94" text-anchor="middle" fill="#122b2e">Forks allowed</text>
+<path d="M40 64v48" stroke="#f5f2e9" stroke-width="2"/><text x="40" y="132" text-anchor="start" fill="#c9d6d1" font-size="15">New RimWorld version breaks the mod</text>
+<path d="M561 64v48" stroke="#f5f2e9" stroke-width="2"/><text x="561" y="132" text-anchor="middle" fill="#c9d6d1" font-size="15">Day 365</text>
+<text x="40" y="206" font-weight="600">The mod is updated once, but still does not work</text>
+<rect x="40" y="230" width="186" height="36" rx="3" fill="#47666a"/><text x="133" y="254" text-anchor="middle" fill="#f5f2e9">130 days</text>
+<rect x="226" y="230" width="521" height="36" rx="3" fill="#efba68"/><text x="486" y="254" text-anchor="middle" fill="#122b2e">365 days without an update</text>
+<rect x="747" y="230" width="93" height="36" rx="3" fill="#7fc9bd"/><text x="794" y="254" text-anchor="middle" fill="#122b2e">Forks</text>
+<path d="M40 224v48" stroke="#f5f2e9" stroke-width="2"/><text x="40" y="292" text-anchor="start" fill="#c9d6d1" font-size="15">New RimWorld version</text>
+<path d="M226 224v48" stroke="#f5f2e9" stroke-width="2"/><text x="226" y="292" text-anchor="start" fill="#c9d6d1" font-size="15">Update</text>
+<path d="M747 224v48" stroke="#f5f2e9" stroke-width="2"/><text x="747" y="292" text-anchor="middle" fill="#c9d6d1" font-size="15">Day 495</text>
+</svg>

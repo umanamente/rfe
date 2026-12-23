@@ -1,0 +1,81 @@
+<header>
+  <h1>Wagons</h1>
+  <p class="lead">Storage on wheels that drives to the building site, so your builders do not have to walk to the warehouse for every wall.</p>
+  <img src="live/devices/RFE_WagonCaravan.webp" alt="">
+</header>
+
+<controls>
+  <div class="seg" data-name="model" role="group" aria-label="Wagon"><button data-v="1">Construction wagon</button><button data-v="2">Courier</button><button data-v="3">Caravan</button></div>
+  <div class="seg" data-name="steer" role="group" aria-label="Steering"><button data-v="0">Standard</button><button data-v="1">45° axle</button><button data-v="2">Both axles</button><button data-v="3">Turn on the spot</button><button data-v="4">Folding</button></div>
+  <label class="range">Engine <output></output><input id="wagons-engine" type="range" min="0" max="3" step="1"></label>
+  <div class="seg" data-name="bay" role="group" aria-label="Drone bay"><button data-v="0">None</button><button data-v="1">1 drone</button><button data-v="2">2 drones</button><button data-v="3">3 drones</button></div>
+  <label class="sw"><input id="wagons-cutter" type="checkbox"><i></i>Road cutter</label>
+  <label class="sw"><input id="wagons-auto" type="checkbox"><i></i>Automatic trips</label>
+  <div class="seg" data-name="look" role="group" aria-label="Camera"><button data-v="0">Whole site</button><button data-v="1">Follow the wagon</button></div>
+</controls>
+
+<hint>Click the ground to send the parked wagon there. It finds its own way. After a while it goes on with its work.</hint>
+
+<article>
+  <p>The mod plans every trip on this page: the curves, the turns in several moves, the speed in each bend. The wheels steer and roll as they do in the game.</p>
+
+  <h2>Four entries in the menu</h2>
+  <div class="models">
+    <figure><img src="live/devices/RFE_WagonPlatform.webp" alt="Construction wagon"><figcaption><b>Construction wagon</b><span>The wide first one. You choose where it goes, and haulers load it.</span><button class="try" data-do="model=1;steer=0">Drive it</button></figcaption></figure>
+    <figure><img src="live/devices/RFE_WagonCourier.webp" alt="Construction courier"><figcaption><b>Construction courier</b><span>A narrow one for doors, corridors and gaps between trees. It takes material from digital storage without a cable and plans its own trips.</span><button class="try" data-do="model=2;steer=0">Drive it</button></figcaption></figure>
+    <figure><img src="live/devices/RFE_WagonCaravan.webp" alt="Construction caravan"><figcaption><b>Construction caravan</b><span>A longer courier. With the best steering it bends in two places.</span><button class="try" data-do="model=3;steer=4;look=1">Let it fold</button></figcaption></figure>
+    <figure><img src="live/devices/RFE_WagonService.webp" alt="Wagon upgrade"><figcaption><b>Wagon upgrade</b><span>The order that brings the parts of a new module to a parked wagon. It comes from the <b>Upgrades</b> tab.</span><button class="try" data-do="bay=2">Add a drone bay</button></figcaption></figure>
+  </div>
+
+  <div class="wide"><table class="spec">
+    <thead><tr><th></th><th>Construction wagon</th><th>Courier</th><th>Caravan</th></tr></thead>
+    <tbody>
+      <tr><th>Size</th><td>{{RFE_WagonPlatform.size}}</td><td>{{RFE_WagonCourier.size}}</td><td>{{RFE_WagonCaravan.size}}</td></tr>
+      <tr><th>Trips</th><td>You choose</td><td>You choose or automatic</td><td>You choose or automatic</td></tr>
+      <tr><th>Supply</th><td>Haulers</td><td>Haulers and digital storage</td><td>Haulers and digital storage</td></tr>
+      <tr><th>Cargo slots</th><td>{{code.wagonSlots}}, up to {{code.wagonMostSlots}}</td><td>{{code.courierSlots}}, up to 4</td><td>{{code.courierSlots}}, up to 4</td></tr>
+      <tr><th>Durability</th><td>{{RFE_WagonPlatform.hp}}</td><td>{{RFE_WagonCourier.hp}}</td><td>{{RFE_WagonCaravan.hp}}</td></tr>
+      <tr><th>Construction skill</th><td>{{RFE_WagonPlatform.build}}</td><td>{{RFE_WagonCourier.build}}</td><td>{{RFE_WagonCaravan.build}}</td></tr>
+      <tr><th>Work</th><td>{{RFE_WagonPlatform.work}}</td><td>{{RFE_WagonCourier.work}}</td><td>{{RFE_WagonCaravan.work}}</td></tr>
+      <tr><th>Fuel</th><td>Chemfuel, {{RFE_WagonPlatform.fuel}}</td><td>Chemfuel, {{RFE_WagonCourier.fuel}}</td><td>Chemfuel, {{RFE_WagonCaravan.fuel}}</td></tr>
+      <tr><th>Research</th><td>{{RFE_WagonPlatform.research}}</td><td>{{RFE_WagonCourier.research}}</td><td>{{RFE_WagonCaravan.research}}</td></tr>
+    </tbody>
+  </table></div>
+
+  <p class="note">The first construction wagon costs {{RFE_WagonPlatform.steel}} steel and {{RFE_WagonPlatform.components}} components. Each further wagon on the map costs much more, so upgrade the one you have.</p>
+
+  <h2>Upgrades</h2>
+  <p>Upgrades need the “wagon modernization” research. Each module gets better on its own, and prices do not rise with the number of wagons.</p><div class="wide"><table class="spec">
+    <thead><tr><th></th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><th>Steering</th><td>Tighter turns, up to a turn on the spot. Couriers and caravans can also fold. <button class="try" data-do="steer=3;model=1">Turn on the spot</button></td></tr>
+      <tr><th>Engine</th><td>Drives faster, from {{code.engineSlowest}} to {{code.engineFastest}} cells per second. <button class="try" data-do="engine=3">Best engine</button></td></tr>
+      <tr><th>Road cutter</th><td>Cuts wild trees when that saves time. <button class="try" data-do="cutter=1;auto=1">Cut through the pass</button></td></tr>
+      <tr><th>Drone bay</th><td>Up to three drones build around the parked wagon. <button class="try" data-do="bay=3">Three drones</button></td></tr>
+      <tr><th>Cargo bed</th><td>More slots for material.</td></tr>
+      <tr><th>Hydraulic jacks</th><td>Parks and leaves faster.</td></tr>
+      <tr><th>Fuel system</th><td>Drives farther with the same fuel.</td></tr>
+      <tr><th>Terrain tyres</th><td>Loses less speed on rough ground. For the construction wagon.</td></tr>
+      <tr><th>Receiver and controller</th><td>Faster wireless delivery and more linked storage units.</td></tr>
+      <tr><th>Two-way gateway</th><td>Sends extra cargo back to linked storage.</td></tr>
+      <tr><th>Network refueling</th><td>Takes chemfuel from linked storage.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Set it up</h2>
+  <ol class="steps">
+    <li><b>Build it.</b> All wagons share one button in the <b>Industrial</b> menu. The whole wagon must fit on free ground.</li>
+    <li><b>Load it.</b> Open <b>Supplies</b>. <b>Auto-fill free slots</b> watches the plans nearby and orders what is missing. You can also pin a material.</li>
+    <li><b>Send it.</b> Press <b>Move wagon</b> and choose a place. Couriers and caravans can also use <b>Automatic dispatch</b>. <button class="try" data-do="auto=0">Only my orders</button></li>
+    <li><b>Link the storage.</b> For wireless delivery open <b>Links</b>, connect a powered digital storage unit and turn on <b>Wireless delivery</b>. You can keep a reserve in storage. <button class="try" data-do="model=2;auto=1">See wireless delivery</button></li>
+  </ol>
+
+  <h2>If something goes wrong</h2>
+  <dl class="faults">
+    <div><dt>It does not leave</dt><dd>It needs chemfuel. It also waits while a colonist or a drone still uses its cargo.</dd></div>
+    <div><dt>It finds no way</dt><dd>The whole wagon must fit through every gap and on the place where it parks. The construction wagon cannot pass doors.</dd></div>
+    <div><dt>It cannot turn</dt><dd>Widen the corner or upgrade the steering. <button class="try" data-do="steer=2">Try both axles</button></dd></div>
+    <div><dt>It carries the wrong material</dt><dd>Check the pins and the auto-fill in <b>Supplies</b>.</dd></div>
+    <div><dt>Wireless delivery does nothing</dt><dd>The linked storage unit needs power, and the reserve may hold the material back.</dd></div>
+  </dl>
+</article>

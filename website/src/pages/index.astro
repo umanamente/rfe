@@ -1,0 +1,38 @@
+---
+import home from '../../../content/pages/home.json';
+import build from '../generated/build.json';
+import Case from '../components/Case.astro';
+import Buildings from '../components/Buildings.astro';
+import Site from '../layouts/Site.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const count = (text: string) => text.replace(/\{(\w+)\}/g, (_, name) => String((build as Record<string, unknown>)[name]));
+---
+<Site title="RimFactory Evolved" description={home.lead} page="factory">
+  <main id="main" data-pagefind-body>
+    <div class="banner"><div role="img" aria-label="RimFactory Evolved"></div></div>
+    <section class="head"><div><h1>{home.title}</h1><p class="lead">{home.lead}</p></div></section>
+    <section class="live" aria-label="Live scene">
+      <h2>{home.scene.title}</h2>
+      <p>{home.scene.text}</p>
+      <Case>
+        <div class="row">
+          <div class="seg" data-name="order" role="group" aria-label="The assemblers make">
+            <button data-v="0"><img src={`${base}/live/textures/Site/Items/Component.webp`} alt="" />Components</button>
+            <button data-v="1"><img src={`${base}/live/textures/Site/Items/Chip.webp`} alt="" />AI chips</button>
+            <button data-v="2"><img src={`${base}/live/textures/Site/Items/Helmet.webp`} alt="" />Helmets</button>
+          </div>
+          <label class="sw"><input id="factory-feed" type="checkbox" /><i></i>Scrap supply</label>
+          <label class="sw"><input id="factory-drones" type="checkbox" /><i></i>Drones</label>
+          <label class="sw"><input id="factory-power" type="checkbox" /><i></i>Power</label>
+        </div>
+      </Case>
+      <p class="hint">Some work is faster here than in the game.</p>
+      <nav class="jump" aria-label="Devices in the scene"><span>In this scene:</span>{home.scene.devices.map(d => <a href={`${base}/guide/${d.article}/`}>{d.title}</a>)}</nav>
+    </section>
+    <div class="cards">
+      {home.cards.map(card => <a href={`${base}/${card.link}/`}><img src={base + '/live/devices/' + card.picture + '.webp'} alt="" width="120" height="120" /><b>{card.title}</b><span>{count(card.text)}</span></a>)}
+    </div>
+  </main>
+  <Buildings />
+  <script>import '../guide/page.js';</script>
+</Site>

@@ -1,0 +1,53 @@
+<header>
+  <h1>Art machine</h1>
+  <p class="lead">A big 3D printer for sculptures. It needs no bench and no artist, and with luck it prints a one of a kind memorial.</p>
+  <img src="live/devices/PRF_MrTsArtMachine.webp" alt="">
+</header>
+
+<controls>
+  <div class="seg" data-name="size" role="group" aria-label="Sculpture"><button data-v="0">Large and grand</button><button data-v="1">Small</button><button data-v="2">Large</button><button data-v="3">Grand</button></div>
+  <div class="seg" data-name="stone" role="group" aria-label="Stone"><button data-v="0">All</button><button data-v="1">Granite</button><button data-v="2">Sandstone</button><button data-v="3">Marble</button><button data-v="4">Slate</button></div>
+  <label class="sw"><input id="art-feed" type="checkbox"><i></i>Stone arrives</label>
+  <label class="sw"><input id="art-power" type="checkbox"><i></i>Power</label>
+</controls>
+
+<hint>Click a printer to change the size it prints. The newest works go on show in the gallery below.</hint>
+
+<article>
+  <p>The printer shows the sculpture while it grows. The picture is the piece you will get, in the color of its material. An <a href="#furnaces">automatic mason</a> on the left cuts the blocks.</p>
+
+  <div class="wide"><table class="spec">
+    <thead><tr><th></th><th>Thornsworth's art machine</th></tr></thead>
+    <tbody>
+      <tr><th>Size</th><td>{{PRF_MrTsArtMachine.size}}</td></tr>
+      <tr><th>Power</th><td>{{PRF_MrTsArtMachine.power}}</td></tr>
+      <tr><th>Artistic skill</th><td>{{PRF_MrTsArtMachine.skill:Artistic}}</td></tr>
+      <tr><th>Work speed</th><td>{{PRF_MrTsArtMachine.speed|percent}}</td></tr>
+      <tr><th>Steel</th><td>{{PRF_MrTsArtMachine.steel}}</td></tr>
+      <tr><th>Components</th><td>{{PRF_MrTsArtMachine.components}}</td></tr>
+      <tr><th>Advanced components</th><td>{{PRF_MrTsArtMachine.advanced}}</td></tr>
+      <tr><th>Medium machine frame</th><td>{{PRF_MrTsArtMachine.mediumFrames}}</td></tr>
+      <tr><th>Robotic arm</th><td>{{PRF_MrTsArtMachine.arms}}</td></tr>
+      <tr><th>Advanced AI core</th><td>{{PRF_MrTsArtMachine.cores}}</td></tr>
+      <tr><th>Research</th><td>{{PRF_MrTsArtMachine.research}}</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Set it up</h2>
+  <ol class="steps">
+    <li><b>Build it.</b> It is in the <b>Industrial</b> menu. White cells show where it takes material, and the yellow cell is the output.</li>
+    <li><b>Add bills.</b> It knows every recipe of the art bench, also those from other mods. <button class="try" data-do="size=3;feed=1;power=1">Print grand sculptures</button></li>
+    <li><b>Bring material.</b> Put blocks, wood or metal on the white cells, or let a belt pass by. <button class="try" data-do="stone=3;feed=1;power=1">Only marble</button></li>
+    <li><b>Choose the output.</b> Press <b>Output</b> to pick the cell. Finished pieces can go onto a belt or into storage.</li>
+  </ol>
+
+  <h2>Thornsworth and the memorials</h2>
+  <p>The machine is named after a member of the RimFactory team who loved 3D printers. A large sculpture of masterwork quality may become a unique legendary piece from the memorial collection. The <b>Collection</b> tab shows which ones you have found. See <a href="#steles">Steles</a>.</p>
+
+  <h2>If something goes wrong</h2>
+  <dl class="faults">
+    <div><dt>It does not start</dt><dd>There is not enough of one material in the white cells. One sculpture is made of one material. <button class="try" data-do="feed=0">Stop the stone</button></dd></div>
+    <div><dt>It has finished but does not go on</dt><dd>The output cell is occupied. The sculpture waits inside.</dd></div>
+    <div><dt>Progress stops</dt><dd>The power is out or the machine has broken down. The print goes on from the same line later. <button class="try" data-do="power=0">Cut the power</button></dd></div>
+  </dl>
+</article>

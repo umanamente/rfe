@@ -1,0 +1,80 @@
+name: Check the site
+
+# Builds the whole site and tests it in Chrome. Nothing is published here.
+on:
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      tag: { type: string, default: '' }
+      revision: { type: string, default: '' }
+      pages: { type: boolean, default: false }
+    secrets:
+      MOD_READ_KEY: { required: false }
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # Articles name pictures by commit, so the build needs the history of this repository.
+      - uses: actions/checkout@v7
+        with: { path: promo, fetch-depth: 0, persist-credentials: false }
+
+      - name: Choose the version of the mod
+        id: mod
+        working-directory: promo
+        env:
+          TAG: ${{ inputs.tag }}
+          REVISION: ${{ inputs.revision }}
+        run: |
+          if [ -n "$TAG" ]; then node tools/publishing/release.mjs set "$TAG" "$REVISION"; fi
+          echo "revision=$(jq -r .mod.revision config/site.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Remind about the key of the mod
+        env:
+          KEY: ${{ secrets.MOD_READ_KEY }}
+        run: |
+          status=$(curl -s -o /dev/null -w '%{http_code}' https://github.com/umanamente/rimfactory-evolved || true)
+          if [ -n "$KEY" ] && [ "$status" = 200 ]; then
+            echo "::warning title=Remove MOD_READ_KEY::The mod is public now. Delete the secret MOD_READ_KEY here and the deploy key in the mod, see docs/PUBLISHING.md."
+          fi
+
+      # MOD_READ_KEY is a read-only deploy key of the mod. It is needed only while that repository is private.
+      - uses: actions/checkout@v7
+        with:
+          repository: umanamente/rimfactory-evolved
+          ref: ${{ steps.mod.outputs.revision }}
+          path: RimFactoryEvolved
+          ssh-key: ${{ secrets.MOD_READ_KEY }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm, cache-dependency-path: promo/website/package-lock.json }
+      - uses: actions/setup-dotnet@v6
+        with: { dotnet-version: 10.0.x }
+      - uses: actions/setup-python@v7
+        with: { python-version: '3.13' }
+      - run: pip install resvg-py==0.5.0
+
+      # Pictures that were converted before are taken from here.
+      - uses: actions/cache@v6
+        with:
+          path: promo/website/.cache/media
+          key: media-${{ hashFiles('promo/tools/import/documentation/media.mjs') }}-${{ steps.mod.outputs.revision }}
+          restore-keys: media-${{ hashFiles('promo/tools/import/documentation/media.mjs') }}-
+
+      - run: npm ci
+        working-directory: promo/website
+      - run: npm run all
+        working-directory: promo/website
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: reports, path: promo/website/reports, retention-days: 7, if-no-files-found: ignore }
+      - uses: actions/upload-pages-artifact@v5
+        if: inputs.pages
+        with: { path: promo/website/dist, retention-days: 1 }

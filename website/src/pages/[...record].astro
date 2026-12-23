@@ -1,0 +1,30 @@
+---
+/** Decisions and the project history, as they stand in the mod. */
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import build from '../generated/build.json';
+import groups from '../generated/decisions.json';
+import Site from '../layouts/Site.astro';
+import '../styles/panels.css';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('library');
+  return entries.filter(e => e.data.route !== 'decisions').map(entry => ({ params: { record: entry.data.route }, props: { entry } }));
+}
+interface Props { entry: CollectionEntry<'library'> }
+const { entry } = Astro.props;
+const { title, description, source, route } = entry.data;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const all = groups.flatMap(g => g.records.map(r => ({ ...r, group: g.name }))), at = all.findIndex(r => r.route === route), record = all[at];
+const { Content } = await render(entry);
+---
+<Site {title} {description} section="decisions">
+  <main id="main" data-pagefind-body>
+    <p class="crumb" data-pagefind-ignore><a href={`${base}/decisions/`}>Behind the Scenes</a>{record && <><span>{record.group}</span><span>{record.date} 2026</span></>}</p>
+    <article class="text record"><h1>{title}</h1><Content /></article>
+    {record && <nav class="next" aria-label="More stories" data-pagefind-ignore>
+      {[all[at - 1], all[at + 1]].map((r, i) => r ? <a href={`${base}/${r.route}/`}><small>{i ? 'Next' : 'Previous'}</small><b>{r.title}</b></a> : <span />)}
+    </nav>}
+    {build.repository && <p class="crumb" data-pagefind-ignore><a href={`${build.repository}/blob/${build.revision}/${source}`}>This article in the mod’s repository</a></p>}
+  </main>
+  <script>if (document.querySelector('.panel')) import('../decisions/panels.js');</script>
+</Site>

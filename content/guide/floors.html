@@ -1,0 +1,51 @@
+<header>
+  <h1>Industrial floors</h1>
+  <p class="lead">Tinted concrete and striped steel tiles mark walkways, work areas and dangerous places in your factory.</p>
+  <img src="live/devices/PRF_StripedTileRight.webp" alt="">
+</header>
+
+<controls>
+  <div class="seg tools" data-name="paint" role="group" aria-label="Floor to lay"><button data-v="0"><img src="live/devices/PRF_ConcreteYellow.webp" alt="">Yellow</button><button data-v="1"><img src="live/devices/PRF_ConcreteBlack.webp" alt="">Black</button><button data-v="2"><img src="live/devices/PRF_ConcreteDarkGrey.webp" alt="">Dark grey</button><button data-v="3"><img src="live/devices/PRF_ConcreteWhite.webp" alt="">White</button><button data-v="4"><img src="live/devices/PRF_StripedTileRight.webp" alt="">Stripes right</button><button data-v="5"><img src="live/devices/PRF_StripedTileLeft.webp" alt="">Stripes left</button><button data-v="6">Bare soil</button></div>
+  <div class="seg" data-name="plan" role="group" aria-label="Floor plan"><button data-v="0">Workshop</button><button data-v="1">No floor</button></div>
+</controls>
+
+<hint>Drag across the ground to lay the floor.</hint>
+
+<article>
+  <p>The shader of the mod draws the concrete without a repeating pattern: every scratch and stain is in its own place. Where the floor meets soil, it gets a chipped edge with grit. Two colors of concrete share a painted line, and striped tiles have a joint.</p>
+
+  <h2>Which floor for what</h2>
+  <div class="models">
+    <figure><img src="live/devices/PRF_ConcreteYellow.webp" alt="Yellow concrete"><figcaption><b>Yellow concrete</b><span>For borders of roads and lanes for hauling.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_ConcreteWhite.webp" alt="White concrete"><figcaption><b>White concrete</b><span>For walkways, laboratories and kitchens.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_ConcreteDarkGrey.webp" alt="Dark grey concrete"><figcaption><b>Dark grey concrete</b><span>For workshops. Machines and belts stand out well on it.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_ConcreteBlack.webp" alt="Black concrete"><figcaption><b>Black concrete</b><span>For storage areas.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_StripedTileRight.webp" alt="Striped tile right"><figcaption><b>Striped tile right</b><span>For the edge of a busy or dangerous area. The stripes rise to the right.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_StripedTileLeft.webp" alt="Striped tile left"><figcaption><b>Striped tile left</b><span>The opposite slope. Use both to make symmetrical corners.</span></figcaption></figure>
+  </div>
+
+  <div class="wide"><table class="spec">
+    <thead><tr><th></th><th>Concrete, four colors</th><th>Striped tiles</th></tr></thead>
+    <tbody>
+      <tr><th>Steel per cell</th><td>{{PRF_ConcreteBlack.steel}}</td><td>{{PRF_StripedTileLeft.steel}}</td></tr>
+      <tr><th>Work per cell</th><td>{{PRF_ConcreteBlack.work}}</td><td>{{PRF_StripedTileLeft.work}}</td></tr>
+      <tr><th>Beauty</th><td>{{PRF_ConcreteBlack.beauty|signed}}</td><td>{{PRF_StripedTileLeft.beauty|signed}}</td></tr>
+      <tr><th>Cleanliness</th><td>{{PRF_ConcreteBlack.cleanliness|signed}}</td><td>{{PRF_StripedTileLeft.cleanliness|signed}}</td></tr>
+      <tr><th>Research</th><td>{{PRF_ConcreteBlack.research}}</td><td>{{PRF_StripedTileLeft.research}}</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Set it up</h2>
+  <ol class="steps">
+    <li><b>Open the Floors menu.</b> Concrete and striped tiles have one button each. Press it to choose the color or the slope.</li>
+    <li><b>Drag over the area.</b> Colonists lay the floor cell by cell. Some old floors must be removed first. <button class="try" data-do="plan=1;paint=2">Start with bare soil</button></li>
+    <li><b>Mark the borders.</b> Yellow lines keep walkways free, and stripes show where a machine needs space. <button class="try" data-do="plan=0;paint=0">Look at the workshop</button></li>
+  </ol>
+
+  <h2>If something goes wrong</h2>
+  <dl class="faults">
+    <div><dt>Striped tiles are not in the menu</dt><dd>They need the research <b>Machining</b>. Concrete needs only <b>Stonecutting</b>.</dd></div>
+    <div><dt>Corners look uneven</dt><dd>Change the slope at the corner. The left and the right tile mirror each other.</dd></div>
+    <div><dt>The floor looks dirty at the edge</dt><dd>Grit from the soil lies along the edge. It is only a picture and does not make the room dirty.</dd></div>
+  </dl>
+</article>

@@ -1,0 +1,37 @@
+name: Publish the site
+
+# Every change in main is built and checked. It goes to GitHub Pages only when the repository variable PUBLISH_SITE is "true".
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    uses: ./.github/workflows/check.yml
+    with:
+      pages: ${{ vars.PUBLISH_SITE == 'true' }}
+    secrets:
+      MOD_READ_KEY: ${{ secrets.MOD_READ_KEY }}
+
+  deploy:
+    needs: build
+    if: vars.PUBLISH_SITE == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v6
+      - uses: actions/deploy-pages@v5
+        id: deploy

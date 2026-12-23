@@ -1,0 +1,58 @@
+<header>
+  <h1>Batteries</h1>
+  <p class="lead">They save the surplus of the day for the night. The large ones lose less energy and do not fear the rain.</p>
+  <img src="live/devices/PRF_64k_Battery.webp" alt="">
+</header>
+
+<controls>
+  <label class="range both"><span>Consumption</span><output></output><span>Generation</span><input id="batteries-flow" type="range" min="-100" max="100" step="5"></label>
+  <label class="sw"><input id="batteries-faults" type="checkbox"><i></i>Breakdown</label>
+  <button class="plain" data-do="charge=1">Charge fully</button>
+  <button class="plain" data-do="charge=0">Drain</button>
+</controls>
+
+<hint>The slider sets what is left over: to the right generation is higher, to the left consumption is. A day of the colony passes here in about 25 seconds. The lights on the cases show the charge, and the workshop on the right stops when nothing is left.</hint>
+
+<article>
+  <h2>Which one to build</h2>
+  <div class="models">
+    <figure><img src="live/devices/PRF_4k_Battery.webp" alt="4 kW·d battery"><figcaption><b>4 kW·d battery</b><span>Fits into a single cell. A small reserve for a turret or a freezer.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_16k_Battery.webp" alt="16 kW·d battery"><figcaption><b>16 kW·d battery</b><span>Two cells and four times the reserve.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_64k_Battery.webp" alt="64 kW·d battery"><figcaption><b>64 kW·d battery</b><span>Sealed, so it can stand in the rain. It loses only a tenth of the energy.</span><button class="try" data-do="faults=1">Break it down</button></figcaption></figure>
+    <figure><img src="live/devices/PRF_256k_Battery.webp" alt="256 kW·d battery"><figcaption><b>256 kW·d battery</b><span>Charges without losses and never breaks down.</span><button class="try" data-do="charge=1">Charge it</button></figcaption></figure>
+  </div>
+
+  <div class="wide"><table class="spec">
+    <thead><tr><th></th><th>4 kW·d</th><th>16 kW·d</th><th>64 kW·d</th><th>256 kW·d</th></tr></thead>
+    <tbody>
+      <tr><th>Size</th><td>{{PRF_4k_Battery.size}}</td><td>{{PRF_16k_Battery.size}}</td><td>{{PRF_64k_Battery.size}}</td><td>{{PRF_256k_Battery.size}}</td></tr>
+      <tr><th>Steel</th><td>{{PRF_4k_Battery.steel}}</td><td>{{PRF_16k_Battery.steel}}</td><td>{{PRF_64k_Battery.steel}}</td><td>{{PRF_256k_Battery.steel}}</td></tr>
+      <tr><th>Plasteel</th><td>{{PRF_4k_Battery.plasteel}}</td><td>{{PRF_16k_Battery.plasteel}}</td><td>{{PRF_64k_Battery.plasteel}}</td><td>{{PRF_256k_Battery.plasteel}}</td></tr>
+      <tr><th>Gold</th><td>{{PRF_4k_Battery.gold}}</td><td>{{PRF_16k_Battery.gold}}</td><td>{{PRF_64k_Battery.gold}}</td><td>{{PRF_256k_Battery.gold}}</td></tr>
+      <tr><th>Components</th><td>{{PRF_4k_Battery.components}}</td><td>{{PRF_16k_Battery.components}}</td><td>{{PRF_64k_Battery.components}}</td><td>{{PRF_256k_Battery.components}}</td></tr>
+      <tr><th>Advanced components</th><td>{{PRF_4k_Battery.advanced}}</td><td>{{PRF_16k_Battery.advanced}}</td><td>{{PRF_64k_Battery.advanced}}</td><td>{{PRF_256k_Battery.advanced}}</td></tr>
+      <tr><th>Chips and cores</th><td>{{PRF_4k_Battery.chip}}</td><td>{{PRF_16k_Battery.chip}}</td><td>{{PRF_64k_Battery.chip}}</td><td>{{PRF_256k_Battery.chip}}</td></tr>
+      <tr><th>Efficiency</th><td>{{PRF_4k_Battery.efficiency|percent}}</td><td>{{PRF_16k_Battery.efficiency|percent}}</td><td>{{PRF_64k_Battery.efficiency|percent}}</td><td>{{PRF_256k_Battery.efficiency|percent}}</td></tr>
+      <tr><th>Outdoors</th><td>{{PRF_4k_Battery.rain}}</td><td>{{PRF_16k_Battery.rain}}</td><td>{{PRF_64k_Battery.rain}}</td><td>{{PRF_256k_Battery.rain}}</td></tr>
+      <tr><th>Research</th><td>{{PRF_4k_Battery.research}}</td><td>{{PRF_16k_Battery.research}}</td><td>{{PRF_64k_Battery.research}}</td><td>{{PRF_256k_Battery.research}}</td></tr>
+    </tbody>
+  </table></div>
+
+  <p class="note">A kilowatt-day is the energy that a 1,000 W machine uses in one day. A full 64 kW·d battery runs three quantum assemblers for about three weeks.</p>
+
+  <h2>Set it up</h2>
+  <ol class="steps">
+    <li><b>Connect it to the grid.</b> A battery has no settings. A conduit is enough.</li>
+    <li><b>Compare the day and the night.</b> Generation above consumption charges the batteries. When it falls below, they give the energy back. <button class="try" data-do="flow=-40">Let consumption win</button></li>
+    <li><b>Put the small ones under a roof.</b> Rain can cause a short circuit in the 4 and 16 kW·d batteries.</li>
+    <li><b>Keep a separate reserve.</b> A switch between the grid and one battery saves its charge for an emergency.</li>
+  </ol>
+
+  <h2>If something goes wrong</h2>
+  <dl class="faults">
+    <div><dt>It does not charge</dt><dd>Check the conduit and whether any power is left over.</dd></div>
+    <div><dt>It is empty every morning</dt><dd>Night consumption is too high. Turn machines off or add generators. <button class="try" data-do="flow=-100">Overload the grid</button></dd></div>
+    <div><dt>A short circuit drained everything</dt><dd>Keep a reserve behind a switch.</dd></div>
+    <div><dt>One battery stands dark</dt><dd>It broke down. A colonist repairs it with a component.</dd></div>
+  </dl>
+</article>

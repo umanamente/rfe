@@ -1,0 +1,17 @@
+/* Help and device pages: the colors and fonts of the guide on Starlight's layout. */
+:root {
+  --sl-content-width: 52rem;
+  --sl-font: 'Golos Text', sans-serif;
+  --sl-color-accent-low: #3b2a20; --sl-color-accent: #c2410c; --sl-color-accent-high: #ffb494;
+  --sl-color-white: #ffffff; --sl-color-gray-1: #e9eee9; --sl-color-gray-2: #cdd5d2; --sl-color-gray-3: #a3afad; --sl-color-gray-4: #6b7573; --sl-color-gray-5: #3b4f56; --sl-color-gray-6: #26383e;
+  --sl-color-black: #1d2c31; --sl-color-bg-nav: #1d2c31; --sl-color-bg-sidebar: #1d2c31;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #fbdf9f; --sl-color-accent: #8a5005; --sl-color-accent-high: #5c3603;
+  --sl-color-white: #16302f; --sl-color-gray-1: #1f3a39; --sl-color-gray-2: #2f4a48; --sl-color-gray-3: #55635a; --sl-color-gray-4: #8c8362; --sl-color-gray-5: #dcc491; --sl-color-gray-6: #fbe5b3; --sl-color-gray-7: #fbe9c0;
+  --sl-color-black: #fdf0d2; --sl-color-bg-nav: #fdf0d2; --sl-color-bg-sidebar: #fdf0d2;
+}
+h1, h2, h3, h4 { font-family: Bitter, Georgia, serif; }
+/* Folder names in the generated sidebar are lower case. */
+.sidebar-content summary .group-label > span { display: inline-block; }
+.sidebar-content summary .group-label > span::first-letter { text-transform: uppercase; }

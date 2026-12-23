@@ -1,0 +1,131 @@
+{
+  "english": {
+    "save": ["Fully save compatible", "Replace Project RimFactory Revived with this mod,", "load your save and keep playing."],
+    "logistics": "Conveyor Logistics", "storage": "Digital Storage", "manufacturing": "Manufacturing", "mining": "Mining",
+    "fields": "Fields and Animals", "construction": "Construction", "start": "Getting Started", "switching": "From Revived"
+  },
+  "russian": {
+    "save": ["Сохранения совместимы", "Замените Project RimFactory Revived этим модом,", "загрузите сохранение и играйте дальше."],
+    "language": ["Русский язык поддерживается", "Интерфейс, постройки и описания на русском языке"],
+    "logistics": "Конвейеры и логистика", "storage": "Цифровое хранилище", "manufacturing": "Производство", "mining": "Добыча руды",
+    "fields": "Поля и животные", "construction": "Строительство", "start": "С чего начать", "switching": "Переход с Revived"
+  },
+  "ukrainian": {
+    "save": ["Збереження сумісні", "Замініть Project RimFactory Revived цим модом,", "завантажте збереження і грайте далі."],
+    "language": ["Українська мова підтримується", "Інтерфейс, споруди та описи українською мовою"],
+    "logistics": "Конвеєри та логістика", "storage": "Цифрове сховище", "manufacturing": "Виробництво", "mining": "Видобуток руди",
+    "fields": "Поля і тварини", "construction": "Будівництво", "start": "З чого почати", "switching": "Перехід з Revived"
+  },
+  "schinese": {
+    "save": ["完全兼容旧存档", "用本模组替换 Project RimFactory Revived，", "读取存档即可继续游戏。"],
+    "language": ["支持简体中文", "界面、建筑和说明提供简体中文"],
+    "logistics": "传送带物流", "storage": "数字存储", "manufacturing": "生产制造", "mining": "采矿",
+    "fields": "农田与动物", "construction": "建造", "start": "快速入门", "switching": "从 Revived 迁移"
+  },
+  "tchinese": {
+    "save": ["完全相容舊存檔", "用本模組取代 Project RimFactory Revived，", "讀取存檔即可繼續遊戲。"],
+    "language": ["支援繁體中文", "介面、建築與說明提供繁體中文"],
+    "logistics": "輸送帶物流", "storage": "數位儲存", "manufacturing": "生產製造", "mining": "採礦",
+    "fields": "農田與動物", "construction": "建造", "start": "快速入門", "switching": "從 Revived 轉移"
+  },
+  "koreana": {
+    "save": ["기존 저장 파일 완벽 호환", "Project RimFactory Revived를 이 모드로 바꾸고", "저장 파일을 불러와 계속 플레이하세요."],
+    "language": ["한국어 지원", "인터페이스, 건물, 설명을 한국어로 제공"],
+    "logistics": "컨베이어 물류", "storage": "디지털 저장고", "manufacturing": "생산", "mining": "채굴",
+    "fields": "농장과 동물", "construction": "건설", "start": "시작하기", "switching": "Revived에서 옮기기"
+  },
+  "brazilian": {
+    "save": ["Compatível com seus saves", "Troque o Project RimFactory Revived por este mod,", "carregue o save e continue jogando."],
+    "language": ["Disponível em português", "Interface, construções e descrições em português"],
+    "logistics": "Logística e esteiras", "storage": "Armazenamento digital", "manufacturing": "Produção", "mining": "Mineração",
+    "fields": "Campos e animais", "construction": "Construção", "start": "Primeiros passos", "switching": "Vindo do Revived"
+  },
+  "italian": {
+    "save": ["Salvataggi compatibili", "Sostituisci Project RimFactory Revived con questa mod,", "carica il salvataggio e continua a giocare."],
+    "language": ["Lingua italiana supportata", "Interfaccia, edifici e descrizioni in italiano"],
+    "logistics": "Nastri e logistica", "storage": "Deposito digitale", "manufacturing": "Produzione", "mining": "Estrazione",
+    "fields": "Campi e animali", "construction": "Costruzione", "start": "Primi passi", "switching": "Da Revived"
+  },
+  "finnish": {
+    "save": ["Tallennukset toimivat", "Vaihda Project RimFactory Revived tähän modiin,", "lataa tallennus ja jatka pelaamista."],
+    "language": ["Suomen kieli tuettu", "Käyttöliittymä, rakennukset ja kuvaukset suomeksi"],
+    "logistics": "Hihnat ja logistiikka", "storage": "Digitaalinen varasto", "manufacturing": "Tuotanto", "mining": "Louhinta",
+    "fields": "Pellot ja eläimet", "construction": "Rakentaminen", "start": "Näin aloitat", "switching": "Vaihto Revivedistä"
+  },
+  "french": {
+    "save": ["Sauvegardes compatibles", "Remplacez Project RimFactory Revived par ce mod,", "chargez votre partie et continuez à jouer."],
+    "language": ["Français pris en charge", "Interface, bâtiments et descriptions en français"],
+    "logistics": "Convoyeurs et logistique", "storage": "Stockage numérique", "manufacturing": "Production", "mining": "Extraction",
+    "fields": "Champs et animaux", "construction": "Construction", "start": "Premiers pas", "switching": "Depuis Revived"
+  },
+  "german": {
+    "save": ["Spielstände bleiben nutzbar", "Ersetze Project RimFactory Revived durch diese Mod,", "lade deinen Spielstand und spiel weiter."],
+    "language": ["Deutsch wird unterstützt", "Oberfläche, Gebäude und Beschreibungen auf Deutsch"],
+    "logistics": "Förderbänder und Logistik", "storage": "Digitallager", "manufacturing": "Produktion", "mining": "Bergbau",
+    "fields": "Felder und Tiere", "construction": "Bauwesen", "start": "Erste Schritte", "switching": "Umstieg von Revived"
+  },
+  "spanish": {
+    "save": ["Partidas compatibles", "Sustituye Project RimFactory Revived por este mod,", "carga tu partida y sigue jugando."],
+    "language": ["Disponible en español", "Interfaz, edificios y descripciones en español"],
+    "logistics": "Cintas y logística", "storage": "Almacén digital", "manufacturing": "Producción", "mining": "Minería",
+    "fields": "Campos y animales", "construction": "Construcción", "start": "Primeros pasos", "switching": "Desde Revived"
+  },
+  "latam": {
+    "save": ["Partidas compatibles", "Reemplaza Project RimFactory Revived por este mod,", "carga tu partida y sigue jugando."],
+    "language": ["Disponible en español latino", "Interfaz, edificios y descripciones en español latino"],
+    "logistics": "Cintas y logística", "storage": "Almacén digital", "manufacturing": "Producción", "mining": "Minería",
+    "fields": "Campos y animales", "construction": "Construcción", "start": "Primeros pasos", "switching": "Desde Revived"
+  },
+  "czech": {
+    "supported": false,
+    "language": ["Čeština zatím není podporována", "V budoucnu ji můžeme přidat"]
+  },
+  "danish": {
+    "supported": false,
+    "language": ["Dansk understøttes ikke endnu", "Vi kan tilføje det i fremtiden"]
+  },
+  "dutch": {
+    "supported": false,
+    "language": ["Nederlands wordt nog niet ondersteund", "We kunnen het in de toekomst toevoegen"]
+  },
+  "greek": {
+    "supported": false,
+    "language": ["Τα ελληνικά δεν υποστηρίζονται ακόμη", "Ίσως τα προσθέσουμε στο μέλλον"]
+  },
+  "hungarian": {
+    "supported": false,
+    "language": ["A magyar nyelv még nem támogatott", "A jövőben hozzáadhatjuk"]
+  },
+  "japanese": {
+    "supported": false,
+    "language": ["日本語は未対応です", "将来追加する可能性があります"]
+  },
+  "norwegian": {
+    "supported": false,
+    "language": ["Norsk støttes ikke ennå", "Vi kan legge det til i fremtiden"]
+  },
+  "polish": {
+    "supported": false,
+    "language": ["Język polski nie jest jeszcze obsługiwany", "Możemy go dodać w przyszłości"]
+  },
+  "portuguese": {
+    "supported": false,
+    "language": ["Português europeu ainda não disponível", "Poderemos adicioná-lo no futuro"]
+  },
+  "romanian": {
+    "supported": false,
+    "language": ["Limba română nu este încă disponibilă", "O putem adăuga în viitor"]
+  },
+  "swedish": {
+    "supported": false,
+    "language": ["Svenska stöds inte ännu", "Vi kan lägga till det i framtiden"]
+  },
+  "turkish": {
+    "supported": false,
+    "language": ["Türkçe henüz desteklenmiyor", "Gelecekte ekleyebiliriz"]
+  },
+  "vietnamese": {
+    "supported": false,
+    "language": ["Chưa hỗ trợ tiếng Việt", "Chúng tôi có thể bổ sung trong tương lai"]
+  }
+}

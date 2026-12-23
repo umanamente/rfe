@@ -1,0 +1,177 @@
+/** Checks the built site in Chrome: links, live scenes, pictures, search, both schemes and the phone layout. */
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { launch, serve, software } from './browser.mjs';
+import { config, posix, root, walk } from './lib.mjs';
+
+const dist = join(root, 'dist'), reports = join(root, 'reports');
+mkdirSync(reports, { recursive: true });
+const failures = [];
+const expect = (ok, message) => { if (!ok) failures.push(message); return ok; };
+const data = name => JSON.parse(readFileSync(join(root, 'src/generated', name), 'utf8'));
+const build = data('build.json'), articles = data('guide.json').map(a => a.id), records = data('decisions.json').flatMap(g => g.records);
+
+// Every internal link and resource must exist below the base path.
+const files = new Set([...walk(dist)].map(f => posix(dist, f)));
+let checked = 0;
+const anchors = new Map();
+const html = file => readFileSync(join(dist, file), 'utf8');
+const ids = file => anchors.get(file) ?? anchors.set(file, new Set([...html(file).matchAll(/\sid="([^"]+)"/g)].map(m => m[1]))).get(file);
+for (const file of files) {
+  if (!file.endsWith('.html')) continue;
+  const text = html(file);
+  expect(text.includes('<html lang="' + config.locales.root.lang + '"'), file + ': incorrect document language');
+  expect(config.indexed !== /name="robots" content="noindex/.test(text), file + ': the robots tag does not match config/site.json');
+  if (!config.mod.public) expect(!text.includes(`href="${config.mod.repository}/`) && !text.includes(`href="${config.mod.repository}"`), file + ': links to the mod, which is private');
+  for (const [, link] of text.matchAll(/\s(?:href|src|poster)="([^"]+)"/g)) {
+    if (/^(https?:|mailto:|data:|#_top$)/.test(link) && !link.startsWith(config.site + config.base)) continue;
+    const url = new URL(link.replaceAll('&amp;', '&'), `${config.site}${config.base}/${file.replace(/index\.html$/, '')}`);
+    if (file === '404.html' && /\/404\/$/.test(url.pathname)) continue;
+    checked++;
+    const path = decodeURIComponent(url.pathname);
+    if (!expect(path.startsWith(config.base + '/') || path === config.base, `${file}: ${link} leaves the base path`)) continue;
+    let target = path.slice(config.base.length + 1);
+    if (target === '' || target.endsWith('/')) target += 'index.html';
+    if (!expect(files.has(target), `${file}: broken link ${link}`)) continue;
+    const hash = decodeURIComponent(url.hash.slice(1));
+    if (hash && target.endsWith('.html')) expect(ids(target).has(hash), `${file}: missing anchor ${link}`);
+  }
+}
+// Other places, such as the Steam page of the mod, link to these addresses. A page that moves breaks them.
+for (const page of config.permanent) expect(files.has(page + 'index.html'), `${page}: this address is used outside the site and must stay`);
+const size = [...files].reduce((n, f) => n + readFileSync(join(dist, f)).length, 0);
+expect(size < 900e6, `The site has ${(size / 1e6).toFixed(0)} MB. GitHub Pages allows 1 GB.`);
+
+const { server, origin } = await serve(files);
+const report = { revision: config.mod.revision, links: checked, bytes: size, scenes: {}, pictures: 0 };
+const browser = await launch(software);
+const open = async options => {
+  const page = await browser.newPage(options);
+  page.on('pageerror', e => failures.push(`Page error: ${e.message} (${page.url()})`));
+  page.on('console', m => { if (m.type() === 'error') failures.push(`Console: ${m.text()} (${page.url()})`); });
+  return page;
+};
+const ready = page => page.waitForFunction(() => document.querySelector('#wait')?.checkVisibility() === false && document.querySelectorAll('#meters div').length > 0, null, { timeout: 60000 });
+const wide = page => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+try {
+  report.browser = browser.version();
+  // The first article is a real page load. The others open from the shelf, which keeps the scene engine.
+  const guide = async list => {
+    const page = await open({ viewport: { width: 1100, height: 1000 } });
+    await page.goto(`${origin}guide/${list[0]}/`);
+    for (const id of list) {
+      if (id !== list[0]) await page.locator(`.shelf [data-open="${id}"]`).click();
+      const started = Date.now();
+      try { await page.waitForURL(`**/guide/${id}/`); await ready(page); } catch { expect(false, `${id}: the scene did not start: ${await page.locator('#wait').textContent()}`); continue; }
+      report.scenes[id] = Date.now() - started;
+      expect(await page.locator('.head h1').count() === 1 && await page.locator('[data-part="article"] h2').count() > 0, `${id}: the article is empty`);
+      const broken = await page.locator('main img').evaluateAll(async images => (await Promise.all(images.map(i => i.decode().then(() => null, () => i.src)))).filter(Boolean));
+      expect(!broken.length, `${id}: missing pictures ${broken}`);
+      if (['belts', 'drills', 'slaughter'].includes(id)) await page.waitForTimeout(1500); // goods arrive a moment after the scene
+      if (['belts', 'drills', 'slaughter'].includes(id)) await page.screenshot({ path: join(reports, `guide-${id}.png`) });
+    }
+    if (list.length > 1) {
+      await page.goBack();
+      await page.waitForFunction(id => document.body.dataset.page === id, list.at(-2));
+      expect(await page.locator('h1').innerText() === data('guide.json').find(a => a.id === list.at(-2)).title, 'Back does not return to the article before');
+    }
+    await page.close();
+  };
+  const readings = async list => {
+    const page = await open({ viewport: { width: 1280, height: 900 } });
+    for (const record of list) {
+      await page.goto(`${origin}${record.route}/`);
+      const { count, broken } = await page.locator('article.record').evaluate(async article => {
+        const images = [...article.querySelectorAll('img')];
+        images.forEach(i => { i.loading = 'eager'; });
+        const broken = (await Promise.all(images.map(i => i.decode().then(() => null, () => i.src)))).filter(Boolean);
+        return { count: images.length + article.querySelectorAll('video').length, broken };
+      });
+      // Every button, list and slider of the interactive panels must work.
+      const { panels, idle } = await page.evaluate(() => {
+        const idle = [];
+        for (const e of document.querySelectorAll('.panel :is(select, input)')) e.dispatchEvent(new Event(e.type === 'range' ? 'input' : 'change', { bubbles: true }));
+        for (const b of document.querySelectorAll('.panel button:not(:disabled)')) {
+          b.click();
+          if (b.closest('.ten-tabs:not(.route13 *), .switches, .cook-board') && b.getAttribute('aria-pressed') !== 'true') idle.push(b.textContent);
+        }
+        return { panels: document.querySelectorAll('.panel').length, idle };
+      });
+      report.panels = (report.panels ?? 0) + panels;
+      expect(!idle.length, `${record.route}: buttons without effect: ${idle.join(', ')}`);
+      report.pictures += count;
+      expect(!broken.length, `${record.route}: missing pictures ${broken}`);
+      await page.setViewportSize({ width: 375, height: 800 });
+      expect(await wide(page) <= 0, `${record.route}: wider than a phone`);
+      await page.setViewportSize({ width: 1280, height: 900 });
+    }
+    await page.close();
+  };
+  const half = Math.ceil(articles.length / 2);
+  await Promise.all([guide(articles.slice(0, half)), guide(articles.slice(half)), readings(records)]);
+  expect(report.panels === build.panels, `${build.panels} interactive panels were built, ${report.panels} are on the pages`);
+  expect(records.length === build.records && Object.keys(report.scenes).length === build.articles, 'Not every article was opened');
+
+  // Search covers all parts of the site.
+  const page = await open({ viewport: { width: 1280, height: 900 } });
+  await page.goto(origin);
+  // The front page: the scene of the whole factory, the pictures of the catalog and a logo for each scheme.
+  try { await ready(page); } catch { expect(false, `home: the scene did not start: ${await page.locator('#wait').textContent()}`); }
+  expect(await page.locator('.plates a').count() === build.articles, 'The catalog on the front page is incomplete');
+  const blank = await page.locator('.plates img').evaluateAll(async images => { images.forEach(i => { i.loading = 'eager'; }); return (await Promise.all(images.map(i => i.decode().then(() => null, () => i.src)))).filter(Boolean); });
+  expect(!blank.length, `home: missing pictures ${blank}`);
+  const logos = [], places = [];
+  for (const scheme of ['dark', 'light']) {
+    await page.locator(`.look [data-scheme="${scheme}"]`).click();
+    places.push(JSON.stringify(await page.locator('.banner > div').boundingBox()));
+    logos.push(await page.locator('.banner > div').evaluate(e => getComputedStyle(e).backgroundImage));
+    await page.screenshot({ path: join(reports, `home-${scheme}.png`), fullPage: true });
+  }
+  expect(places[0] === places[1], 'The logo moves when the color scheme changes');
+  expect(logos[0] !== logos[1], 'Both schemes show the same logo');
+  await page.locator('.find').click();
+  await page.waitForFunction(async base => { await import(base + 'pagefind/pagefind.js'); return true; }, new URL(origin).pathname);
+  await page.locator('.finder input').pressSequentially('turntable');
+  await page.locator('.finder li a').first().waitFor();
+  const found = await page.evaluate(async base => {
+    const { search } = await import(base + 'pagefind/pagefind.js');
+    return Promise.all((await search('turntable')).results.map(async r => (await r.data()).url));
+  }, new URL(origin).pathname);
+  for (const part of ['/guide/', '/devices/', '/decisions/']) expect(found.some(u => u.includes(part)), `Search finds nothing under ${part}`);
+
+  // One color scheme for all layouts.
+  await page.goto(origin + 'decisions/');
+  await page.locator('.look [data-scheme="dark"]').click();
+  await page.screenshot({ path: join(reports, 'decisions-dark.png') });
+  await page.reload();
+  expect(await page.evaluate(() => document.body.dataset.scheme) === 'dark', 'A page of the guide does not keep the color scheme');
+  await page.goto(origin + 'help/');
+  expect(await page.evaluate(() => document.documentElement.dataset.theme) === 'dark', 'Help pages do not keep the color scheme');
+  await page.screenshot({ path: join(reports, 'help-dark.png') });
+  await page.goto(origin + 'devices/?q=turntable');
+  expect(await page.locator('device-catalog li:visible').count() === 3, 'The catalog should list three turntables');
+  const without = data('catalog.json').filter(d => !d.guide).map(d => d.defName);
+  expect(!without.length, `Devices without a live demo: ${without.join(', ')}`);
+  await page.goto(origin + 'devices/');
+  expect(await page.locator('device-catalog li:visible').count() === build.devices, 'The catalog is incomplete');
+  await page.screenshot({ path: join(reports, 'catalog.png') });
+
+  // Phone layout.
+  const phone = await open({ viewport: { width: 375, height: 800 }, reducedMotion: 'reduce' });
+  for (const path of ['', 'guide/', 'guide/belts/', 'decisions/', 'history/', 'credits/', 'help/', 'help/troubleshooting/', 'devices/', 'devices/logistics/conveyors/prf-conveyor-simple-i/']) {
+    await phone.goto(origin + path);
+    const extra = await wide(phone);
+    expect(extra <= 0, `${path || 'home'}: ${extra}px too wide for a phone`);
+    if (['', 'guide/belts/', 'decisions/'].includes(path)) {
+      if (path !== 'decisions/') await ready(phone);
+      await phone.screenshot({ path: join(reports, `phone-${path.replaceAll('/', '') || 'home'}.png`) });
+    }
+  }
+} finally { await browser.close(); server.close(); }
+
+report.failures = [...new Set(failures)];
+writeFileSync(join(reports, 'check.json'), JSON.stringify(report, null, 2) + '\n');
+console.log(`${checked} links, ${Object.keys(report.scenes).length} live scenes, ${records.length} decisions with ${report.pictures} pictures and films and ${report.panels} interactive panels, ${(size / 1e6).toFixed(0)} MB.`);
+for (const failure of report.failures.slice(0, 40)) console.error(failure);
+console.log(failures.length ? `FAIL, ${report.failures.length} problems` : 'PASS');
+process.exitCode = failures.length ? 1 : 0;

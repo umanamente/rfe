@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="128" height="128" viewBox="0 0 100 100" fill="none"
+     stroke-linejoin="round" stroke-linecap="round">
+  <title>Exit</title>
+  <defs>
+    <path id="sign" d="M50 13H88V87H50V76H76V24H50Z M12 42H40V27L66 50L40 73V58H12Z"/>
+  </defs>
+  <use xlink:href="#sign" stroke="#10181C" stroke-width="9"/>
+  <use xlink:href="#sign" stroke="#9EECB7" stroke-width="1.6" fill="#5DE17E" fill-rule="evenodd"/>
+</svg>

@@ -1,0 +1,61 @@
+<header>
+  <h1>S.A.L. machines</h1>
+  <p class="lead">A S.A.L. machine stands at an ordinary workbench in place of a colonist. It does the bench’s bills and puts the result on a belt.</p>
+  <img src="live/devices/PRF_AutoCrafter.webp" alt="">
+</header>
+
+<controls>
+  <label class="range">Mk.I range <output></output><input id="workbenches-range" type="range" min="0" max="2" step="1" data-parts="2"></label>
+  <label class="sw"><input id="workbenches-zone" type="checkbox"><i></i>Show input cells</label>
+  <label class="sw"><input id="workbenches-benches" type="checkbox"><i></i>Benches intact</label>
+  <label class="sw"><input id="workbenches-feed" type="checkbox"><i></i>Supply</label>
+  <label class="sw"><input id="workbenches-power" type="checkbox"><i></i>Power</label>
+</controls>
+
+<hint>From left to right: Mk.I at a tailoring bench, Mk.II at a machining table, an art machine, an overclocked assembler that cuts stone, and a cooker at a stove.</hint>
+
+<article>
+  <h2>Which one to build</h2>
+  <div class="models">
+    <figure><img src="live/devices/PRF_AutoCrafterSimple.webp" alt="S.A.L assembler Mk.I"><figcaption><b>S.A.L assembler Mk.I</b><span>The first one. Its skill is enough for simple goods.</span><button class="try" data-do="range=2;zone=1;benches=1;power=1">Extend its range</button></figcaption></figure>
+    <figure><img src="live/devices/PRF_AutoCrafter.webp" alt="S.A.L assembler Mk.II"><figcaption><b>S.A.L assembler Mk.II</b><span>Twice as fast and far more skilled. It can make components and machine parts.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_OverclockedAutoAssembler.webp" alt="S.A.L overclocked assembler"><figcaption><b>S.A.L overclocked assembler</b><span>Very fast but clumsy. Give it stone blocks and other simple recipes in bulk. Mk.II is more than twice as fast.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_TheArtMachine.webp" alt="S.A.L art machine Mk.I"><figcaption><b>S.A.L art machine Mk.I</b><span>Makes sculptures with an artistic skill of {{PRF_TheArtMachine.skill:Artistic}}. Mk.II has {{PRF_TheArtMaster.skill:Artistic}}.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_SALAutoCooker.webp" alt="S.A.L automated cooker"><figcaption><b>S.A.L automated cooker</b><span>Cooks at a stove with a skill of {{PRF_SALAutoCooker.skill:Cooking}}, which is enough for lavish meals.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_SALAutoMinerI.webp" alt="S.A.L automated miner"><figcaption><b>S.A.L automated miner</b><span>Works at a deep drill in place of a miner. Skill {{PRF_SALAutoMinerI.skill:Mining}}.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_GodlyCrafter.webp" alt="S.A.L prime crafter"><figcaption><b>S.A.L prime crafter</b><span>The last of the series. All skills are {{PRF_GodlyCrafter.baseSkill}} and nothing is faster, but it needs {{PRF_GodlyCrafter.watts|kw}}.</span></figcaption></figure>
+  </div>
+
+  <div class="wide"><table class="spec">
+    <thead><tr><th></th><th>Mk.I</th><th>Mk.II</th><th>Overclocked</th><th>Art Mk.I</th><th>Cooker</th><th>Prime</th></tr></thead>
+    <tbody>
+      <tr><th>Steel</th><td>{{PRF_AutoCrafterSimple.steel}}</td><td>{{PRF_AutoCrafter.steel}}</td><td>{{PRF_OverclockedAutoAssembler.steel}}</td><td>{{PRF_TheArtMachine.steel}}</td><td>{{PRF_SALAutoCooker.steel}}</td><td>{{PRF_GodlyCrafter.steel}}</td></tr>
+      <tr><th>Plasteel</th><td>{{PRF_AutoCrafterSimple.plasteel}}</td><td>{{PRF_AutoCrafter.plasteel}}</td><td>{{PRF_OverclockedAutoAssembler.plasteel}}</td><td>{{PRF_TheArtMachine.plasteel}}</td><td>{{PRF_SALAutoCooker.plasteel}}</td><td>{{PRF_GodlyCrafter.plasteel}}</td></tr>
+      <tr><th>Silver</th><td>{{PRF_AutoCrafterSimple.silver}}</td><td>{{PRF_AutoCrafter.silver}}</td><td>{{PRF_OverclockedAutoAssembler.silver}}</td><td>{{PRF_TheArtMachine.silver}}</td><td>{{PRF_SALAutoCooker.silver}}</td><td>{{PRF_GodlyCrafter.silver}}</td></tr>
+      <tr><th>Components</th><td>{{PRF_AutoCrafterSimple.components}}</td><td>{{PRF_AutoCrafter.components}}</td><td>{{PRF_OverclockedAutoAssembler.components}}</td><td>{{PRF_TheArtMachine.components}}</td><td>{{PRF_SALAutoCooker.components}}</td><td>{{PRF_GodlyCrafter.components}}</td></tr>
+      <tr><th>Advanced components</th><td>{{PRF_AutoCrafterSimple.advanced}}</td><td>{{PRF_AutoCrafter.advanced}}</td><td>{{PRF_OverclockedAutoAssembler.advanced}}</td><td>{{PRF_TheArtMachine.advanced}}</td><td>{{PRF_SALAutoCooker.advanced}}</td><td>{{PRF_GodlyCrafter.advanced}}</td></tr>
+      <tr><th>Work speed</th><td>{{PRF_AutoCrafterSimple.speedLow}}</td><td>{{PRF_AutoCrafter.speedLow}}</td><td>{{PRF_OverclockedAutoAssembler.speedLow}}</td><td>{{PRF_TheArtMachine.speedLow}}</td><td>{{PRF_SALAutoCooker.speedLow}}</td><td>{{PRF_GodlyCrafter.speedLow}}</td></tr>
+      <tr><th>Crafting skill</th><td>{{PRF_AutoCrafterSimple.skill:Crafting}}</td><td>{{PRF_AutoCrafter.skill:Crafting}}</td><td>{{PRF_OverclockedAutoAssembler.skill:Crafting}}</td><td>{{PRF_TheArtMachine.skill:Crafting}}</td><td>{{PRF_SALAutoCooker.skill:Crafting}}</td><td>{{PRF_GodlyCrafter.skill:Crafting}}</td></tr>
+      <tr><th>Range</th><td>{{PRF_AutoCrafterSimple.range}}</td><td>{{PRF_AutoCrafter.range}}</td><td>{{PRF_OverclockedAutoAssembler.range}}</td><td>{{PRF_TheArtMachine.range}}</td><td>{{PRF_SALAutoCooker.range}}</td><td>{{PRF_GodlyCrafter.range}}</td></tr>
+      <tr><th>Power</th><td>{{PRF_AutoCrafterSimple.power}}</td><td>{{PRF_AutoCrafter.power}}</td><td>{{PRF_OverclockedAutoAssembler.power}}</td><td>{{PRF_TheArtMachine.power}}</td><td>{{PRF_SALAutoCooker.power}}</td><td>{{PRF_GodlyCrafter.power}}</td></tr>
+    </tbody>
+  </table></div>
+
+  <p class="note">Every S.A.L. machine takes one cell. All of them need chips and robotic arms, and all but the miner need a small machine frame. The prime crafter also needs {{PRF_GodlyCrafter.persona|word}} AI persona cores. The models open one after another with the “S.A.L” research projects.</p>
+
+  <h2>Set it up</h2>
+  <ol class="steps">
+    <li><b>Place it where the colonist would stand.</b> It has to stand on the bench’s interaction cell, with the arrow towards the bench.</li>
+    <li><b>Add bills to the workbench.</b> The machine reads them from there and has no bills of its own.</li>
+    <li><b>Supply the ingredients.</b> White cells are the input area. A belt that passes through them is enough. <button class="try" data-do="zone=1">Show the input cells</button></li>
+    <li><b>Choose the output cell.</b> Use Output. It can be any cell next to the machine, even a diagonal one.</li>
+  </ol>
+
+  <h2>If something goes wrong</h2>
+  <dl class="faults">
+    <div><dt>The machine cannot be placed</dt><dd>Its front has to touch the bench at the interaction cell.</dd></div>
+    <div><dt>It skips a bill</dt><dd>The recipe asks for more skill than the model has. Use a better one.</dd></div>
+    <div><dt>It pauses halfway</dt><dd>The workbench is broken or has no power. The progress is kept until it works again. <button class="try" data-do="benches=0">Break the benches</button></dd></div>
+    <div><dt>The bench was moved</dt><dd>The machine packs itself, and the unused ingredients come back.</dd></div>
+  </dl>
+</article>

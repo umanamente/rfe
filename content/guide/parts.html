@@ -1,0 +1,65 @@
+<header>
+  <h1>Basic assembler</h1>
+  <p class="lead">It makes the parts for all other machines: components, robotic arms, chips and frames. It knows its recipes from the start and needs no database.</p>
+  <img src="live/devices/PRF_PartAssembler.webp" alt="">
+</header>
+
+<controls>
+  <div class="seg" data-name="order" role="group" aria-label="The last machine makes"><button data-v="0"><img src="live/textures/Common/WeakAICore.webp" alt="">AI chips</button><button data-v="1"><img src="live/textures/Common/DroneModule.webp" alt="">Drone modules</button><button data-v="2"><img src="live/textures/Common/MachineFrame.webp" alt="">Medium frames</button></div>
+  <label class="range">Overclock <output></output><input id="parts-speed" type="range" min="0" max="1" step="0.25"></label>
+  <label class="sw"><input id="parts-feed" type="checkbox"><i></i>Supply</label>
+  <label class="sw"><input id="parts-power" type="checkbox"><i></i>Power</label>
+</controls>
+
+<hint>The first machine makes components from steel, and more come from storage on the lower belt. The second machine turns them into robotic arms, and the third fills your order. The work goes eight times faster here than in the game.</hint>
+
+<article>
+  <h2>What it makes</h2>
+  <div class="wide"><table class="spec">
+    <thead><tr><th></th><th>Components</th><th>Steel</th><th>Plasteel</th><th>Work</th></tr></thead>
+    <tbody>
+      <tr><th>Component</th><td>none</td><td>12</td><td>none</td><td>5,000</td></tr>
+      <tr><th>Robotic arm</th><td>{{MakePRF_RoboticArm.uses:components}}</td><td>{{MakePRF_RoboticArm.uses:steel}}</td><td>{{MakePRF_RoboticArm.uses:plasteel}}</td><td>{{MakePRF_RoboticArm.recipeWork}}</td></tr>
+      <tr><th>Basic AI chip</th><td>{{MakePRF_ElectronicChip_I.uses:components}}</td><td>{{MakePRF_ElectronicChip_I.uses:steel}}</td><td>{{MakePRF_ElectronicChip_I.uses:plasteel}}</td><td>{{MakePRF_ElectronicChip_I.recipeWork}}</td></tr>
+      <tr><th>Drone module</th><td>{{MakePRF_DroneModule.uses:components}}</td><td>{{MakePRF_DroneModule.uses:steel}}</td><td>{{MakePRF_DroneModule.uses:plasteel}}</td><td>{{MakePRF_DroneModule.recipeWork}}</td></tr>
+      <tr><th>Audio tape reel</th><td>{{MakeDataDisk.uses:components}}</td><td>{{MakeDataDisk.uses:steel}}</td><td>{{MakeDataDisk.uses:plasteel}}</td><td>{{MakeDataDisk.recipeWork}}</td></tr>
+      <tr><th>Small frame</th><td>{{MakeSmallFrame.uses:components}}</td><td>{{MakeSmallFrame.uses:steel}}</td><td>{{MakeSmallFrame.uses:plasteel}}</td><td>{{MakeSmallFrame.recipeWork}}</td></tr>
+      <tr><th>Medium frame</th><td>{{MakeMediumFrame.uses:components}}</td><td>{{MakeMediumFrame.uses:steel}}</td><td>{{MakeMediumFrame.uses:plasteel}}</td><td>{{MakeMediumFrame.recipeWork}}</td></tr>
+      <tr><th>Advanced frame</th><td>{{MakeLargeFrame.uses:components}}</td><td>{{MakeLargeFrame.uses:steel}}</td><td>{{MakeLargeFrame.uses:plasteel}}</td><td>{{MakeLargeFrame.recipeWork}}</td></tr>
+    </tbody>
+  </table></div>
+
+  <p class="note">It also makes advanced components, advanced AI cores and qubit processors. Each recipe appears after its own research.</p>
+
+  <h2>How to build it</h2>
+  <div class="wide"><table class="spec">
+    <thead><tr><th></th><th>Basic assembler</th></tr></thead>
+    <tbody>
+      <tr><th>Size</th><td>{{PRF_PartAssembler.size}}</td></tr>
+      <tr><th>Steel</th><td>{{PRF_PartAssembler.steel}}</td></tr>
+      <tr><th>Plasteel</th><td>{{PRF_PartAssembler.plasteel}}</td></tr>
+      <tr><th>Components</th><td>{{PRF_PartAssembler.components}}</td></tr>
+      <tr><th>Machine frame</th><td>{{PRF_PartAssembler.frame}}</td></tr>
+      <tr><th>Robotic arms</th><td>{{PRF_PartAssembler.arms}}</td></tr>
+      <tr><th>Power</th><td>{{PRF_PartAssembler.power}}, up to {{PRF_PartAssembler.topPower}} overclocked</td></tr>
+      <tr><th>Work speed</th><td>{{PRF_PartAssembler.speedLow}}, up to {{PRF_PartAssembler.speedHigh}} overclocked</td></tr>
+      <tr><th>Research</th><td>{{PRF_PartAssembler.research}}</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Set it up</h2>
+  <ol class="steps">
+    <li><b>Start with components.</b> Almost everything else needs them. Give the first machine a bill that keeps a stock.</li>
+    <li><b>Put the next machine on the same belt.</b> It takes what it needs from the belt, and the rest moves on. <button class="try" data-do="order=2;feed=1;power=1">Order frames</button></li>
+    <li><b>Overclock the slowest one.</b> Components take the longest. Extra power on the Power supply tab makes a machine up to {{PRF_PartAssembler.speedUp|word}} times faster. <button class="try" data-do="speed=1;feed=1;power=1">Overclock them all</button></li>
+    <li><b>Store the parts.</b> Lead the belt to a digital storage unit. Builders and other machines can then take them through the ports.</li>
+  </ol>
+
+  <h2>If something goes wrong</h2>
+  <dl class="faults">
+    <div><dt>A recipe is missing</dt><dd>Finish the research for that part. The assembler shows only what you can already make.</dd></div>
+    <div><dt>The last machine waits</dt><dd>The ones before it used up the components. Overclock the first machine or add another one. <button class="try" data-do="feed=0">Stop the supply</button></dd></div>
+    <div><dt>The belt stands still</dt><dd>Nobody takes the finished parts. Lead the belt to storage.</dd></div>
+    <div><dt>You want to make helmets or weapons</dt><dd>That is a job for an <a href="#assemblers" data-open="assemblers">assembler</a> with a recipe database.</dd></div>
+  </dl>
+</article>

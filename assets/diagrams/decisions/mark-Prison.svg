@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="128" height="128" viewBox="0 0 100 100" fill="none"
+     stroke-linejoin="round" stroke-linecap="round">
+  <title>Prison</title>
+  <defs>
+    <path id="door" d="M15 11H81V89H15Z M25 21H35V79H25Z M44 21H53V79H44Z M62 21H71V79H62Z"/>
+    <path id="lock" d="M58 34H88V66H58Z"/>
+  </defs>
+  <use xlink:href="#door" stroke="#10181C" stroke-width="7"/>
+  <use xlink:href="#door" stroke="#F3F6EB" stroke-width="1.6" fill="#F4F2DB" fill-rule="evenodd"/>
+  <use xlink:href="#lock" stroke="#10181C" stroke-width="6"/>
+  <use xlink:href="#lock" stroke="#F8DC92" stroke-width="1.6" fill="#FEC43C" fill-rule="evenodd"/>
+  <path fill="#10181C" d="M70 50A6 6 0 1 1 76 50L78 60H68Z"/>
+</svg>

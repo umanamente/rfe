@@ -1,0 +1,54 @@
+<header>
+  <h1>Smart hopper</h1>
+  <p class="lead">A magnet for goods. It pulls allowed items from all around onto one cell, right where a machine needs them.</p>
+  <img src="live/devices/PRF_SmartHopper.webp" alt="">
+</header>
+
+<controls>
+  <div class="seg" data-name="good" role="group" aria-label="Allowed goods"><button data-v="0">All goods</button><button data-v="1"><img src="live/textures/Site/Items/Steel.webp" alt="">Steel</button><button data-v="2"><img src="live/textures/Site/Items/Cloth.webp" alt="">Cloth</button><button data-v="3"><img src="live/textures/Site/Items/Component.webp" alt="">Components</button></div>
+  <label class="range">Range <output></output><input id="hopper-range" type="range" min="5" max="10" step="1"></label>
+  <label class="range">Keep at most <output></output><input id="hopper-most" type="range" min="10" max="75" step="5"></label>
+  <label class="sw"><input id="hopper-ground" type="checkbox"><i></i>From the floor</label>
+  <label class="sw"><input id="hopper-stock" type="checkbox"><i></i>From stockpiles</label>
+  <label class="sw"><input id="hopper-belt" type="checkbox"><i></i>From belts</label>
+  <label class="sw"><input id="hopper-take" type="checkbox"><i></i>Assembler works</label>
+  <label class="sw"><input id="hopper-power" type="checkbox"><i></i>Power</label>
+</controls>
+
+<hint>Click the floor to drop more goods. The white line shows the reach of the magnet.</hint>
+
+<article>
+  <p>The hopper checks its circle about twice a second and pulls one stack at a time. It holds one kind of item. It does not push goods onwards, so put it beside a machine or a transfer arm. Despite its name, it has nothing to do with nutrient paste.</p>
+
+  <div class="wide"><table class="spec">
+    <thead><tr><th></th><th>Smart hopper</th></tr></thead>
+    <tbody>
+      <tr><th>Range</th><td>{{PRF_SmartHopper.range}}</td></tr>
+      <tr><th>Power</th><td>{{PRF_SmartHopper.power}}</td></tr>
+      <tr><th>Each extra cell of range</th><td>{{PRF_SmartHopper.cellPower}}</td></tr>
+      <tr><th>Steel</th><td>{{PRF_SmartHopper.steel}}</td></tr>
+      <tr><th>Components</th><td>{{PRF_SmartHopper.components}}</td></tr>
+      <tr><th>Small machine frame</th><td>{{PRF_SmartHopper.smallFrames}}</td></tr>
+      <tr><th>Research</th><td>{{PRF_SmartHopper.research}}</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Set it up</h2>
+  <ol class="steps">
+    <li><b>Place it where the goods are needed.</b> A machine can take goods from the hopper if it stands on one of its white input cells.</li>
+    <li><b>Choose the goods.</b> The <b>Storage</b> tab works like the one of a stockpile. <button class="try" data-do="good=1;power=1;take=1">Allow only steel</button></li>
+    <li><b>Choose where they come from.</b> On the <b>Pickup</b> tab you can allow the floor, stockpiles, storage buildings and belts. A new hopper only takes goods from the floor. <button class="try" data-do="ground=0;stock=0;belt=1;good=0">Only from the belt</button></li>
+    <li><b>Set the amounts.</b> A maximum keeps a small supply and leaves the rest for others. A minimum makes the hopper ignore small stacks. <button class="try" data-do="most=20;ground=1;stock=1">Keep only 20</button></li>
+    <li><b>Widen the circle.</b> <b>Overclock</b> gives more range for more power. <button class="try" data-do="range=8">Reach 8 cells</button></li>
+  </ol>
+
+  <p class="note">Keep the finished goods of a machine off the list. Otherwise the hopper pulls them back from the output belt.</p>
+
+  <h2>If something goes wrong</h2>
+  <dl class="faults">
+    <div><dt>Nothing moves</dt><dd>Check the power, the list of goods and the sources on the <b>Pickup</b> tab. <button class="try" data-do="ground=0;stock=0;belt=0">Turn off all sources</button></dd></div>
+    <div><dt>The assembler waits</dt><dd>The hopper holds something the assembler cannot use. Allow only what it needs, and turn on <b>Allow using forbidden</b> on the assembler.</dd></div>
+    <div><dt>Colonists leave the stack alone</dt><dd>The hopper forbids its goods so that nobody carries them away.</dd></div>
+    <div><dt>The hopper stopped</dt><dd>It is full. It goes on as soon as something takes the goods. <button class="try" data-do="take=0;ground=1;stock=1;belt=1">Stop the assembler</button></dd></div>
+  </dl>
+</article>

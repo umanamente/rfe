@@ -1,0 +1,18 @@
+---
+/** The panel of a live scene. The controls of the scene go into its slot, and a small screen below says what runs here. */
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<div class="case" data-pagefind-ignore>
+  <div class="screen">
+    <canvas id="scene" tabindex="0"></canvas>
+    <div class="wait" id="wait">Starting the mod’s code</div>
+    <div class="meters" id="meters"></div>
+    <div class="pan"><button id="left" aria-label="Move left">‹</button><button id="right" aria-label="Move right">›</button></div>
+    <button class="alarm" id="repair" hidden>The upper slaughterhouse is broken. Repair it</button>
+  </div>
+  <div class="desk">
+    <div class="row time" role="group" aria-label="Speed of time"><button data-speed="0" aria-label="Pause">❚❚</button><button data-speed="1" aria-label="Normal speed">▶</button><button data-speed="2" aria-label="Fast">▶▶</button><button data-speed="3" aria-label="Very fast">▶▶▶</button></div>
+    <slot />
+  </div>
+  <p class="running"><span>Running the mod’s own code and shaders, right in your browser</span><a href={`${base}/decisions/the-same-code-in-the-browser/`}>How we made it</a></p>
+</div>

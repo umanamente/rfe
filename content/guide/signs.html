@@ -1,0 +1,68 @@
+<header>
+  <h1>Floor signs</h1>
+  <p class="lead">21 glowing signs show directions and mark rooms, so that you find your way in a large base at a glance.</p>
+  <img src="live/devices/PRF_IconDanger.webp" alt="">
+</header>
+
+<controls>
+  <div class="seg tools signs" data-name="sign" role="group" aria-label="Sign to place"><button data-v="0"><img src="live/devices/PRF_FloorLampArrow.webp" alt="">Yellow arrow</button><button data-v="1"><img src="live/devices/PRF_GreenFloorLampArrow.webp" alt="">Green arrow</button><button data-v="2"><img src="live/devices/PRF_RedFloorLampArrow.webp" alt="">Red arrow</button><button data-v="3"><img src="live/devices/PRF_FloorLampX.webp" alt="">Red X</button><button data-v="4"><img src="live/devices/PRF_FloorInput.webp" alt="">Input</button><button data-v="5"><img src="live/devices/PRF_FloorOutput.webp" alt="">Output</button><button data-v="6"><img src="live/devices/PRF_IconExit.webp" alt="">Exit</button><button data-v="7"><img src="live/devices/PRF_IconPower.webp" alt="">Power</button><button data-v="8"><img src="live/devices/PRF_IconGears.webp" alt="">Gears</button><button data-v="9"><img src="live/devices/PRF_IconFire.webp" alt="">Heat</button><button data-v="10"><img src="live/devices/PRF_IconCold.webp" alt="">Cold</button><button data-v="11"><img src="live/devices/PRF_IconResearch.webp" alt="">Research</button><button data-v="12"><img src="live/devices/PRF_IconHospital.webp" alt="">Hospital</button><button data-v="13"><img src="live/devices/PRF_IconClothes.webp" alt="">Clothes</button><button data-v="14"><img src="live/devices/PRF_IconPrison.webp" alt="">Prison</button><button data-v="15"><img src="live/devices/PRF_IconGun.webp" alt="">Gun</button><button data-v="16"><img src="live/devices/PRF_IconDanger.webp" alt="">Danger</button><button data-v="17"><img src="live/devices/PRF_IconToxic.webp" alt="">Toxic</button><button data-v="18"><img src="live/devices/PRF_IconGasmask.webp" alt="">Gas mask</button><button data-v="19"><img src="live/devices/PRF_IconSkull.webp" alt="">Skull</button><button data-v="20"><img src="live/devices/PRF_IconBarbedWire.webp" alt="">Barbed wire</button><button data-v="21">Remove</button></div>
+  <label class="range">Time of day <output></output><input id="signs-hour" type="range" min="0" max="23.5" step="0.5"></label>
+</controls>
+
+<hint>Click a cell to place the sign. Click a sign of the same kind to turn it.</hint>
+
+<article>
+  <p>Signs lie on the floor or on top of machines, and nobody has to walk round them. They glow weakly without any power. <button class="try" data-do="hour=23">Look at night</button> <button class="try" data-do="hour=12">Back to daylight</button></p>
+
+  <h2>All signs</h2>
+  <div class="models small">
+    <figure><img src="live/devices/PRF_FloorLampArrow.webp" alt="Yellow arrow"><figcaption><b>Yellow arrow</b><span>Shows a direction.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_GreenFloorLampArrow.webp" alt="Green arrow"><figcaption><b>Green arrow</b><span>Shows a direction, for example the way out.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_RedFloorLampArrow.webp" alt="Red arrow"><figcaption><b>Red arrow</b><span>Shows a direction, for example to the defenses.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_FloorLampX.webp" alt="Red X"><figcaption><b>Red X</b><span>A cell that must stay free.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_FloorInput.webp" alt="Input"><figcaption><b>Input</b><span>Items enter a machine or a line here.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_FloorOutput.webp" alt="Output"><figcaption><b>Output</b><span>Items leave a machine or a line here.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_IconExit.webp" alt="Exit"><figcaption><b>Exit</b><span>The way out. This sign glows a little farther than the others.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_IconPower.webp" alt="Power"><figcaption><b>Power</b><span>Generators, batteries or a main switch.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_IconGears.webp" alt="Gears"><figcaption><b>Gears</b><span>A workshop or a machine hall.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_IconFire.webp" alt="Heat"><figcaption><b>Heat</b><span>A hot room or a furnace.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_IconCold.webp" alt="Cold"><figcaption><b>Cold</b><span>A freezer or another cold room.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_IconResearch.webp" alt="Research"><figcaption><b>Research</b><span>A laboratory.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_IconHospital.webp" alt="Hospital"><figcaption><b>Hospital</b><span>A hospital.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_IconClothes.webp" alt="Clothes"><figcaption><b>Clothes</b><span>A wardrobe or a tailor.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_IconPrison.webp" alt="Prison"><figcaption><b>Prison</b><span>A prison.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_IconGun.webp" alt="Gun"><figcaption><b>Gun</b><span>An armory or a firing position.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_IconDanger.webp" alt="Danger"><figcaption><b>Danger</b><span>A dangerous area.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_IconToxic.webp" alt="Toxic"><figcaption><b>Toxic</b><span>Toxic waste or polluted ground.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_IconGasmask.webp" alt="Gas mask"><figcaption><b>Gas mask</b><span>A room where people need protection from gas.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_IconSkull.webp" alt="Skull"><figcaption><b>Skull</b><span>Deadly danger.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_IconBarbedWire.webp" alt="Barbed wire"><figcaption><b>Barbed wire</b><span>A fenced or defended area.</span></figcaption></figure>
+  </div>
+
+  <div class="wide"><table class="spec">
+    <thead><tr><th></th><th>Every sign</th></tr></thead>
+    <tbody>
+      <tr><th>Size</th><td>{{PRF_IconGun.size}}</td></tr>
+      <tr><th>Steel</th><td>{{PRF_IconGun.steel}}</td></tr>
+      <tr><th>Silver</th><td>{{PRF_IconGun.silver}}</td></tr>
+      <tr><th>Power</th><td>None</td></tr>
+      <tr><th>Light</th><td>{{PRF_IconGun.light}} cells, the exit sign {{PRF_IconExit.light}}</td></tr>
+      <tr><th>Beauty</th><td>{{PRF_IconGun.beauty|signed}}</td></tr>
+      <tr><th>Research</th><td>{{PRF_IconGun.research}}</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Set it up</h2>
+  <ol class="steps">
+    <li><b>Open the Industrial menu.</b> All signs share one button. Press it to choose a sign.</li>
+    <li><b>Turn it before you place it.</b> The usual keys for turning a building work here too, which is useful for arrows. <button class="try" data-do="sign=0;hour=12">Place an arrow</button></li>
+    <li><b>Put it on the floor or on a machine.</b> Drag to place a whole row of signs, for example along a corridor.</li>
+  </ol>
+
+  <h2>If something goes wrong</h2>
+  <dl class="faults">
+    <div><dt>Colonists ignore a sign</dt><dd>Signs are only a visual aid. To keep people out, use allowed areas and door settings.</dd></div>
+    <div><dt>A sign hides the machine below</dt><dd>Place it in front of the machine, or remove it like any building.</dd></div>
+    <div><dt>The sign does not light the room</dt><dd>The light reaches only {{PRF_IconGun.light}} cells. Use a <a href="#lighting">lamp</a> for the room.</dd></div>
+  </dl>
+</article>

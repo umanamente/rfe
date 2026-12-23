@@ -1,0 +1,114 @@
+/** Imports the articles, the device data and the pictures of one mod revision, and fills the guide with its numbers. */
+import { mkdirSync, readFileSync, rmSync } from 'node:fs';
+import { basename, dirname, join } from 'node:path';
+import sharp from 'sharp';
+import { isLibrary, links, parse, route, unlink } from '../../tools/import/documentation/markdown.mjs';
+import { libraryMedia } from '../../tools/import/documentation/media.mjs';
+import { gameTextures } from './game-code.mjs';
+import * as guide from './guide.mjs';
+import { checkout, config, posix, root, save, walk } from './lib.mjs';
+import { numbers } from './numbers.mjs';
+import { decisionPanels } from './panels.mjs';
+
+const { revision, path: mod } = checkout();
+const content = join(root, 'src/content/docs'), generated = join(root, 'src/generated');
+for (const folder of [join(content, 'help'), join(content, 'devices'), generated, join(root, 'public/devices'), join(root, 'public/library')])
+  rmSync(folder, { recursive: true, force: true });
+
+// The guide.
+const articles = guide.articles(), read = numbers(mod);
+save(join(generated, 'guide.json'), JSON.stringify(articles.map(({ id, title, html }) => ({ id, title, ...guide.split(guide.fill(html, read, id), id, config.base) })), null, 1) + '\n');
+
+// Markdown of the mod: help pages, device pages, decisions and the project history.
+const media = libraryMedia({ promo: dirname(root), mod, output: join(root, 'public/library'), cache: join(root, '.cache/media'), repositories: config.mediaRepositories, base: config.base, sharp });
+// While the mod is private, readers cannot open links to it.
+const open = config.mod.public;
+const files = new Set([...walk(join(mod, 'Docs'))].map(f => posix(mod, f)));
+const url = kind => `${config.mod.repository}/${kind}/${revision}`;
+const devices = JSON.parse(readFileSync(join(mod, 'Docs/Gamers/Devices/devices.json'), 'utf8'));
+const panels = decisionPanels(dirname(root), config.base);
+const described = new Map(), pages = [];
+for (const file of files) {
+  const page = route(file);
+  if (!page || page === 'devices') continue;
+  const { fields, title, body } = parse(readFileSync(join(mod, file), 'utf8'));
+  const linked = links(body, file, files, '@@', media.resolve, config.base);
+  const text = open ? linked.replace(/@@\/(blob|tree)/g, (_, kind) => url(kind)) : unlink(unlink(linked, '@@'), config.mod.repository);
+  const intro = /^[A-Z“"][^\n]+$/m.exec(text)?.[0].replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*`]/g, '');
+  if (fields.defName) described.set(fields.defName, { ...fields, page, description: intro });
+  const shown = page.startsWith('decisions/') ? panels.insert(text, page, body, media.resolve) : text;
+  pages.push({ page, file, text, shown, head: { title, description: intro, source: file, ...(isLibrary(page) && { route: page }), ...(fields.defName && { device: fields.defName }) } });
+}
+const saved = await media.finish();
+for (const [name, file] of panels.frames) save(join(root, 'public/library/frames', name),
+  readFileSync(file, 'utf8').replace(/<head>|(?=<title>)/, tag => tag + (config.indexed ? '' : '<meta name="robots" content="noindex, nofollow">')));
+for (const { page, file, shown, head } of pages) save(
+  isLibrary(page) ? join(generated, 'library', page + '.md') : join(content, page + (basename(file) === 'README.md' ? '/index.md' : '.md')),
+  `---\n${Object.entries(head).filter(([, v]) => v).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join('\n')}\n---\n\n${media.present(shown)}`);
+
+// The credits and licenses of the mod, for the credits page.
+const credits = parse(readFileSync(join(mod, 'CREDITS.md'), 'utf8')).body;
+save(join(generated, 'credits.md'), unlink(links(credits, 'CREDITS.md', files, '@@'), '@@'));
+save(join(generated, 'licenses.json'), JSON.stringify([join(mod, 'LICENSE'), ...walk(join(mod, 'LICENSES'))].map(file => {
+  const text = readFileSync(file, 'utf8').replaceAll('\r\n', '\n').trim();
+  return { name: basename(file) === 'LICENSE' ? text.split('\n')[0] : basename(file, '.txt').replace(/-(\w+)$/, ' ($1)').replace(/([a-z])([A-Z])/g, '$1 $2'), text };
+}), null, 1) + '\n');
+
+// The index of decisions, with the first picture of each article as its cover.
+const index = pages.find(p => p.page === 'decisions'), records = pages.filter(p => p.page.startsWith('decisions/'));
+const pictures = new Map([...media.outputs.values()].map(e => [e.url, e]));
+mkdirSync(join(root, 'public/library/covers'), { recursive: true });
+const groups = [];
+for (const line of index.text.split('\n')) {
+  const name = /^### (.+)$/.exec(line)?.[1];
+  if (name) groups.push({ name, records: [] });
+  const row = /^\| *(\d+) *\| *\[(.+?)\]\(([^)]+)\) *\| *(.*?) *\|$/.exec(line);
+  if (!row) continue;
+  const record = records.find(r => row[3] === `${config.base}/${r.page}/`);
+  if (!record) throw Error(`The index of decisions names an unknown article: ${row[3]}`);
+  const cover = [...record.text.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)/g)].map(m => pictures.get(m[1])).find(e => e);
+  if (cover) await sharp(join(root, 'public/library', cover.target)).resize(640, 360, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 78 })
+    .toFile(join(root, 'public/library/covers', basename(record.page) + '.webp'));
+  groups.at(-1).records.push({ number: +row[1], route: record.page, title: record.head.title, decision: row[2] === record.head.title ? null : row[2], date: row[4], cover: Boolean(cover) });
+}
+const listed = new Set(groups.flatMap(g => g.records.map(r => r.route)));
+const lost = records.filter(r => !listed.has(r.page));
+if (lost.length) throw Error(`Missing in the index of decisions: ${lost.map(r => r.file).join(', ')}`);
+save(join(generated, 'decisions.json'), JSON.stringify(groups, null, 1) + '\n');
+
+// Names of materials and projects, for readable cost tables.
+const names = {};
+for (const file of walk(mod)) {
+  if (!/\/Data\/Defs\/.*\.xml$/.test(file.replaceAll('\\', '/'))) continue;
+  for (const def of readFileSync(file, 'utf8').matchAll(/<(ThingDef|ResearchProjectDef)[^>]*>([\s\S]*?)<\/\1>/g)) {
+    const name = /<defName>([^<]+)/.exec(def[2]), label = /<label>([^<]+)/.exec(def[2]);
+    if (name && label) names[name[1]] ??= label[1].trim();
+  }
+}
+const words = value => value.replace(/^(PRF|RFE)_/, '').replaceAll('_', ' ').replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase();
+
+// The device catalog.
+const textures = gameTextures(mod);
+const texture = name => textures.get(name) ?? textures.get(name + '_south') ?? textures.get(name + '_north') ?? textures.get([...textures.keys()].find(k => k.startsWith(name + '/')));
+mkdirSync(join(root, 'public/devices'), { recursive: true });
+const shownIn = guide.devices(articles, devices.map(d => d.defName)), missing = [], catalog = [];
+for (const device of devices) {
+  const article = described.get(device.defName);
+  const file = (device.texture && texture(device.texture)) || (device.icon && texture(device.icon));
+  if (file) await sharp(join(mod, file)).trim().resize(256, 256, { fit: 'inside', withoutEnlargement: true })
+    .webp({ quality: 90 }).toFile(join(root, 'public/devices', device.defName + '.webp'));
+  else missing.push(device.defName);
+  catalog.push({
+    ...device, page: article.page, category: article.category, family: article.family, guide: shownIn[device.defName] ?? null,
+    related: article.related, summary: article.description, image: Boolean(file), source: open ? `${url('blob')}/${device.source}` : null,
+    cost: Object.entries(device.cost).map(([k, v]) => ({ name: names[k] ?? words(k), count: v })),
+    research: device.research.map(r => names[r] ?? words(r)),
+  });
+}
+const linked = catalog.map(d => d.guide ? d : { ...d, guide: guide.nearest(d, catalog), similar: true });
+save(join(generated, 'catalog.json'), JSON.stringify(linked, null, 1) + '\n');
+save(join(generated, 'build.json'), JSON.stringify({ revision, version: config.mod.version, game: config.mod.game,
+  repository: open ? config.mod.repository : null, pages: pages.length, articles: articles.length, records: records.length, devices: devices.length, panels: panels.count, media: saved.files }, null, 1) + '\n');
+const size = n => (n / 1e6).toFixed(0) + ' MB';
+console.log(`Imported ${articles.length} guide articles, ${records.length} decisions, ${pages.length} pages and ${devices.length} devices from ${revision.slice(0, 10)}. ` +
+  `Media: ${saved.files} files, ${size(saved.before)} made ${size(saved.after)}.` + (missing.length ? ` No image: ${missing.join(', ')}.` : ''));

@@ -1,0 +1,37 @@
+{
+  "name": "RimFactory Evolved",
+  "site": "https://umanamente.github.io",
+  "base": "",
+  "locales": {
+    "root": {
+      "label": "English",
+      "lang": "en"
+    }
+  },
+  "mediaRepositories": [
+    "https://github.com/umanamente/umanamente.github.io",
+    "https://github.com/umanamente/rimfactory-evolved-promo"
+  ],
+  "mod": {
+    "path": "../../RimFactoryEvolved",
+    "revision": "189934264d7408c6e1e71a96ac8226259aed068a",
+    "version": "0.0.0",
+    "game": "1.7",
+    "repository": "https://github.com/umanamente/rimfactory-evolved",
+    "public": false
+  },
+  "indexed": false,
+  "permanent": [
+    "",
+    "guide/",
+    "guide/belts/",
+    "guide/ports/",
+    "guide/assemblers/",
+    "guide/furnaces/",
+    "guide/drills/",
+    "guide/harvest/",
+    "guide/cultivators/",
+    "guide/wagons/",
+    "devices/"
+  ]
+}

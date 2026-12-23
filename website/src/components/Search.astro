@@ -1,0 +1,34 @@
+---
+/** Search over the whole site. The build writes the index, so it is empty under `astro dev`. */
+---
+<button class="find" type="button" aria-haspopup="dialog">Search</button>
+<dialog class="finder" aria-label="Search">
+  <form method="dialog"><input type="search" placeholder="Conveyor, power, drone" aria-label="Search the site" autocomplete="off" /><button>Close</button></form>
+  <ul></ul>
+</dialog>
+<script>
+  const base = document.documentElement.dataset.base;
+  const dialog = document.querySelector<HTMLDialogElement>('.finder')!, input = dialog.querySelector('input')!, list = dialog.querySelector('ul')!;
+  let engine: any, last = 0;
+  document.querySelector('.find')!.addEventListener('click', async () => {
+    dialog.showModal();
+    input.focus();
+    engine ??= await import(/* @vite-ignore */ `${base}/pagefind/pagefind.js`).catch(() => null);
+  });
+  input.addEventListener('input', async () => {
+    const turn = ++last, found = input.value.trim() && engine ? (await engine.search(input.value)).results.slice(0, 12) : [];
+    const pages = await Promise.all(found.map((r: any) => r.data()));
+    if (turn !== last) return;
+    list.replaceChildren(...pages.map((page: any) => {
+      const item = document.createElement('li'), link = document.createElement('a'), text = document.createElement('p');
+      link.href = page.url;
+      link.textContent = page.meta.title;
+      text.innerHTML = page.excerpt; // Pagefind escapes the text and adds only <mark>
+      item.append(link, text);
+      return item;
+    }));
+    if (!pages.length && input.value.trim()) list.innerHTML = '<li><p>Nothing found.</p></li>';
+  });
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); list.querySelector('a')?.click(); } });
+  dialog.addEventListener('click', e => { if (e.target === dialog || (e.target as Element).closest('a')) dialog.close(); });
+</script>

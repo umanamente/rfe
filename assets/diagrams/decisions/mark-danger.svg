@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="128" height="128" viewBox="0 0 100 100" fill="none"
+     stroke-linejoin="round" stroke-linecap="round">
+  <title>Danger</title>
+  <defs>
+    <path id="sign" d="M50 13L90 82H10Z M45 36H55L54 58H46Z M45 65H55V74H45Z"/>
+  </defs>
+  <use xlink:href="#sign" stroke="#10181C" stroke-width="9"/>
+  <use xlink:href="#sign" stroke="#F8A39F" stroke-width="1.6" fill="#FE5E54" fill-rule="evenodd"/>
+</svg>

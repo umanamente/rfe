@@ -1,0 +1,57 @@
+<header>
+  <h1>Sprinklers</h1>
+  <p class="lead">They walk round their circle cell by cell and give each plant extra growth. The effect of several sprinklers adds up.</p>
+  <img src="live/devices/PRF_Sprinkler_II.webp" alt="">
+</header>
+
+<controls>
+  <div class="seg" data-name="model" role="group" aria-label="Sprinkler"><button data-v="1"><img src="live/devices/PRF_Sprinkler_I.webp" alt="">Sprinkler</button><button data-v="2"><img src="live/devices/PRF_Sprinkler_II.webp" alt="">Mk.II</button></div>
+  <label class="range">How many <output></output><input id="sprinklers-amount" type="range" min="1" max="4" step="1"></label>
+  <div class="adds seg-row"><span>Crop</span><div class="seg" data-name="crop" role="group" aria-label="Crop"><button data-v="0" aria-label="Rice" title="Rice"><img src="live/textures/Site/Items/Rice.webp" alt=""></button><button data-v="1" aria-label="Potatoes" title="Potatoes"><img src="live/textures/Site/Items/Potato.webp" alt=""></button><button data-v="2" aria-label="Corn" title="Corn"><img src="live/textures/Site/Items/Corn.webp" alt=""></button></div></div>
+  <label class="range">Game time in a second <output></output><input id="sprinklers-pace" type="range" min="1" max="6" step="1"></label>
+  <label class="sw"><input id="sprinklers-lamps" type="checkbox"><i></i>Sun lamps</label>
+  <label class="sw"><input id="sprinklers-power" type="checkbox"><i></i>Power</label>
+</controls>
+
+<hint>Both fields are sown at the same moment. The left one is inside the circle and the right one is not. The blue light shows the plants that were watered last.</hint>
+
+<article>
+  <h2>Which one to build</h2>
+  <div class="models">
+    <figure><img src="live/devices/PRF_Sprinkler_I.webp" alt="Sprinkler"><figcaption><b>Sprinkler</b><span>Moves to the next cell {{PRF_Sprinkler_I.perSecond}} times a second. Each visit gives {{PRF_Sprinkler_I.visit}} of growth.</span><button class="try" data-do="model=1;amount=1;power=1">Use one</button></figcaption></figure>
+    <figure><img src="live/devices/PRF_Sprinkler_II.webp" alt="Sprinkler Mk.II"><figcaption><b>Sprinkler Mk.II</b><span>Twice as fast, and each visit gives a full hour of growth.</span><button class="try" data-do="model=2;amount=1;power=1">Use Mk.II</button></figcaption></figure>
+  </div>
+
+  <div class="wide"><table class="spec">
+    <thead><tr><th></th><th>Sprinkler</th><th>Mk.II</th></tr></thead>
+    <tbody>
+      <tr><th>Range</th><td>{{PRF_Sprinkler_I.radius}} cells</td><td>{{PRF_Sprinkler_II.radius}} cells</td></tr>
+      <tr><th>Full round</th><td>{{PRF_Sprinkler_I.round}}</td><td>{{PRF_Sprinkler_II.round}}</td></tr>
+      <tr><th>Growth per visit</th><td>{{PRF_Sprinkler_I.visit}}</td><td>{{PRF_Sprinkler_II.visit}}</td></tr>
+      <tr><th>Extra growth from one</th><td>{{PRF_Sprinkler_I.boost|percent}}</td><td>{{PRF_Sprinkler_II.boost|percent}}</td></tr>
+      <tr><th>Steel</th><td>{{PRF_Sprinkler_I.steel}}</td><td>{{PRF_Sprinkler_II.steel}}</td></tr>
+      <tr><th>Plasteel</th><td>{{PRF_Sprinkler_I.plasteel}}</td><td>{{PRF_Sprinkler_II.plasteel}}</td></tr>
+      <tr><th>Components</th><td>{{PRF_Sprinkler_I.components}}</td><td>{{PRF_Sprinkler_II.components}}</td></tr>
+      <tr><th>Power</th><td>{{PRF_Sprinkler_I.power}}</td><td>{{PRF_Sprinkler_II.power}}</td></tr>
+      <tr><th>Can break down</th><td>yes</td><td>no</td></tr>
+      <tr><th>Research</th><td>{{PRF_Sprinkler_I.research}}</td><td>{{PRF_Sprinkler_II.research}}</td></tr>
+    </tbody>
+  </table></div>
+
+  <p class="note">Plants rest at night and do not grow by themselves. A sprinkler still feeds them then, as long as a sun lamp is on.</p>
+
+  <h2>Set it up</h2>
+  <ol class="steps">
+    <li><b>Place it so that the circle covers the field.</b> It is a single cell and stands best at the edge or on a path. The circle has a radius of {{PRF_Sprinkler_I.radius}} cells.</li>
+    <li><b>Add more of them.</b> Each sprinkler makes its own round, so their effects add up. Overlap the circles as much as you like. <button class="try" data-do="amount=4;power=1">Place four</button></li>
+    <li><b>Light the field.</b> Under sun lamps the plants also gain growth during their night rest. <button class="try" data-do="lamps=1">Turn on the lamps</button></li>
+    <li><b>Let something harvest.</b> Sprinklers only speed up growth. Sowing and harvest need colonists or a cultivator.</li>
+  </ol>
+
+  <h2>If something goes wrong</h2>
+  <dl class="faults">
+    <div><dt>Some plants stay behind</dt><dd>They are outside the circle, or the round has not reached them yet.</dd></div>
+    <div><dt>Nothing changes at night</dt><dd>Without light a visit gives nothing. Add a sun lamp. <button class="try" data-do="lamps=0">Turn off the lamps</button></dd></div>
+    <div><dt>The watering stopped</dt><dd>Check the power. The first model can also break down and needs a repair. <button class="try" data-do="power=0">Cut the power</button></dd></div>
+  </dl>
+</article>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="128" height="128" viewBox="0 0 100 100" fill="none"
+     stroke-linejoin="round" stroke-linecap="round">
+  <title>Respirator</title>
+  <defs>
+    <path id="sign" d="M20 46V37C20 3 80 3 80 37V46L67 58Q71 87 50 87Q29 87 33 58Z M27 32L46 36V51L32 47Q27 46 27 40Z M73 32L54 36V51L68 47Q73 46 73 40Z M41 68A9 9 0 1 1 59 68A9 9 0 1 1 41 68Z M9 61L18 54L31 72L22 79Z M91 61L82 54L69 72L78 79Z"/>
+  </defs>
+  <use xlink:href="#sign" stroke="#10181C" stroke-width="9"/>
+  <use xlink:href="#sign" stroke="#F3F6EB" stroke-width="1.6" fill="#F4F2DB" fill-rule="evenodd"/>
+</svg>

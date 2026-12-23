@@ -1,0 +1,24 @@
+{
+  "title": "Factories for RimWorld",
+  "lead": "RimFactory Evolved adds conveyors, machines, digital storage and drones to your colony. Try them here before you build them.",
+  "scene": {
+    "title": "One factory, many machines",
+    "text": "Drills and a scrap chute fill the belt. Furnaces melt slag into steel, a digital storage unit keeps everything, assemblers fill your order, and drones put the goods away.",
+    "devices": [
+      { "article": "drills", "title": "Drills" },
+      { "article": "furnaces", "title": "Furnaces" },
+      { "article": "belts", "title": "Conveyors" },
+      { "article": "ports", "title": "Storage and ports" },
+      { "article": "pullers", "title": "Transfer arms" },
+      { "article": "assemblers", "title": "Assemblers" },
+      { "article": "drones", "title": "Drones" },
+      { "article": "crates", "title": "Crates" }
+    ]
+  },
+  "cards": [
+    { "link": "guide", "title": "Live Demos", "text": "{articles} articles with interactive scenes. They run the mod’s own code.", "picture": "PRF_TypeTwoAssembler_I" },
+    { "link": "devices", "title": "Devices", "text": "Cost, power and research of all {devices} devices.", "picture": "PRF_DigitalStorageUnit_I" },
+    { "link": "help", "title": "Help", "text": "Installation, first production line, tutorials and troubleshooting.", "picture": "PRF_SimplePuller_II" },
+    { "link": "decisions", "title": "Behind the Scenes", "text": "{records} illustrated stories about the problems, optimizations and decisions of the mod.", "picture": "PRF_DeepQuarry_mkIII" }
+  ]
+}

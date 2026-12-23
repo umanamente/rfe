@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="128" height="128" viewBox="0 0 100 100" fill="none"
+     stroke-linejoin="round" stroke-linecap="round">
+  <title>Input</title>
+  <defs>
+    <path id="sign" d="M40 13H60V38H77L50 66L23 38H40Z M14 59H26V74H74V59H86V85H14Z"/>
+  </defs>
+  <use xlink:href="#sign" stroke="#10181C" stroke-width="9"/>
+  <use xlink:href="#sign" stroke="#A1EAFF" stroke-width="1.6" fill="#63DDFF" fill-rule="evenodd"/>
+</svg>

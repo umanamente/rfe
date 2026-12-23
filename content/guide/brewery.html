@@ -1,0 +1,53 @@
+<header>
+  <h1>Butchering and brewing</h1>
+  <p class="lead">One line turns carcasses into meat and leather. The other turns hops into wort and then into beer, without a brewer.</p>
+  <img src="live/devices/PRF_FermentingBarrel.webp" alt="">
+</header>
+
+<controls>
+  <label class="sw"><input id="brewery-carcasses" type="checkbox"><i></i>Carcasses</label>
+  <label class="sw"><input id="brewery-hops" type="checkbox"><i></i>Hops</label>
+  <label class="sw"><input id="brewery-take" type="checkbox"><i></i>Take the beer away</label>
+  <label class="sw"><input id="brewery-power" type="checkbox"><i></i>Power</label>
+</controls>
+
+<hint>Beer ferments for three days in the game. Here a day of fermenting passes in a few seconds.</hint>
+
+<article>
+  <h2>What each machine does</h2>
+  <div class="models">
+    <figure><img src="live/devices/PRF_MeatGrinder.webp" alt="Meat grinder"><figcaption><b>Meat grinder</b><span>Butchers carcasses into meat and leather. It uses the recipes of the butcher table.</span><button class="try" data-do="carcasses=0">Stop the carcasses</button></figcaption></figure>
+    <figure><img src="live/devices/PRF_SelfPrepper.webp" alt="Industrial food processor"><figcaption><b>Industrial food processor</b><span>Makes wort from hops and prepares other ingredients. It uses the recipes of the brewery.</span><button class="try" data-do="hops=0">Stop the hops</button></figcaption></figure>
+    <figure><img src="live/devices/PRF_FermentingBarrel.webp" alt="Fermenting tank"><figcaption><b>Fermenting tank</b><span>Turns wort into beer in any climate, because it keeps the right temperature itself.</span></figcaption></figure>
+  </div>
+
+  <div class="wide"><table class="spec">
+    <thead><tr><th></th><th>Meat grinder</th><th>Food processor</th><th>Fermenting tank</th></tr></thead>
+    <tbody>
+      <tr><th>Size</th><td>{{PRF_MeatGrinder.size}}</td><td>{{PRF_SelfPrepper.size}}</td><td>{{PRF_FermentingBarrel.size}}</td></tr>
+      <tr><th>Steel</th><td>{{PRF_MeatGrinder.steel}}</td><td>{{PRF_SelfPrepper.steel}}</td><td>{{PRF_FermentingBarrel.steel}}</td></tr>
+      <tr><th>Machine frame</th><td>{{PRF_MeatGrinder.frame}}</td><td>{{PRF_SelfPrepper.frame}}</td><td>{{PRF_FermentingBarrel.frame}}</td></tr>
+      <tr><th>Robotic arms</th><td>{{PRF_MeatGrinder.arms}}</td><td>{{PRF_SelfPrepper.arms}}</td><td>{{PRF_FermentingBarrel.arms}}</td></tr>
+      <tr><th>Power</th><td>{{PRF_MeatGrinder.power}}</td><td>{{PRF_SelfPrepper.power}}</td><td>{{PRF_FermentingBarrel.power}}</td></tr>
+      <tr><th>Research</th><td>{{PRF_MeatGrinder.research}}</td><td>{{PRF_SelfPrepper.research}}</td><td>{{PRF_FermentingBarrel.research}}</td></tr>
+    </tbody>
+  </table></div>
+
+  <p class="note">Five hops make one wort. {{BrewBeer_sixpack.uses:Wort|Word}} wort become {{BrewBeer_sixpack.makes|word}} beers in one batch.</p>
+
+  <h2>Set it up</h2>
+  <ol class="steps">
+    <li><b>Bring carcasses from the slaughterhouse.</b> A belt can link them directly. Allow only animals in the grinder’s bill.</li>
+    <li><b>Put one processor in front of several tanks.</b> Making wort is quick and fermenting is slow, so one processor keeps a row of tanks busy.</li>
+    <li><b>Lead the wort past the tanks.</b> Each tank takes it from the belt when it is empty.</li>
+    <li><b>Store the results apart.</b> Send meat to a freezer. Beer does not spoil and can go to the dining room.</li>
+  </ol>
+
+  <h2>If something goes wrong</h2>
+  <dl class="faults">
+    <div><dt>A tank ignores hops</dt><dd>It only takes wort. Process the hops first.</dd></div>
+    <div><dt>Colonists are upset by the meat</dt><dd>Exclude human corpses from the grinder’s bill.</dd></div>
+    <div><dt>A tank holds finished beer</dt><dd>The output is occupied. Clear it or connect a belt. <button class="try" data-do="take=0;hops=1;power=1">Block the beer</button></dd></div>
+    <div><dt>It is cold and nothing ferments</dt><dd>That happens to an ordinary barrel. For a tank, check the power. <button class="try" data-do="power=0">Cut the power</button></dd></div>
+  </dl>
+</article>

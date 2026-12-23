@@ -1,0 +1,80 @@
+<header>
+  <h1>Cultivators</h1>
+  <p class="lead">They run a field from seed to harvest. Drone cultivators send small helpers out, and nano cultivators do all the work from their place.</p>
+  <img src="live/devices/PRF_DroneCultivator_II.webp" alt="">
+</header>
+
+<controls>
+  <div class="seg" data-name="drones" role="group" aria-label="Left field"><button data-v="0"><img src="live/devices/PRF_DroneCultivator_I.webp" alt="">Drones Mk.I</button><button data-v="1"><img src="live/devices/PRF_DroneCultivator_II.webp" alt="">Mk.II</button><button data-v="2"><img src="live/devices/PRF_DroneCultivator_II_sun.webp" alt="">Mk.II sun</button><button data-v="3"><img src="live/devices/PRF_DroneCultivator_III.webp" alt="">Mk.III</button></div>
+  <div class="seg" data-name="nano" role="group" aria-label="Right field"><button data-v="0"><img src="live/devices/PRF_OldTypeCultivator_I.webp" alt="">Nano</button><button data-v="1"><img src="live/devices/PRF_OldTypeCultivator_Sun.webp" alt="">Nano sun</button><button data-v="2"><img src="live/devices/PRF_OldTypeCultivator_Xl.webp" alt="">Nano Mk.II</button></div>
+  <div class="adds seg-row"><span>Crop</span><div class="seg" data-name="crop" role="group" aria-label="Crop"><button data-v="0" aria-label="Rice" title="Rice"><img src="live/textures/Site/Items/Rice.webp" alt=""></button><button data-v="1" aria-label="Potatoes" title="Potatoes"><img src="live/textures/Site/Items/Potato.webp" alt=""></button><button data-v="2" aria-label="Corn" title="Corn"><img src="live/textures/Site/Items/Corn.webp" alt=""></button></div></div>
+  <label class="range">Time of day <output></output><input id="cultivators-hour" type="range" min="0" max="23" step="1"></label>
+  <label class="sw"><input id="cultivators-roof" type="checkbox"><i></i>Roof over the fields</label>
+  <label class="sw"><input id="cultivators-power" type="checkbox"><i></i>Power</label>
+</controls>
+
+<hint>The white strip beside the left field is a stockpile. Crops grow much faster here than in the game, so you do not have to wait for days. The machines and drones work at normal speed.</hint>
+
+<article>
+  <h2>Drones or nano</h2>
+  <div class="models">
+    <figure><img src="live/devices/PRF_DroneCultivator_II.webp" alt="Drone cultivator"><figcaption><b>Drone cultivator</b><span>Its drones fly to each plant, cut it and sow the empty cell again. From Mk.II on they also carry the harvest to storage.</span><button class="try" data-do="drones=1;power=1;hour=12;roof=0">Watch the drones</button></figcaption></figure>
+    <figure><img src="live/devices/PRF_OldTypeCultivator_I.webp" alt="Nano cultivator"><figcaption><b>Nano cultivator</b><span>Checks its field cell by cell and puts the harvest straight on one output cell. Nothing has to fly or carry.</span><button class="try" data-do="nano=0;power=1;hour=12;roof=0">Watch the belt</button></figcaption></figure>
+  </div>
+
+  <h3>Drone cultivators</h3><div class="wide"><table class="spec">
+    <thead><tr><th></th><th>Mk.I</th><th>Mk.II</th><th>Mk.II (sun lamp)</th><th>Mk.III</th></tr></thead>
+    <tbody>
+      <tr><th>Drones</th><td>{{PRF_DroneCultivator_I.stationDrones}}</td><td>{{PRF_DroneCultivator_II.stationDrones}}</td><td>{{PRF_DroneCultivator_II_sun.stationDrones}}</td><td>{{PRF_DroneCultivator_III.stationDrones}}</td></tr>
+      <tr><th>Field</th><td>{{PRF_DroneCultivator_I.field}}</td><td>{{PRF_DroneCultivator_II.field}}</td><td>{{PRF_DroneCultivator_II_sun.field}}</td><td>from {{PRF_DroneCultivator_III.fieldLow}} to {{PRF_DroneCultivator_III.fieldHigh}}</td></tr>
+      <tr><th>Carries the harvest</th><td>no</td><td>yes</td><td>yes</td><td>yes</td></tr>
+      <tr><th>Works at night</th><td>no</td><td>yes</td><td>yes</td><td>yes</td></tr>
+      <tr><th>Growing skill</th><td>{{PRF_DroneCultivator_I.baseSkill}}</td><td>{{PRF_DroneCultivator_II.baseSkill}}</td><td>{{PRF_DroneCultivator_II_sun.baseSkill}}</td><td>{{PRF_DroneCultivator_III.baseSkill}}</td></tr>
+      <tr><th>Power</th><td>{{PRF_DroneCultivator_I.power}}</td><td>{{PRF_DroneCultivator_II.power}}</td><td>{{PRF_DroneCultivator_II_sun.power}}</td><td>{{PRF_DroneCultivator_III.power}}</td></tr>
+      <tr><th>Drone modules</th><td>{{PRF_DroneCultivator_I.drones}}</td><td>{{PRF_DroneCultivator_II.drones}}</td><td>{{PRF_DroneCultivator_II_sun.drones}}</td><td>{{PRF_DroneCultivator_III.drones}}</td></tr>
+      <tr><th>Steel</th><td>{{PRF_DroneCultivator_I.steel}}</td><td>{{PRF_DroneCultivator_II.steel}}</td><td>{{PRF_DroneCultivator_II_sun.steel}}</td><td>{{PRF_DroneCultivator_III.steel}}</td></tr>
+      <tr><th>Plasteel</th><td>{{PRF_DroneCultivator_I.plasteel}}</td><td>{{PRF_DroneCultivator_II.plasteel}}</td><td>{{PRF_DroneCultivator_II_sun.plasteel}}</td><td>{{PRF_DroneCultivator_III.plasteel}}</td></tr>
+      <tr><th>Components</th><td>{{PRF_DroneCultivator_I.components}}</td><td>{{PRF_DroneCultivator_II.components}}</td><td>{{PRF_DroneCultivator_II_sun.components}}</td><td>{{PRF_DroneCultivator_III.components}}</td></tr>
+      <tr><th>Advanced components</th><td>{{PRF_DroneCultivator_I.advanced}}</td><td>{{PRF_DroneCultivator_II.advanced}}</td><td>{{PRF_DroneCultivator_II_sun.advanced}}</td><td>{{PRF_DroneCultivator_III.advanced}}</td></tr>
+      <tr><th>Also needs</th><td>{{PRF_DroneCultivator_I.chip}}</td><td>{{PRF_DroneCultivator_II.chip}}</td><td>{{PRF_DroneCultivator_II_sun.chip}}, {{PRF_DroneCultivator_II_sun.silver}} silver</td><td>{{PRF_DroneCultivator_III.chip}}</td></tr>
+      <tr><th>Research</th><td>{{PRF_DroneCultivator_I.research}}</td><td>{{PRF_DroneCultivator_II.research}}</td><td>{{PRF_DroneCultivator_II_sun.research}}</td><td>{{PRF_DroneCultivator_III.research}}</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Nano cultivators</h3><div class="wide"><table class="spec">
+    <thead><tr><th></th><th>Nano cultivator</th><th>With sun lamp</th><th>Mk.II</th></tr></thead>
+    <tbody>
+      <tr><th>Field</th><td>{{PRF_OldTypeCultivator_I.field}}</td><td>{{PRF_OldTypeCultivator_Sun.field}}</td><td>{{PRF_OldTypeCultivator_Xl.field}}</td></tr>
+      <tr><th>Time for one cell</th><td>{{PRF_OldTypeCultivator_I.cellTime}}</td><td>{{PRF_OldTypeCultivator_Sun.cellTime}}</td><td>{{PRF_OldTypeCultivator_Xl.cellTime}}</td></tr>
+      <tr><th>Power</th><td>{{PRF_OldTypeCultivator_I.power}}</td><td>{{PRF_OldTypeCultivator_Sun.power}}</td><td>{{PRF_OldTypeCultivator_Xl.power}}</td></tr>
+      <tr><th>Robotic arms</th><td>{{PRF_OldTypeCultivator_I.arms}}</td><td>{{PRF_OldTypeCultivator_Sun.arms}}</td><td>{{PRF_OldTypeCultivator_Xl.arms}}</td></tr>
+      <tr><th>Steel</th><td>{{PRF_OldTypeCultivator_I.steel}}</td><td>{{PRF_OldTypeCultivator_Sun.steel}}</td><td>{{PRF_OldTypeCultivator_Xl.steel}}</td></tr>
+      <tr><th>Plasteel</th><td>{{PRF_OldTypeCultivator_I.plasteel}}</td><td>{{PRF_OldTypeCultivator_Sun.plasteel}}</td><td>{{PRF_OldTypeCultivator_Xl.plasteel}}</td></tr>
+      <tr><th>Components</th><td>{{PRF_OldTypeCultivator_I.components}}</td><td>{{PRF_OldTypeCultivator_Sun.components}}</td><td>{{PRF_OldTypeCultivator_Xl.components}}</td></tr>
+      <tr><th>Advanced components</th><td>{{PRF_OldTypeCultivator_I.advanced}}</td><td>{{PRF_OldTypeCultivator_Sun.advanced}}</td><td>{{PRF_OldTypeCultivator_Xl.advanced}}</td></tr>
+      <tr><th>Also needs</th><td>{{PRF_OldTypeCultivator_I.chip}}</td><td>{{PRF_OldTypeCultivator_Sun.chip}}, {{PRF_OldTypeCultivator_Sun.silver}} silver</td><td>{{PRF_OldTypeCultivator_Xl.chip}}</td></tr>
+      <tr><th>Holds up a roof</th><td>no</td><td>no</td><td>yes</td></tr>
+    </tbody>
+  </table></div>
+
+  <p>Every cultivator takes one cell and a small machine frame. All nano cultivators need advanced automated agriculture.</p>
+
+  <h2>Set it up</h2>
+  <ol class="steps">
+    <li><b>Place the cultivator in the middle of the field.</b> The marked cells show how far it reaches. A button on the machine creates a growing zone of the right size.</li>
+    <li><b>Choose the crop.</b> The cultivator plants whatever is set in the growing zone. Hydroponics work too. <button class="try" data-do="crop=2">Switch to corn</button></li>
+    <li><b>Decide where the harvest goes.</b> Give drones a stockpile or a crate inside their area. Point the output of a nano cultivator at a belt.</li>
+    <li><b>Grow under a roof.</b> The models with a sun lamp light the field themselves, in warm white or magenta. <button class="try" data-do="roof=1;drones=2;nano=1;hour=12;power=1">Close the roof</button></li>
+  </ol>
+
+  <p class="note">Plants rest at night, even under a lamp. The first drone cultivator rests with them from 19:00 to 6:00. <button class="try" data-do="hour=22;drones=0">See the night</button></p>
+
+  <h2>If something goes wrong</h2>
+  <dl class="faults">
+    <div><dt>The harvest stays on the ground</dt><dd>Mk.I does not carry anything. Use a growzone puller, colonists or Mk.II. <button class="try" data-do="drones=0;hour=12;power=1">Try Mk.I</button></dd></div>
+    <div><dt>Nothing grows</dt><dd>Check the light, the season and the temperature. Under a roof the crops need a lamp. <button class="try" data-do="roof=1;drones=1;nano=0">Close the roof without a lamp</button></dd></div>
+    <div><dt>A crop is not sown</dt><dd>It may need more growing skill than the drones have.</dd></div>
+    <div><dt>Other plants disappear</dt><dd>A nano cultivator removes every plant that is not the chosen crop.</dd></div>
+    <div><dt>The drones went home</dt><dd>Without power they all return to the station. <button class="try" data-do="power=0">Cut the power</button></dd></div>
+  </dl>
+</article>

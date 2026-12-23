@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <!-- Compiles the machine code of the mod for the browser. sources.json lists the files. tools/game-code.mjs writes Generated. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Web</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <PublishTrimmed>true</PublishTrimmed>
+    <TrimMode>full</TrimMode>
+    <NoWarn>$(NoWarn);CS0649;CS0414;CS0169;CS0067;CS0108;CS0114;CS8632;CA1416;IL2026;IL2070;IL2072;IL2075;IL2077;IL2080;IL2067;IL2087;IL2090;IL2111;IL3050;IL2104</NoWarn>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <CompressionEnabled>false</CompressionEnabled>
+    <DebugType>none</DebugType>
+    <DebuggerSupport>false</DebuggerSupport>
+    <UseSystemResourceKeys>true</UseSystemResourceKeys>
+    <EventSourceSupport>false</EventSourceSupport>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Shim/**/*.cs;Scenes/**/*.cs;Generated/**/*.cs" />
+    <TrimmerRootAssembly Include="RimFactory.Web" />
+  </ItemGroup>
+  <Import Project="Generated/Sources.props" />
+</Project>

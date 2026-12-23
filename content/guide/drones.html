@@ -1,0 +1,68 @@
+<header>
+  <h1>Drone stations</h1>
+  <p class="lead">Small stations for chores. Their drones haul, clean, put out fires or fish, and fly home when the work is done.</p>
+  <img src="live/devices/PRF_MiniHelper.webp" alt="">
+</header>
+
+<controls>
+  <div class="seg" data-name="brush" role="group" aria-label="A click on the floor drops"><button data-v="0"><img src="live/textures/Site/Scenery/Dirt1.webp" alt="">Drop dirt</button><button data-v="1"><img src="live/textures/Site/Items/Component.webp" alt="">Goods</button><button data-v="2"><img src="live/textures/Site/Scenery/Flame.webp" alt="">Fire</button></div>
+  <label class="range">Workshop range <output></output><input id="drones-range" type="range" min="3" max="10" step="1"></label>
+  <label class="sw"><input id="drones-haul" type="checkbox"><i></i>Hauling</label>
+  <label class="sw"><input id="drones-clean" type="checkbox"><i></i>Cleaning</label>
+  <label class="sw"><input id="drones-fight" type="checkbox"><i></i>Firefighting</label>
+  <label class="sw"><input id="drones-recall" type="checkbox"><i></i>Recall all drones</label>
+  <label class="sw"><input id="drones-power" type="checkbox"><i></i>Power</label>
+</controls>
+
+<hint>Click the floor of the workshop or the hall to make work for the drones. The white lines show how far each station reaches.</hint>
+
+<article>
+  <h2>Four stations</h2>
+  <div class="models">
+    <figure><img src="live/devices/PRF_MiniHelper.webp" alt="Workshop drone station"><figcaption><b>Workshop drone station</b><span>{{PRF_MiniHelper.stationDrones|Word}} drones haul goods to storage, clean, flick switches and fight fires.</span><button class="try" data-do="fire=1;fight=1;power=1;recall=0">Start two fires</button></figcaption></figure>
+    <figure><img src="live/devices/PRF_MiniDroneColumn.webp" alt="Drone column"><figcaption><b>Drone column</b><span>A handsome column for dining halls and throne rooms. It holds up the roof and gives light.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_MiniHelperFishing.webp" alt="Mini fishing station"><figcaption><b>Mini fishing station</b><span>{{PRF_MiniHelperFishing.stationDrones|Word}} drone fishes from the shore and takes an hour off after every two hours of work.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_MiniHelperAtomic.webp" alt="Mini RimAtomic station"><figcaption><b>Mini RimAtomic station</b><span>Two drones look after the reactors of the Rimatomics mod.</span></figcaption></figure>
+  </div>
+
+  <div class="wide"><table class="spec">
+    <thead><tr><th></th><th>Workshop</th><th>Column</th><th>Fishing</th><th>RimAtomic</th></tr></thead>
+    <tbody>
+      <tr><th>Drones</th><td>{{PRF_MiniHelper.stationDrones}}</td><td>{{PRF_MiniDroneColumn.stationDrones}}</td><td>{{PRF_MiniHelperFishing.stationDrones}}</td><td>{{PRF_MiniHelperAtomic.stationDrones}}</td></tr>
+      <tr><th>Hauling</th><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
+      <tr><th>Cleaning</th><td>yes</td><td>yes</td><td>no</td><td>no</td></tr>
+      <tr><th>Firefighting</th><td>yes</td><td>yes</td><td>no</td><td>yes</td></tr>
+      <tr><th>Special work</th><td>switches</td><td>–</td><td>fishing</td><td>nuclear work, switches</td></tr>
+      <tr><th>Range</th><td>{{PRF_MiniHelper.range}}</td><td>{{PRF_MiniDroneColumn.range}}</td><td>{{PRF_MiniHelperFishing.range}}</td><td>{{PRF_MiniHelperAtomic.range}}</td></tr>
+      <tr><th>Power</th><td>{{PRF_MiniHelper.power}}</td><td>{{PRF_MiniDroneColumn.power}}</td><td>{{PRF_MiniHelperFishing.power}}</td><td>{{PRF_MiniHelperAtomic.power}}</td></tr>
+      <tr><th>Each extra cell</th><td>{{PRF_MiniHelper.cellPower}}</td><td>{{PRF_MiniDroneColumn.cellPower}}</td><td>{{PRF_MiniHelperFishing.cellPower}}</td><td>{{PRF_MiniHelperAtomic.cellPower}}</td></tr>
+      <tr><th>Drone modules</th><td>{{PRF_MiniHelper.drones}}</td><td>{{PRF_MiniDroneColumn.drones}}</td><td>{{PRF_MiniHelperFishing.drones}}</td><td>{{PRF_MiniHelperAtomic.drones}}</td></tr>
+      <tr><th>Steel</th><td>{{PRF_MiniHelper.steel}}</td><td>{{PRF_MiniDroneColumn.steel}}</td><td>{{PRF_MiniHelperFishing.steel}}</td><td>{{PRF_MiniHelperAtomic.steel}}</td></tr>
+      <tr><th>Plasteel</th><td>{{PRF_MiniHelper.plasteel}}</td><td>{{PRF_MiniDroneColumn.plasteel}}</td><td>{{PRF_MiniHelperFishing.plasteel}}</td><td>{{PRF_MiniHelperAtomic.plasteel}}</td></tr>
+      <tr><th>Components</th><td>{{PRF_MiniHelper.components}}</td><td>{{PRF_MiniDroneColumn.components}}</td><td>{{PRF_MiniHelperFishing.components}}</td><td>{{PRF_MiniHelperAtomic.components}}</td></tr>
+      <tr><th>Advanced components</th><td>{{PRF_MiniHelper.advanced}}</td><td>{{PRF_MiniDroneColumn.advanced}}</td><td>{{PRF_MiniHelperFishing.advanced}}</td><td>{{PRF_MiniHelperAtomic.advanced}}</td></tr>
+      <tr><th>Basic AI chip</th><td>{{PRF_MiniHelper.basicChips}}</td><td>{{PRF_MiniDroneColumn.basicChips}}</td><td>{{PRF_MiniHelperFishing.basicChips}}</td><td>{{PRF_MiniHelperAtomic.basicChips}}</td></tr>
+      <tr><th>Also needs</th><td>none</td><td>{{PRF_MiniDroneColumn.stuff}} metal or stone</td><td>Vanilla Fishing Expanded</td><td>Rimatomics</td></tr>
+    </tbody>
+  </table></div>
+
+  <p>All four take one cell and a small machine frame, and need research into improved drone engines. Each drone in a station adds {{code.dronePower}} W.</p>
+
+  <h2>Set it up</h2>
+  <ol class="steps">
+    <li><b>Place the station near the work.</b> Drones need a free way to every corner. They cannot pass through walls.</li>
+    <li><b>Set the range.</b> <b>Overclock</b> enlarges the area for more power. <b>Select area</b> keeps the drones inside an area that you drew. <button class="try" data-do="range=10;power=1;recall=0">Cover the whole workshop</button></li>
+    <li><b>Choose the jobs.</b> Turn off what you do not need. A hall that only has to stay clean does not need hauling. <button class="try" data-do="haul=0;fight=0;clean=1">Only cleaning</button></li>
+    <li><b>Give them a stockpile.</b> Hauling needs storage inside the area of the drones. <button class="try" data-do="haul=1;fight=1;clean=1">Turn hauling back on</button></li>
+  </ol>
+
+  <p class="note">A lost drone is replaced when someone brings a new drone module to the station.</p>
+
+  <h2>If something goes wrong</h2>
+  <dl class="faults">
+    <div><dt>No drone takes off</dt><dd>Check the power, the jobs and the area. Drones that were recalled stay in until you release them. <button class="try" data-do="recall=1">Recall them</button></dd></div>
+    <div><dt>A drone ignores a task</dt><dd>The task lies outside the area, or somebody else has already taken it. <button class="try" data-do="range=3;recall=0">Shorten the range</button></dd></div>
+    <div><dt>Drones fly too far</dt><dd>Draw a smaller area and choose it with <b>Select area</b>.</dd></div>
+    <div><dt>All drones came back</dt><dd>The station lost power. <button class="try" data-do="power=0">Cut the power</button></dd></div>
+  </dl>
+</article>

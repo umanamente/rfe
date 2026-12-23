@@ -1,0 +1,59 @@
+<header>
+  <h1>Mines and drills</h1>
+  <p class="lead">A source of stone, ore and rare finds after the veins on the map run out. The mine shaft needs a colonist, and the drills work alone.</p>
+  <img src="live/devices/PRF_DeepQuarry_mkIII.webp" alt="">
+</header>
+
+<controls>
+  <div class="seg" data-name="look" role="group" aria-label="Camera"><button data-v="0">Whole yard</button><button data-v="1">Auger</button><button data-v="2">Pulse Mk.I</button><button data-v="3">Pulse Mk.II</button><button data-v="4">Plasma</button></div>
+  <div class="seg" data-name="order" role="group" aria-label="Plasma drill order"><button data-v="0"><img src="live/textures/Site/Items/Steel.webp" alt="">Drill steel</button><button data-v="1"><img src="live/textures/Site/Items/Stone.webp" alt="">Drill granite</button></div>
+  <label class="range">Plasma overclock <output></output><input id="drills-speed" type="range" min="0" max="1" step="0.5"></label>
+  <label class="sw"><input id="drills-fuel" type="checkbox"><i></i>Firewood</label>
+  <label class="sw"><input id="drills-power" type="checkbox"><i></i>Power</label>
+</controls>
+
+<hint>To save you hours of waiting, the auger and pulse drills find things 40 times faster here. The plasma drill runs at the speed of the game.</hint>
+
+<article>
+  <h2>Which one to build</h2>
+  <div class="models">
+    <figure><img src="live/devices/PRF_MineShaft.webp" alt="Mine shaft"><figcaption><b>Mine shaft</b><span>Goes into solid rock. A colonist climbs down and mines the kind of stone you ordered.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_DeepQuarry_mkI.webp" alt="Auger drill"><figcaption><b>Auger drill</b><span>Burns about {{PRF_DeepQuarry_mkI.fuelPerDay}} wood a day. It mostly brings up stone and a little slag.</span><button class="try" data-do="look=1;fuel=1">Look closer</button><button class="try" data-do="fuel=0">Leave it without wood</button></figcaption></figure>
+    <figure><img src="live/devices/PRF_DeepQuarry_mkII.webp" alt="Pulse drill Mk.I"><figcaption><b>Pulse drill Mk.I</b><span>Runs on electricity and finds ore more often than stone.</span><button class="try" data-do="look=2;power=1">Look closer</button></figcaption></figure>
+    <figure><img src="live/devices/PRF_DeepQuarry_mkIII.webp" alt="Pulse drill Mk.II"><figcaption><b>Pulse drill Mk.II</b><span>Only valuable finds, no stone. It does not attract insects.</span><button class="try" data-do="look=3;power=1">Look closer</button></figcaption></figure>
+    <figure><img src="live/devices/PRF_BillTypeMiner_I.webp" alt="Plasma drill"><figcaption><b>Plasma drill</b><span>Mines exactly the ore you order. It can run {{PRF_BillTypeMiner_I.speedUp|word}} times faster for another {{PRF_BillTypeMiner_I.speedWatts|kw}}.</span><button class="try" data-do="look=4;speed=1;power=1">Overclock the plasma</button></figcaption></figure>
+  </div>
+
+  <div class="wide"><table class="spec">
+    <thead><tr><th></th><th>Auger</th><th>Pulse Mk.I</th><th>Pulse Mk.II</th><th>Plasma</th></tr></thead>
+    <tbody>
+      <tr><th>Steel</th><td>{{PRF_DeepQuarry_mkI.steel}}</td><td>{{PRF_DeepQuarry_mkII.steel}}</td><td>{{PRF_DeepQuarry_mkIII.steel}}</td><td>{{PRF_BillTypeMiner_I.steel}}</td></tr>
+      <tr><th>Components</th><td>{{PRF_DeepQuarry_mkI.components}}</td><td>{{PRF_DeepQuarry_mkII.components}}</td><td>{{PRF_DeepQuarry_mkIII.components}}</td><td>{{PRF_BillTypeMiner_I.components}}</td></tr>
+      <tr><th>Advanced components</th><td>{{PRF_DeepQuarry_mkI.advanced}}</td><td>{{PRF_DeepQuarry_mkII.advanced}}</td><td>{{PRF_DeepQuarry_mkIII.advanced}}</td><td>{{PRF_BillTypeMiner_I.advanced}}</td></tr>
+      <tr><th>Plasteel</th><td>{{PRF_DeepQuarry_mkI.plasteel}}</td><td>{{PRF_DeepQuarry_mkII.plasteel}}</td><td>{{PRF_DeepQuarry_mkIII.plasteel}}</td><td>{{PRF_BillTypeMiner_I.plasteel}}</td></tr>
+      <tr><th>Machine frame</th><td>{{PRF_DeepQuarry_mkI.frame}}</td><td>{{PRF_DeepQuarry_mkII.frame}}</td><td>{{PRF_DeepQuarry_mkIII.frame}}</td><td>{{PRF_BillTypeMiner_I.frame}}</td></tr>
+      <tr><th>Advanced AI core</th><td>{{PRF_DeepQuarry_mkI.cores}}</td><td>{{PRF_DeepQuarry_mkII.cores}}</td><td>{{PRF_DeepQuarry_mkIII.cores}}</td><td>{{PRF_BillTypeMiner_I.cores}}</td></tr>
+      <tr><th>Energy</th><td>wood</td><td>{{PRF_DeepQuarry_mkII.power}}</td><td>{{PRF_DeepQuarry_mkIII.power}}</td><td>{{PRF_BillTypeMiner_I.power}}</td></tr>
+      <tr><th>One find</th><td>about {{PRF_DeepQuarry_mkI.findHours}} hours</td><td>about {{PRF_DeepQuarry_mkII.findHours}} hours</td><td>about {{PRF_DeepQuarry_mkIII.findHours}} hours</td><td>to order</td></tr>
+      <tr><th>Insects</th><td>yes</td><td>yes</td><td>no</td><td>no</td></tr>
+    </tbody>
+  </table></div>
+
+  <p class="note">The mine shaft costs {{PRF_MineShaft.stuff}} stone blocks and {{PRF_MineShaft.wood}} wood and only needs stonecutting. The auger drill needs “automatic quarries”, the pulse drill Mk.I “improved automatic quarries”, and the last two “deep core quarries”.</p>
+
+  <h2>Set it up</h2>
+  <ol class="steps">
+    <li><b>Place the drill by a belt.</b> Choose the output cell with Output. If it is occupied, finds are dropped nearby.</li>
+    <li><b>Sort the finds.</b> Send stone to a mason, slag to a furnace and the rest to storage.</li>
+    <li><b>Give the plasma drill a bill.</b> It takes bills like a workbench. Choose the ore and how much of it to keep in stock. <button class="try" data-do="order=1;power=1">Order granite</button></li>
+    <li><b>Prepare for insects.</b> The auger drill and the pulse drill Mk.I can cause an infestation. Keep them away from bedrooms and close to your defenses.</li>
+  </ol>
+
+  <h2>If something goes wrong</h2>
+  <dl class="faults">
+    <div><dt>The mine shaft cannot be placed</dt><dd>It needs a rock wall, not open ground.</dd></div>
+    <div><dt>Nobody works in the shaft</dt><dd>Check the bill, the mining priority and the path to it.</dd></div>
+    <div><dt>The ore you need is rare</dt><dd>Finds are random. Only the plasma drill takes exact orders.</dd></div>
+    <div><dt>An ore is missing from the bills</dt><dd>Some ores are excluded by default. You can change the list in the mod settings.</dd></div>
+  </dl>
+</article>

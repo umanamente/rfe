@@ -1,0 +1,61 @@
+<header>
+  <h1>Metal refinery</h1>
+  <p class="lead">It presses steel and chemfuel into plasteel, so a colony no longer depends on traders and ore.</p>
+  <img src="live/devices/PRF_MetalRefinery.webp" alt="">
+</header>
+
+<controls>
+  <label class="range">Overclock <output></output><input id="refinery-speed" type="range" min="0" max="1" step="0.25"></label>
+  <label class="sw"><input id="refinery-steel" type="checkbox"><i></i>Steel</label>
+  <label class="sw"><input id="refinery-fuel" type="checkbox"><i></i>Chemfuel</label>
+  <label class="sw"><input id="refinery-power" type="checkbox"><i></i>Power</label>
+</controls>
+
+<hint>The upper belt brings steel and the lower one chemfuel. A batch takes half a day in the game and less than half a minute here.</hint>
+
+<article>
+  <h2>One batch</h2>
+  <div class="wide"><table class="spec">
+    <thead><tr><th></th><th>At normal speed</th><th>Overclocked</th></tr></thead>
+    <tbody>
+      <tr><th>Steel</th><td>{{PRF_RefinePlasteel.uses:steel}}</td><td>{{PRF_RefinePlasteel.uses:steel}}</td></tr>
+      <tr><th>Chemfuel</th><td>{{PRF_RefinePlasteel.uses:chemfuel}}</td><td>{{PRF_RefinePlasteel.uses:chemfuel}}</td></tr>
+      <tr><th>Plasteel</th><td>{{PRF_RefinePlasteel.makes}}</td><td>{{PRF_RefinePlasteel.makes}}</td></tr>
+      <tr><th>Time</th><td>{{PRF_RefinePlasteel.hours}} hours</td><td>{{PRF_RefinePlasteel.fastest:PRF_MetalRefinery}} hours</td></tr>
+      <tr><th>Power</th><td>{{PRF_MetalRefinery.power}}</td><td>{{PRF_MetalRefinery.topPower}}</td></tr>
+    </tbody>
+  </table></div>
+
+  <p class="note">The refinery turns steel into the same amount of plasteel. What it really costs is chemfuel and electricity.</p>
+
+  <h2>How to build it</h2>
+  <div class="wide"><table class="spec">
+    <thead><tr><th></th><th>Metal refinery</th></tr></thead>
+    <tbody>
+      <tr><th>Size</th><td>{{PRF_MetalRefinery.size}}</td></tr>
+      <tr><th>Steel</th><td>{{PRF_MetalRefinery.steel}}</td></tr>
+      <tr><th>Plasteel</th><td>{{PRF_MetalRefinery.plasteel}}</td></tr>
+      <tr><th>Components</th><td>{{PRF_MetalRefinery.components}}</td></tr>
+      <tr><th>Machine frame</th><td>{{PRF_MetalRefinery.frame}}</td></tr>
+      <tr><th>Advanced AI core</th><td>{{PRF_MetalRefinery.cores}}</td></tr>
+      <tr><th>Robotic arms</th><td>{{PRF_MetalRefinery.arms}}</td></tr>
+      <tr><th>Research</th><td>{{PRF_MetalRefinery.research}}</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Set it up</h2>
+  <ol class="steps">
+    <li><b>Secure the chemfuel.</b> Five batches need 500. Boomalopes, a biofuel refinery or an infinite chemreactor can supply it. <button class="try" data-do="fuel=0;steel=1;power=1">Stop the chemfuel</button></li>
+    <li><b>Bring both materials.</b> Lay a belt for each one along the machine, or place an advanced I/O port in its white area. The area can grow to five cells.</li>
+    <li><b>Give it enough power.</b> Add batteries before you overclock it. <button class="try" data-do="speed=1;steel=1;fuel=1;power=1">Overclock it</button></li>
+    <li><b>Limit the bill.</b> Set how much plasteel to keep, so that it does not use steel needed elsewhere.</li>
+  </ol>
+
+  <h2>If something goes wrong</h2>
+  <dl class="faults">
+    <div><dt>It waits next to full belts</dt><dd>One of the two materials is missing. A batch starts only with {{PRF_RefinePlasteel.uses:steel}} steel and {{PRF_RefinePlasteel.uses:chemfuel}} chemfuel.</dd></div>
+    <div><dt>The lights went out</dt><dd>It uses as much as a small workshop. Lower the overclock or add generators. <button class="try" data-do="speed=0;power=1">Back to normal</button></dd></div>
+    <div><dt>The press stopped halfway</dt><dd>There is no power. The batch goes on when the power returns. <button class="try" data-do="power=0">Cut the power</button></dd></div>
+    <div><dt>The recipe is missing</dt><dd>Finish the research “metal refining”.</dd></div>
+  </dl>
+</article>

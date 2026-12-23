@@ -1,0 +1,26 @@
+---
+import groups from '../../generated/decisions.json';
+import Site from '../../layouts/Site.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const total = groups.reduce((n, g) => n + g.records.length, 0);
+const slug = (name: string) => name.toLowerCase().replace(/[^a-z]+/g, '-');
+---
+<Site title="Behind the Scenes" description="Architecture decision records of RimFactory Evolved: the problems, the optimizations and the choices behind the mod." section="decisions">
+  <main id="main" data-pagefind-body>
+    <section class="head"><div><h1>Behind the Scenes</h1><p class="lead">These are our ADRs, or architecture decision records: {total} illustrated notes on the technical choices we made while developing the mod. They show the problems we ran into, the optimizations we tried and what we decided in the end.</p></div></section>
+    <nav class="jump" aria-label="Subjects">{groups.map(g => <a href={'#' + slug(g.name)}>{g.name}</a>)}<a href={`${base}/history/`}>Project history</a></nav>
+    {groups.map(g => (
+      <section class="shelf-of-records" id={slug(g.name)}>
+        <h2>{g.name}</h2>
+        <div class="tiles">
+          {g.records.map(r => (
+            <a href={`${base}/${r.route}/`}>
+              <div class="cover">{r.cover && <img src={`${base}/library/covers/${r.route.split('/').at(-1)}.webp`} alt="" loading="lazy" />}</div>
+              <b>{r.title}</b>{r.decision && <span>{r.decision}</span>}
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </main>
+</Site>

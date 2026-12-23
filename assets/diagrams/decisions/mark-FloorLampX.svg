@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="128" height="128" viewBox="0 0 100 100" fill="none"
+     stroke-linejoin="round" stroke-linecap="round">
+  <title>Red cross mark</title>
+  <defs>
+    <path id="sign" d="M16 30L30 16L50 36L70 16L84 30L64 50L84 70L70 84L50 64L30 84L16 70L36 50Z"/>
+  </defs>
+  <use xlink:href="#sign" stroke="#10181C" stroke-width="9"/>
+  <use xlink:href="#sign" stroke="#F8A39F" stroke-width="1.6" fill="#FE5E54" fill-rule="evenodd"/>
+</svg>

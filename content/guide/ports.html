@@ -1,0 +1,61 @@
+<header>
+  <h1>Ports and storage</h1>
+  <p class="lead">Hundreds of stacks fit into nine cells. Ports take items in and hand them out anywhere on the map, with no belts in between.</p>
+  <img src="live/devices/PRF_DigitalStorageUnit_I.webp" alt="">
+</header>
+
+<controls>
+  <div class="adds seg-row"><span>The port gives</span><div class="seg" data-name="port" role="group" aria-label="The port gives"><button data-v="0" aria-label="Steel" title="Steel"><img src="live/textures/Site/Items/Steel.webp" alt=""></button><button data-v="1" aria-label="Cloth" title="Cloth"><img src="live/textures/Site/Items/Cloth.webp" alt=""></button><button data-v="2" aria-label="Wood" title="Wood"><img src="live/textures/Site/Items/Wood.webp" alt=""></button><button data-v="3" aria-label="Gold" title="Gold"><img src="live/textures/Site/Items/Gold.webp" alt=""></button></div></div>
+  <div class="adds seg-row"><span>The pusher gives</span><div class="seg" data-name="push" role="group" aria-label="The pusher gives"><button data-v="0" aria-label="Steel" title="Steel"><img src="live/textures/Site/Items/Steel.webp" alt=""></button><button data-v="1" aria-label="Cloth" title="Cloth"><img src="live/textures/Site/Items/Cloth.webp" alt=""></button><button data-v="2" aria-label="Wood" title="Wood"><img src="live/textures/Site/Items/Wood.webp" alt=""></button><button data-v="3" aria-label="Gold" title="Gold"><img src="live/textures/Site/Items/Gold.webp" alt=""></button></div></div>
+  <label class="sw"><input id="ports-machines" type="checkbox"><i></i>Supply the arms</label>
+  <label class="sw"><input id="ports-feed" type="checkbox"><i></i>Supply</label>
+  <label class="sw"><input id="ports-power" type="checkbox"><i></i>Storage power</label>
+</controls>
+
+<hint>The ports on the left take cargo from the belts. On the right, from top to bottom, are an I/O port, a pusher and an advanced port with two arms. All of them are linked to the unit in the middle.</hint>
+
+<article>
+  <h2>Which storage to build</h2>
+  <div class="models">
+    <figure><img src="live/devices/PRF_DigitalStorageUnit_I.webp" alt="Digital storage unit"><figcaption><b>Digital storage unit</b><span>The main storage of a colony, with room for {{PRF_DigitalStorageUnit_I.capacity}} stacks. Colonists can take items straight from it.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_ColdStorageUnit_I.webp" alt="Archival storage unit"><figcaption><b>Archival storage unit</b><span>Holds {{PRF_ColdStorageUnit_I.capacity}} stacks. Colonists can only reach the items through ports.</span></figcaption></figure>
+  </div>
+
+  <p class="note">Both take {{PRF_DigitalStorageUnit_I.square}} cells and use {{code.storagePower}} W for every stack. A third, refrigerated one appears together with a refrigerator mod. Without it, stored food spoils as usual.</p>
+
+  <h2>Which port to build</h2>
+  <div class="models">
+    <figure><img src="live/devices/PRF_IOPort_I.webp" alt="I/O port"><figcaption><b>I/O port</b><span>Works in one direction. It either stores items or keeps one kind of item ready.</span><button class="try" data-do="port=3">Give gold</button></figcaption></figure>
+    <figure><img src="live/devices/PRF_IOPort_II.webp" alt="Advanced I/O port"><figcaption><b>Advanced I/O port</b><span>Works in both directions. Machines and arms next to it can take any material they need.</span><button class="try" data-do="machines=0">Stop supplying the arms</button></figcaption></figure>
+    <figure><img src="live/devices/PRF_IOPPusher_I.webp" alt="I/O pusher"><figcaption><b>I/O pusher</b><span>Pushes items onto a belt or into a machine by itself, so no arm is needed.</span><button class="try" data-do="push=2">Send wood</button></figcaption></figure>
+  </div>
+
+  <div class="wide"><table class="spec">
+    <thead><tr><th></th><th>I/O port</th><th>Advanced port</th><th>Pusher</th></tr></thead>
+    <tbody>
+      <tr><th>Advanced components</th><td>{{PRF_IOPort_I.advanced}}</td><td>{{PRF_IOPort_II.advanced}}</td><td>{{PRF_IOPPusher_I.advanced}}</td></tr>
+      <tr><th>Advanced machine frame</th><td>{{PRF_IOPort_I.advancedFrames}}</td><td>{{PRF_IOPort_II.advancedFrames}}</td><td>{{PRF_IOPPusher_I.advancedFrames}}</td></tr>
+      <tr><th>Chip</th><td>{{PRF_IOPort_I.chip}}</td><td>{{PRF_IOPort_II.chip}}</td><td>{{PRF_IOPPusher_I.chip}}</td></tr>
+      <tr><th>Robotic arms</th><td>{{PRF_IOPort_I.arms}}</td><td>{{PRF_IOPort_II.arms}}</td><td>{{PRF_IOPPusher_I.arms}}</td></tr>
+      <tr><th>Power</th><td>{{PRF_IOPort_I.power}}</td><td>{{PRF_IOPort_II.power}}</td><td>{{PRF_IOPPusher_I.power}}</td></tr>
+    </tbody>
+  </table></div>
+
+  <p class="note">The digital unit and the I/O port need “Thornsworth holographic storage”. The archive, the advanced port and the pusher need “improved wireless storage”.</p>
+
+  <h2>Set it up</h2>
+  <ol class="steps">
+    <li><b>Link the port to a storage unit.</b> Choose it in the port settings. You can even pick one that is still being built.</li>
+    <li><b>Choose the direction.</b> To storage or from storage. A pusher only works from storage.</li>
+    <li><b>Set the filter.</b> For output, leave only what this place needs. <button class="try" data-do="port=1">Give cloth</button></li>
+    <li><b>Limit the amount.</b> A maximum stops the port from taking out too much. A minimum holds items back while the storage has few of them.</li>
+  </ol>
+
+  <h2>If something goes wrong</h2>
+  <dl class="faults">
+    <div><dt>The port is empty</dt><dd>Check the direction, the filter, the minimum and what is left in storage.</dd></div>
+    <div><dt>The port does not move items</dt><dd>Both the port and the storage unit need power. Nothing inside is lost during an outage. <button class="try" data-do="power=0">Cut storage power</button></dd></div>
+    <div><dt>Items go back to storage</dt><dd>The amount is below your minimum, or the filter has changed.</dd></div>
+    <div><dt>Everything vanished with the storage unit</dt><dd>By default, deconstructing it destroys its contents. Empty it first or choose to keep the items in the mod settings.</dd></div>
+  </dl>
+</article>

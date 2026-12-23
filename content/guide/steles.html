@@ -1,0 +1,57 @@
+<header>
+  <h1>Steles</h1>
+  <p class="lead">Three stone monuments and five legendary sculptures in memory of Thornsworth, artist and developer of Project RimFactory Revived.</p>
+  <img src="live/devices/RFE_StelePegasusWing.webp" alt="">
+</header>
+
+<controls>
+  <div class="seg" data-name="stone" role="group" aria-label="Stone of the steles"><button data-v="0">Marble</button><button data-v="1">Granite</button><button data-v="2">Limestone</button><button data-v="3">Sandstone</button><button data-v="4">Slate</button></div>
+  <label class="range">Time of day <output></output><input id="steles-hour" type="range" min="0" max="23.5" step="0.5"></label>
+  <div class="seg" data-name="look" role="group" aria-label="Camera"><button data-v="0">Whole garden</button><button data-v="1">Large stele</button><button data-v="2">Pegasus</button></div>
+</controls>
+
+<hint>Click a monument or a covered sculpture to send the artist there. Move the time of day to turn the shadows.</hint>
+
+<article>
+  <p class="note"><b>Four of the five sculptures are covered for now.</b> The sheets show only their outline. You will see the works themselves when your own art machine makes them.</p>
+
+  <h2>Who was Thornsworth?</h2>
+  <p>Thornsworth, also known as Thorny, was an artist and developer on Project RimFactory Revived, the mod that RimFactory Evolved continues. He drew its conveyor belts and splitters. He loved 3D printers and liked to make art with a large army of assemblers. He also made the <a href="#art">art machine</a> that carries his name.</p><p><b>He passed away in 2020.</b> His teammates went on with the work, and in December 2020 they released an update with the belts and splitters he had drawn. They dedicated it to him.</p><p>The Pegasus was already in Project RimFactory Revived as a tribute to him. RimFactory Evolved kept the statue and added four new sculptures around it. Together they form one collection, and the three steles stand beside it.  <button class="try" data-do="look=2;hour=9">Look at Pegasus</button></p>
+
+  <h2>Five legendary sculptures</h2>
+  <p>You cannot order these works. With some luck, the 3D printer surprises you with one.</p><ul><li>Order <b>large sculptures</b> from the <a href="#art">art machine</a>.</li><li>Each one of masterwork quality has a <b>{{code.memorialChance|oneIn}}</b> chance to become a legendary sculpture of the collection.</li><li>Each of the five appears only once in a world, and you never get the same one twice.</li><li>A letter tells you about the find and its story. The <b>Collection</b> tab of the machine shows how many are still missing.</li></ul><p>Can you collect all five?  <button class="try" data-do="hour=19;look=0">Visit the garden at dusk</button></p>
+
+  <h2>Three steles</h2>
+  <div class="models">
+    <figure><img src="live/devices/RFE_SteleAncientConveyor.webp" alt="Ancient conveyor"><figcaption><b>Ancient conveyor</b><span>An old conveyor with hinged plates that spread like a fan where the belt turns.</span><button class="try" data-do="stone=3;look=0">Carve it in sandstone</button></figcaption></figure>
+    <figure><img src="live/devices/RFE_StelePegasusWing.webp" alt="Pegasus’s wing"><figcaption><b>Pegasus’s wing</b><span>The largest one. A Pegasus takes flight, and its wing forms the upper edge of the stone.</span><button class="try" data-do="look=1;hour=9">Look closer</button></figcaption></figure>
+    <figure><img src="live/devices/RFE_SteleSplitter.webp" alt="Splitter"><figcaption><b>Splitter</b><span>One belt rises to a splitter, and two belts leave it.</span><button class="try" data-do="stone=4;look=0">Carve it in slate</button></figcaption></figure>
+  </div>
+
+  <div class="wide"><table class="spec">
+    <thead><tr><th></th><th>Ancient conveyor</th><th>Pegasus’s wing</th><th>Splitter</th></tr></thead>
+    <tbody>
+      <tr><th>Size</th><td>{{RFE_SteleAncientConveyor.size}}</td><td>{{RFE_StelePegasusWing.size}}</td><td>{{RFE_SteleSplitter.size}}</td></tr>
+      <tr><th>Stone blocks</th><td>{{RFE_SteleAncientConveyor.stuff}}</td><td>{{RFE_StelePegasusWing.stuff}}</td><td>{{RFE_SteleSplitter.stuff}}</td></tr>
+      <tr><th>Beauty</th><td>{{RFE_SteleAncientConveyor.beauty|signed}}</td><td>{{RFE_StelePegasusWing.beauty|signed}}</td><td>{{RFE_SteleSplitter.beauty|signed}}</td></tr>
+      <tr><th>Meditation focus</th><td>{{RFE_SteleAncientConveyor.focus|percent}}</td><td>{{RFE_StelePegasusWing.focus|percent}}</td><td>{{RFE_SteleSplitter.focus|percent}}</td></tr>
+      <tr><th>Work</th><td>{{RFE_SteleAncientConveyor.work}}</td><td>{{RFE_StelePegasusWing.work}}</td><td>{{RFE_SteleSplitter.work}}</td></tr>
+      <tr><th>Floor</th><td>Medium support</td><td>Heavy support</td><td>Medium support</td></tr>
+      <tr><th>Power</th><td>None</td><td>None</td><td>None</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Set it up</h2>
+  <ol class="steps">
+    <li><b>Prepare the place.</b> The large stele needs ground that carries heavy buildings. Soft or wet ground is not enough.</li>
+    <li><b>Choose stone.</b> All three share one button in the <b>Misc</b> menu. Pick the stone when you place it. <button class="try" data-do="stone=1">Try granite</button></li>
+    <li><b>Assign an artist.</b> Colonists with an artistic background can use a stele as their meditation focus.</li>
+  </ol>
+
+  <h2>If something goes wrong</h2>
+  <dl class="faults">
+    <div><dt>A colonist does not meditate here</dt><dd>Only people with an artistic background can use this kind of focus.</dd></div>
+    <div><dt>The art machine never makes a memorial</dt><dd>Only large sculptures count, and only those of masterwork quality.</dd></div>
+    <div><dt>No more memorials appear</dt><dd>You have all five. The <b>Collection</b> tab of the machine keeps their stories.</dd></div>
+  </dl>
+</article>

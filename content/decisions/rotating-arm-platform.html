@@ -1,0 +1,8 @@
+<!-- decision-widget: widget-1 -->
+<figure id="arm-study" class="experiment"><div class="traces">
+ <div class="picker"><label>Rim <select id="rim"><option value="E">E · Solid</option><option value="EF">E/F · Two arcs</option><option value="F" selected>F · Four sections</option></select></label>
+ <label>Arm <select id="gripper"><option value="1">Mk.I</option><option value="2" selected>Mk.II</option></select></label>
+ <button type="button" id="arm-play">Pause</button></div>
+ <div class="mechanisms"><div><canvas width="640" height="456" aria-label="Transfer arm with fixed platform"></canvas><strong>Fixed platform</strong></div><div><canvas width="640" height="456" aria-label="Transfer arm with rotating platform"></canvas><strong>Rotating platform</strong></div></div>
+ <div class="seek"><label for="arm-phase">Cycle</label><input type="range" min="0" max="5000" id="arm-phase" step="1" value="1450"><output for="arm-phase">1.45 s</output></div></div>
+ <figcaption>The original movement study, slowed to a five-second cycle. Drag the slider to compare the same point in both transfers. The route arrows stay fixed.</figcaption></figure>

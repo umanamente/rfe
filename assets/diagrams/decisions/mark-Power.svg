@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="128" height="128" viewBox="0 0 100 100" fill="none"
+     stroke-linejoin="round" stroke-linecap="round">
+  <title>Electric power</title>
+  <defs>
+    <path id="ring" d="M39 18A34 34 0 0 0 24 72 M61 82A34 34 0 0 0 76 28"/>
+    <path id="bolt" d="M65 10L29 55H49L36 90L73 43H52Z"/>
+  </defs>
+  <use xlink:href="#ring" stroke="#10181C" stroke-width="16"/>
+  <use xlink:href="#ring" stroke="#BEE754" stroke-width="9"/>
+  <use xlink:href="#bolt" stroke="#10181C" stroke-width="7"/>
+  <use xlink:href="#bolt" stroke="#F8DC92" stroke-width="1.6" fill="#FEC43C" fill-rule="evenodd"/>
+</svg>

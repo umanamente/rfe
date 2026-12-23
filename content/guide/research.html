@@ -1,0 +1,73 @@
+<header>
+  <h1>Research terminal</h1>
+  <p class="lead">The factory research terminal opens the most advanced projects of the mod and makes a hi-tech research bench faster.</p>
+  <img src="live/devices/PRF_ResearchTerminal.webp" alt="">
+</header>
+
+<controls>
+  <div class="seg" data-name="links" role="group" aria-label="Terminals at the bench"><button data-v="0">No terminal</button><button data-v="1">One</button><button data-v="2">Two</button></div>
+  <label class="sw"><input id="research-staff" type="checkbox"><i></i>Scientists work</label>
+  <label class="sw"><input id="research-robot" type="checkbox"><i></i>S.A.L. machine works</label>
+  <label class="sw"><input id="research-power" type="checkbox"><i></i>Power</label>
+</controls>
+
+<hint>The curve on a terminal runs while somebody works at it or at its bench. The green line shows the link.</hint>
+
+<article>
+  <p>At the top stands a hi-tech research bench with a multi-analyzer and up to two terminals. Below, one terminal serves as a simple desk, and a <a href="#workbenches">S.A.L. machine</a> works at another one day and night.</p>
+
+  <div class="wide"><table class="spec">
+    <thead><tr><th></th><th>Factory research terminal</th></tr></thead>
+    <tbody>
+      <tr><th>Size</th><td>{{PRF_ResearchTerminal.size}}</td></tr>
+      <tr><th>Power</th><td>{{PRF_ResearchTerminal.power}}</td></tr>
+      <tr><th>Bonus for a hi-tech bench</th><td>+{{PRF_ResearchTerminal.bonus|percent}} each, up to {{PRF_ResearchTerminal.bonusCount|word}}</td></tr>
+      <tr><th>Speed as a simple bench</th><td>{{PRF_ResearchTerminal.deskSpeed|percent}}</td></tr>
+      <tr><th>Steel</th><td>{{PRF_ResearchTerminal.steel}}</td></tr>
+      <tr><th>Plasteel</th><td>{{PRF_ResearchTerminal.plasteel}}</td></tr>
+      <tr><th>Gold</th><td>{{PRF_ResearchTerminal.gold}}</td></tr>
+      <tr><th>Components</th><td>{{PRF_ResearchTerminal.components}}</td></tr>
+      <tr><th>Advanced components</th><td>{{PRF_ResearchTerminal.advanced}}</td></tr>
+      <tr><th>Basic AI chips</th><td>{{PRF_ResearchTerminal.basicChips}}</td></tr>
+      <tr><th>Construction skill</th><td>{{PRF_ResearchTerminal.build}}</td></tr>
+      <tr><th>Research</th><td>{{PRF_ResearchTerminal.research}}</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Set it up</h2>
+  <ol class="steps">
+    <li><b>Prepare a laboratory.</b> You need a hi-tech research bench with a multi-analyzer.</li>
+    <li><b>Place the terminal nearby.</b> It is in the <b>Misc</b> menu. Lines show the link while you place it. <button class="try" data-do="links=1;power=1;staff=1">One terminal</button></li>
+    <li><b>Add a second one.</b> The bonus counts twice. A third terminal gives nothing more. <button class="try" data-do="links=2;power=1;staff=1">Two terminals</button></li>
+    <li><b>Choose a project.</b> Projects that need the terminal are open as long as it is linked and has power.</li>
+  </ol>
+
+  <h2>Projects that need the terminal</h2>
+  <div class="wide"><div class="wide"><table class="spec">
+    <thead><tr><th></th><th>Cost</th></tr></thead>
+    <tbody>
+      <tr><th>{{PRF_StorageIO_II.label|Upper}}</th><td>{{PRF_StorageIO_II.points}}</td></tr>
+      <tr><th>{{PRF_VeryLargeBatteries.label|Upper}}</th><td>{{PRF_VeryLargeBatteries.points}}</td></tr>
+      <tr><th>{{PRF_SelfCorrectingAssemblers.label|Upper}}</th><td>{{PRF_SelfCorrectingAssemblers.points}}</td></tr>
+      <tr><th>{{PRF_AutomaticFarmingIII.label|Upper}}</th><td>{{PRF_AutomaticFarmingIII.points}}</td></tr>
+      <tr><th>{{RFE_WagonNetwork.label|Upper}}</th><td>{{RFE_WagonNetwork.points}}</td></tr>
+      <tr><th>{{PRF_MetalRefining.label|Upper}}</th><td>{{PRF_MetalRefining.points}}</td></tr>
+      <tr><th>{{PRF_AutonomousMiningIII.label|Upper}}</th><td>{{PRF_AutonomousMiningIII.points}}</td></tr>
+      <tr><th>{{PRF_StorageIO.label|Upper}}</th><td>{{PRF_StorageIO.points}}</td></tr>
+      <tr><th>{{PRF_SelfCorrectingAssemblersII.label|Upper}}</th><td>{{PRF_SelfCorrectingAssemblersII.points}}</td></tr>
+      <tr><th>{{PRF_SALResearchVI.label|Upper}}</th><td>{{PRF_SALResearchVI.points}}</td></tr>
+      <tr><th>{{RFE_WagonUpgrades.label|Upper}}</th><td>{{RFE_WagonUpgrades.points}}</td></tr>
+      <tr><th>{{PRF_AdvancedDrones.label|Upper}}</th><td>{{PRF_AdvancedDrones.points}}</td></tr>
+      <tr><th>{{PRF_SALResearchVIII.label|Upper}}</th><td>{{PRF_SALResearchVIII.points}}</td></tr>
+      <tr><th>{{PRF_SALGodlyCrafting.label|Upper}}</th><td>{{PRF_SALGodlyCrafting.points}}</td></tr>
+    </tbody>
+  </table></div></div>
+
+  <h2>If something goes wrong</h2>
+  <dl class="faults">
+    <div><dt>A project stays locked</dt><dd>Check the link and the power of the terminal, the multi-analyzer and the earlier projects. <button class="try" data-do="links=0">Remove the terminals</button></dd></div>
+    <div><dt>Nobody works at the terminal</dt><dd>It is only a simple bench. Projects for the hi-tech bench must be researched there.</dd></div>
+    <div><dt>The screen shows a still curve</dt><dd>Nobody is working at the moment. <button class="try" data-do="staff=0;robot=0">Send everybody home</button></dd></div>
+    <div><dt>The screen is dark</dt><dd>The terminal has no power, and the bonus is gone. <button class="try" data-do="power=0">Cut the power</button></dd></div>
+  </dl>
+</article>

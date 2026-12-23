@@ -1,0 +1,7 @@
+---
+/** The main sections. All layouts of the site show the same links. */
+const { section } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const links = [['guide', 'Live Demos'], ['devices', 'Devices'], ['help', 'Help'], ['decisions', 'Behind the Scenes']];
+---
+{links.map(([path, label]) => <a href={`${base}/${path}/`} class:list={{ here: section === path }}>{label}</a>)}

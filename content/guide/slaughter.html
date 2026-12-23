@@ -1,0 +1,54 @@
+<header>
+  <h1>Slaughterhouses</h1>
+  <p class="lead">They keep a herd within the limits you set. A claw takes each surplus animal from the pen, and the whole carcass leaves on a belt or goes straight to storage through a port.</p>
+  <img src="live/devices/PRF_Slaughterhouse.webp" alt="">
+</header>
+
+<controls>
+  <label class="range">Keep of each kind <output></output><input id="slaughter-keep" type="range" min="0" max="6" step="1"></label>
+  <label class="range">Claw speed <output></output><input id="slaughter-speed" type="range" min="0" max="1" step="0.25"></label>
+  <div class="seg" data-name="line" role="group" aria-label="Where carcasses go"><button data-v="0">Conveyor</button><button data-v="1">Port</button></div>
+  <div class="pens"><div class="adds"><span>Upper pen</span><button data-pen="upper" data-kind="0" aria-label="Sheep" title="Sheep"><img src="live/textures/Site/Animals/Sheep_east.webp" alt=""></button><button data-pen="upper" data-kind="1" aria-label="Pig" title="Pig"><img src="live/textures/Site/Animals/Pig_east.webp" alt=""></button><button data-pen="upper" data-kind="2" aria-label="Cow" title="Cow"><img src="live/textures/Site/Animals/Cow_east.webp" alt=""></button><button data-pen="upper" data-kind="3" aria-label="Boomalope" title="Boomalope"><img src="live/textures/Site/Animals/Boomer_east.webp" alt=""></button><button data-pen="upper" data-kind="4" aria-label="Toxalope" title="Toxalope"><img src="live/textures/Site/Animals/Toxer_east.webp" alt=""></button></div><div class="adds"><span>Lower pen</span><button data-pen="lower" data-kind="0" aria-label="Sheep" title="Sheep"><img src="live/textures/Site/Animals/Sheep_east.webp" alt=""></button><button data-pen="lower" data-kind="1" aria-label="Pig" title="Pig"><img src="live/textures/Site/Animals/Pig_east.webp" alt=""></button><button data-pen="lower" data-kind="2" aria-label="Cow" title="Cow"><img src="live/textures/Site/Animals/Cow_east.webp" alt=""></button><button data-pen="lower" data-kind="3" aria-label="Boomalope" title="Boomalope"><img src="live/textures/Site/Animals/Boomer_east.webp" alt=""></button><button data-pen="lower" data-kind="4" aria-label="Toxalope" title="Toxalope"><img src="live/textures/Site/Animals/Toxer_east.webp" alt=""></button></div></div>
+  <label class="sw"><input id="slaughter-zone" type="checkbox"><i></i>Show range</label>
+  <label class="sw"><input id="slaughter-power" type="checkbox"><i></i>Power</label>
+</controls>
+
+<hint>You can also click the ground inside a pen. The animal you picked last will appear there.</hint>
+
+<article>
+  <h2>Which one to build</h2>
+  <div class="models">
+    <figure><img src="live/devices/PRF_Slaughterhouse.webp" alt="Advanced slaughterhouse"><figcaption><b>Advanced slaughterhouse</b><span>For an ordinary herd. An exploding animal takes a quarter of its health and stops it until it is repaired.</span><button class="try" data-do="keep=0;upper=3">Send it a boomalope</button></figcaption></figure>
+    <figure><img src="live/devices/PRF_Slaughterhouse_II.webp" alt="Armored slaughterhouse T2"><figcaption><b>Armored slaughterhouse T2</b><span>Its armored chamber contains explosions and toxic clouds. Build it when the pen holds explosive animals.</span><button class="try" data-do="keep=0;lower=4">Send it a toxalope</button></figcaption></figure>
+  </div>
+
+  <div class="wide"><table class="spec">
+    <thead><tr><th></th><th>Advanced</th><th>Armored T2</th></tr></thead>
+    <tbody>
+      <tr><th>Steel</th><td>{{PRF_Slaughterhouse.steel}}</td><td>{{PRF_Slaughterhouse_II.steel}}</td></tr>
+      <tr><th>Plasteel</th><td>{{PRF_Slaughterhouse.plasteel}}</td><td>{{PRF_Slaughterhouse_II.plasteel}}</td></tr>
+      <tr><th>Chip</th><td>{{PRF_Slaughterhouse.chip}}</td><td>{{PRF_Slaughterhouse_II.chip}}</td></tr>
+      <tr><th>Medium machine frame</th><td>{{PRF_Slaughterhouse.mediumFrames}}</td><td>{{PRF_Slaughterhouse_II.mediumFrames}}</td></tr>
+      <tr><th>Robotic arms</th><td>{{PRF_Slaughterhouse.arms}}</td><td>{{PRF_Slaughterhouse_II.arms}}</td></tr>
+      <tr><th>Health</th><td>{{PRF_Slaughterhouse.hp}}</td><td>{{PRF_Slaughterhouse_II.hp}}</td></tr>
+      <tr><th>Power</th><td>{{PRF_Slaughterhouse.power}}</td><td>{{PRF_Slaughterhouse_II.power}}</td></tr>
+    </tbody>
+  </table></div>
+
+  <p class="note">Both take {{PRF_Slaughterhouse.square}} cells and need the “animal stations III” research.</p>
+
+  <h2>Set it up</h2>
+  <ol class="steps">
+    <li><b>Place it at the edge of a pen.</b> It only takes animals in front of itself, in a square of {{PRF_Slaughterhouse.squareLow}}×{{PRF_Slaughterhouse.squareLow}} cells. Overclocking extends that to {{PRF_Slaughterhouse.squareHigh}}×{{PRF_Slaughterhouse.squareHigh}}. <button class="try" data-do="zone=1">Show the range</button></li>
+    <li><b>Set limits on the Slaughter tab.</b> Each kind has its own limit, with sex and age counted separately. Bonded, pregnant and trained animals stay protected until you allow them. <button class="try" data-do="keep=1">Keep one of each</button></li>
+    <li><b>Choose the output cell.</b> Lead a belt from it and the carcass rides away. An I/O port there sends the carcass to its linked storage at once. With neither, it is left on the floor. <button class="try" data-do="line=1">Send carcasses to the port</button></li>
+    <li><b>Overclock it when the herd grows faster.</b> Up to {{PRF_Slaughterhouse.speedUp}}× speed costs another {{PRF_Slaughterhouse.speedPower}}. The largest range costs another {{PRF_Slaughterhouse.rangePower}}. <button class="try" data-do="speed=1">Speed up the claw</button></li>
+  </ol>
+
+  <h2>If something goes wrong</h2>
+  <dl class="faults">
+    <div><dt>Surplus animals stay</dt><dd>Check the limits, the protected groups and the range.</dd></div>
+    <div><dt>It took an animal you wanted</dt><dd>Raise the limit and turn protection on before you restore power.</dd></div>
+    <div><dt>It stands still with an open hatch</dt><dd>The output cell is occupied. Clear it or connect a belt.</dd></div>
+  </dl>
+</article>

@@ -1,0 +1,26 @@
+---
+import groups from '../../../../content/guide/index.json';
+import articles from '../../generated/guide.json';
+import Case from '../../components/Case.astro';
+import Buildings from '../../components/Buildings.astro';
+import Site from '../../layouts/Site.astro';
+
+export const getStaticPaths = () => articles.map(article => ({ params: { article: article.id }, props: { article } }));
+const { article } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const shelf = groups.flatMap(g => g.articles);
+// page.js swaps the elements with data-part when the reader opens another article.
+---
+<Site title={article.title} description={article.lead} page={article.id} section="guide">
+  <nav class="shelf" aria-label="Articles">{shelf.map(a => <a href={`${base}/guide/${a.id}/`} data-open={a.id} class:list={{ here: a.id === article.id }}>{a.title}</a>)}</nav>
+  <main id="main" data-pagefind-body>
+    <section class="head"><div data-part="header" set:html={article.header} /></section>
+    <section class="live" aria-label="Live scene">
+      <Case><div class="row" data-part="controls" set:html={article.controls} /></Case>
+      <p class="hint" data-part="hint" set:html={article.hint} />
+    </section>
+    <article class="text" data-part="article" set:html={article.article} />
+  </main>
+  <Buildings />
+  <script>import '../../guide/page.js';</script>
+</Site>

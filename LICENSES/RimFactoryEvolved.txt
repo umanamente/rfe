@@ -1,0 +1,120 @@
+RimFactory Evolved License, version 1.0
+Copyright (c) 2026 Umanamente (the "Owner")
+
+This is a source-available license. It is not an open source license.
+
+1. DEFINITIONS
+
+"Project" means the code, data files, text, sounds and Artwork that the
+Owner publishes in the official RimFactory Evolved repository or in
+official releases, except Third-Party Material.
+"Artwork" means textures, icons, models, images, video and their sources.
+"Third-Party Material" means material listed in THIRD_PARTY_NOTICES.md. It
+stays under its own licenses, and nothing here limits rights they grant.
+"Fork" means a copy of the Project, or a work based on it, changed or not,
+that is made available to anyone else.
+"Update" means a commit to the default branch of the official repository,
+or an official release, that changes files used by the mod in the game.
+Changes to documentation alone are not an Update.
+
+2. WHAT YOU MAY DO
+
+Free of charge, you may:
+(a) read and study the Project;
+(b) download official releases, install them and play with them;
+(c) publish screenshots, videos and streams of the mod in use;
+(d) change the Project for your own private use, without sharing the result;
+(e) copy and change the Project as needed to propose changes to the
+    official repository;
+(f) publish add-ons, compatibility patches and translations that require
+    the official mod and contain no Project code or Artwork. Translations
+    may include translated Project text.
+
+3. WHAT YOU MAY NOT DO
+
+Except as sections 2 and 4 allow, you may not publish a Fork, reupload
+the Project, or use its code or Artwork in another work.
+
+The Project includes material made with AI tools. This license covers
+Artwork and other material to the extent that it is protected by copyright
+or other rights. It does not claim that every part is protected.
+
+This license gives no right to use the name "RimFactory Evolved" or the
+Project logo for a Fork, an add-on or any other mod. This also applies to
+Forks allowed by section 4. You may use the name in plain text to refer to
+the Project truthfully, for example "add-on for RimFactory Evolved" or
+"unofficial fork of RimFactory Evolved".
+
+4. ABANDONMENT EXCEPTION
+
+4.1 An "Incompatibility" exists when a stable version of RimWorld has been
+publicly released and, with that version, the latest official release
+fails to load or its main features do not work.
+
+4.2 You may publish a Fork if an Incompatibility exists and no Update has
+been made for 365 consecutive days. The 365 days run from the later of:
+(a) the public release date of that RimWorld version; and
+(b) the date of the latest Update.
+
+4.3 If the Owner later resumes work, a Fork already published under this
+section may continue under section 5. No new Fork may be published unless
+the conditions of 4.2 are met again.
+
+5. CONDITIONS FOR A FORK
+
+A Fork published under section 4 must:
+(a) use a different name and package ID, state that it is unofficial, and
+    link to the official repository;
+(b) include this license, the credits and all third-party notices;
+(c) be free of charge;
+(d) make its complete source, including Artwork sources it changes or
+    adds, publicly available no later than each release;
+(e) use Project Artwork, except the Project logo, only as part of the
+    Fork, not separately;
+(f) apply this license to its changes, so that anyone who builds on the
+    Fork has the same obligations to the Owner.
+
+Third-party material added to a Fork must be clearly identified with its
+own license.
+
+6. RIGHTS GRANTED TO THE OWNER
+
+By publishing a Fork, or by submitting a change to the official
+repository, you grant the Owner a perpetual, worldwide, irrevocable,
+non-exclusive, royalty-free license to use, copy, change, publish,
+distribute and sublicense your changes, including code, text and Artwork,
+and to release them as part of the Project under any license terms.
+
+You keep ownership of your changes. The Owner will credit you when using
+them. You confirm that you have the right to grant this license. It does
+not cover third-party material you have identified under section 5.
+
+7. PLATFORMS AND RIMWORLD
+
+This license does not limit rights that the terms of GitHub or Steam give
+their operators and users, or rights that the RimWorld end-user license
+agreement gives Ludeon Studios.
+
+RimWorld and its content belong to Ludeon Studios. This license gives no
+rights to them. Anyone who uses the Project, or publishes a Fork or an
+add-on, must also follow the RimWorld end-user license agreement and show
+the Ludeon disclaimer it requires. If this license conflicts with that
+agreement, that agreement prevails.
+
+8. TERMINATION
+
+If you break this license, your rights under it end. They return if you
+stop the violation and correct it within 30 days after you are notified.
+Section 6 continues to apply.
+
+9. LATER VERSIONS
+
+The Owner may release later versions of the Project under other terms.
+That does not withdraw rights already granted for earlier versions,
+including the exception in section 4.
+
+10. NO WARRANTY
+
+THE PROJECT IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. TO THE
+EXTENT THE LAW ALLOWS, THE OWNER IS NOT LIABLE FOR ANY DAMAGE ARISING FROM
+THE PROJECT OR ITS USE.
