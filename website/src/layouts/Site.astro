@@ -4,6 +4,8 @@ import '../styles/page.css';
 import config from '../../../config/site.json';
 import { defaultLanguage } from '../i18n/ui';
 import SiteLinks from '../components/SiteLinks.astro';
+import Invite from '../components/Invite.astro';
+import Steam from '../components/Steam.astro';
 import SourceCode from '../components/SourceCode.astro';
 import Search from '../components/Search.astro';
 
@@ -28,11 +30,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <header class="site">
       <a class="logo" href={base + '/'}>RimFactory <b>Evolved</b></a>
       <nav aria-label="Site"><SiteLinks {section} /></nav>
-      <SourceCode />
+      {page !== 'factory' && <Steam place="header" />}
+      <SourceCode small={page !== 'factory'} />
       <Search />
       <div class="look" role="group" aria-label="Color scheme"><button data-scheme="light"><i></i>Light</button><button data-scheme="dark"><i></i>Dark</button></div>
     </header>
     <slot />
+    <Invite />
     <footer><span>RimFactory Evolved</span><a href={base + '/credits/'}>Credits</a><span>A mod for RimWorld {config.mod.game}. Not affiliated with Ludeon Studios.</span></footer>
     <script>
       // A scheme is only a set of color values in the style sheet. Help and device pages keep their choice under the same key.

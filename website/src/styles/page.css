@@ -243,6 +243,10 @@ footer{background:var(--end);color:var(--end-ink)}
 /* Both logos stay in one place when the scheme changes. */
 [data-scheme=dark] .banner>div{background-image:url(/branding/logo-dark.svg)}
 .banner+.head{border-radius:0 0 8px 8px}
+.banner+.head :is(h1,.lead){grid-column:1}
+.banner+.head h1{font-size:clamp(31px,4.3vw,54px)}
+.install{grid-column:2;grid-row:1/3;display:grid;gap:10px;justify-items:center;font-size:15px}
+@media(max-width:800px){.install{grid-column:1/-1;grid-row:auto;justify-items:stretch;text-align:center;margin-top:20px}}
 body[data-page=factory]{--aspect:2.05}
 [data-page=factory] .live h2{font-size:clamp(28px,3vw,42px);margin-bottom:10px}
 [data-page=factory] .live h2+p{max-width:76ch;margin-bottom:20px}
@@ -283,7 +287,10 @@ body[data-page=factory]{--aspect:2.05}
 @media(max-width:700px){.next{grid-template-columns:1fr}.next a:last-child{text-align:left}}
 
 /* The links get a row of their own when the header is too narrow for one row. */
-@media(max-width:1270px){.site{flex-wrap:wrap}.source{margin-left:auto}.site nav{order:3;width:100%}}
+@media(max-width:1270px){.site{flex-wrap:wrap}.site nav+*{margin-left:auto}.site nav{order:3;width:100%}}
+
+/* On a phone the button to Steam takes the place beside the search, and the source code moves to the next row. */
+@media(max-width:700px){.site .small,.look{order:2}.site .small~.look{flex:1;width:auto}}
 
 /* License texts on the credits page */
 .license{border-top:1px solid var(--line);padding:12px 0}

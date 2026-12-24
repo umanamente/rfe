@@ -23,8 +23,9 @@ for (const file of files) {
   expect(text.includes('<html lang="' + config.locales.root.lang + '"'), file + ': incorrect document language');
   expect(config.indexed !== /name="robots" content="noindex/.test(text), file + ': the robots tag does not match config/site.json');
   // The button "Source Code" is the only link to the mod while it is private.
-  const plain = text.replace(/<a class="source"[^>]*>/g, '');
+  const plain = text.replace(/<a class="source[^>]*>/g, '');
   expect(plain !== text || file.startsWith('library/'), file + ': has no button "Source Code"');
+  expect(file.startsWith('library/') || text.includes(`href="${config.mod.steam}" aria-label="Install on Steam"`), file + ': has no link to install the mod');
   if (!config.mod.public) expect(!plain.includes(`href="${config.mod.repository}/`) && !plain.includes(`href="${config.mod.repository}"`), file + ': links to the mod, which is private');
   for (const [, link] of text.matchAll(/\s(?:href|src|poster)="([^"]+)"/g)) {
     if (/^(https?:|mailto:|data:|#_top$)/.test(link) && !link.startsWith(config.site + config.base)) continue;

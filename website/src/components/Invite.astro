@@ -1,0 +1,9 @@
+---
+/** The band with the button to Steam at the end of every page. */
+import Steam from './Steam.astro';
+---
+<aside class="invite" aria-label="Install the mod" data-pagefind-ignore><b>Build it in your own colony</b><Steam place="end" /></aside>
+<style>
+  .invite { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 30px; padding: 26px var(--gap, 1.5rem); background: var(--band, var(--sl-color-gray-6)); }
+  b { font: 700 26px/1.15 Bitter, Georgia, serif; }
+</style>

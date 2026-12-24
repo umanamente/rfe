@@ -1,0 +1,10 @@
+---
+/** Help and device pages end with the same band as the rest of the site. */
+import Default from '@astrojs/starlight/components/Footer.astro';
+import Invite from './Invite.astro';
+---
+<Default />
+<div class="end"><Invite /></div>
+<style>
+  .end { margin-top: 2.5rem; border-radius: 8px; overflow: hidden; }
+</style>
