@@ -1,8 +1,8 @@
 # Workshop plates
 
-The headings of the Steam Workshop description and the plate about saves, in the 13 languages of the mod. The plate `language` tells readers whether the mod speaks their language, so English has none.
+The headings of the Steam Workshop description and the plate about saves, in the 26 languages that both RimWorld and Steam have. The plate `language` tells readers whether the mod speaks their language, so English has none.
 
-`"supported": false` marks a language that RimWorld and Steam have and the mod does not have yet. Its plate shows a red cross. When the translation is ready, remove that line and write the other texts: the plate turns green at the same address.
+`"supported": false` marks a language that the mod does not have yet. Its `language` plate shows a red cross. When the translation is ready, remove that line and write a new text in `language`: the plate turns green at the same address.
 
 `texts.json` holds the texts. Languages use Steam's own codes. After a change, build the plates:
 

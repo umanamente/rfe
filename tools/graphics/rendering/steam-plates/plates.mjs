@@ -137,10 +137,12 @@ function letters(text) {
   }
   return { body, width: x - 10 };
 }
+/** Marks above a capital letter, and two marks above one letter, need room at the top. */
+const highMarks = text => /\p{Lu}[\u0300-\u030c]|[\u0302\u0306][\u0300-\u030c]/u.test(text.normalize('NFD'));
 function drawnHeading(text) {
   const { body, width } = letters(text);
   // A long heading gets narrower and loses a little height. The middle of the letters stays in place.
-  const fit = Math.min(1, 1372 / width), tall = .611 * fit ** .35, middle = 54;
+  const fit = Math.min(1, 1372 / width), high = highMarks(text), tall = .611 * fit ** .35 * (high ? .88 : 1), middle = high ? 58 : 54;
   return `<g fill="${color.ink}" transform="translate(${n(245 + 62.5 * tall * Math.tan(7 * Math.PI / 180))} ${n(middle - 62.5 * tall)}) skewX(-7) scale(${(.5083 * fit).toFixed(4)} ${tall.toFixed(4)})">${body}</g>`;
 }
 const heading = (text, language, face) => {
@@ -180,7 +182,7 @@ function languagePlate([title, details], language, face, supported) {
   else {
     const { body, width } = letters(title);
     // Tall marks need room under the frame.
-    const [top, tall] = /[ČŠŽÅÖÜÉÍİấầẩẫốồổỗếềểễ]/.test(title) ? [44, .54] : [34, .62];
+    const [top, tall] = highMarks(title) ? [44, .54] : [34, .62];
     text = `<g fill="${color.amber}" transform="translate(176 ${top}) scale(${Math.min(.515, 960 / width).toFixed(4)} ${tall})">${body}</g>`;
   }
   return svg(1200, 190, `${title}. ${details}`, `<defs><filter id="glow" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="9"/></filter><linearGradient id="frame" x2="0" y2="1"><stop stop-color="#5B7079"/><stop offset="1" stop-color="#2C3D45"/></linearGradient></defs>`
