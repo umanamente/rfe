@@ -4,6 +4,7 @@ import '../styles/page.css';
 import config from '../../../config/site.json';
 import { defaultLanguage } from '../i18n/ui';
 import SiteLinks from '../components/SiteLinks.astro';
+import SourceCode from '../components/SourceCode.astro';
 import Search from '../components/Search.astro';
 
 interface Props { title: string; description?: string; page?: string; section?: string }
@@ -27,6 +28,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <header class="site">
       <a class="logo" href={base + '/'}>RimFactory <b>Evolved</b></a>
       <nav aria-label="Site"><SiteLinks {section} /></nav>
+      <SourceCode />
       <Search />
       <div class="look" role="group" aria-label="Color scheme"><button data-scheme="light"><i></i>Light</button><button data-scheme="dark"><i></i>Dark</button></div>
     </header>

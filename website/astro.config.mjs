@@ -16,7 +16,7 @@ export default defineConfig({
     title: config.name,
     defaultLocale: 'root',
     locales: config.locales,
-    components: { PageTitle: './src/components/PageTitle.astro', SiteTitle: './src/components/SiteTitle.astro' },
+    components: { PageTitle: './src/components/PageTitle.astro', SiteTitle: './src/components/SiteTitle.astro', SocialIcons: './src/components/SourceCode.astro' },
     customCss: ['./src/styles/fonts.css', './src/styles/site.css'],
     head: config.indexed ? [] : [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' } }],
     credits: false,

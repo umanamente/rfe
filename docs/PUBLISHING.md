@@ -12,7 +12,7 @@ A failed check changes nothing on the published site.
 
 ## While the mod is private
 
-`mod.public` in [site.json](../config/site.json) is `false`. The build then leaves out links to the mod's repository, which readers cannot open. The check fails when such a link reaches the site. When the mod opens, set `mod.public` to `true`. The links return at the next build.
+`mod.public` in [site.json](../config/site.json) is `false`. The build then leaves out links to the mod's repository, which readers cannot open. The check fails when such a link reaches the site. The button **Source Code** in the header is the exception: it already leads to the repository and shows "404" to readers until the mod opens. When the mod opens, set `mod.public` to `true`. The links return at the next build.
 
 The workflows need to read the mod. Create an SSH key pair, add the public half as a read-only deploy key in the mod's repository and the private half as the secret `MOD_READ_KEY` here.
 
