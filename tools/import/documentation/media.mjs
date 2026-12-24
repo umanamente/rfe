@@ -70,8 +70,8 @@ export function libraryMedia({ promo, mod, output, cache, repositories, base, sh
         renameSync(stored + '.part', stored);
       }
       result = readFileSync(stored);
-      const { width, pageHeight, height } = await sharp(result, { animated: true }).metadata();
-      Object.assign(entry, { width, height: pageHeight ?? height });
+      const { width, pageHeight, height, hasAlpha } = await sharp(result, { animated: true }).metadata();
+      Object.assign(entry, { width, height: pageHeight ?? height, alpha: hasAlpha });
     }
     Object.assign(entry, { before: data.length, bytes: result.length });
     writeFileSync(path, result);

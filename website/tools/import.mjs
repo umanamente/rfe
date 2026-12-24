@@ -8,7 +8,7 @@ import { gameTextures } from './game-code.mjs';
 import * as guide from './guide.mjs';
 import { checkout, config, posix, root, save, walk } from './lib.mjs';
 import { numbers } from './numbers.mjs';
-import { decisionPanels } from './panels.mjs';
+import { decisionPanels, figures } from './panels.mjs';
 
 const { revision, path: mod } = checkout();
 const content = join(root, 'src/content/docs'), generated = join(root, 'src/generated');
@@ -39,12 +39,12 @@ for (const file of files) {
   const shown = page.startsWith('decisions/') ? panels.insert(text, page, body, media.resolve) : text;
   pages.push({ page, file, text, shown, head: { title, description: intro, source: file, ...(isLibrary(page) && { route: page }), ...(fields.defName && { device: fields.defName }) } });
 }
-const saved = await media.finish();
+const saved = await media.finish(), pictures = new Map([...media.outputs.values()].map(e => [e.url, e]));
 for (const [name, file] of panels.frames) save(join(root, 'public/library/frames', name),
   readFileSync(file, 'utf8').replace(/<head>|(?=<title>)/, tag => tag + (config.indexed ? '' : '<meta name="robots" content="noindex, nofollow">')));
 for (const { page, file, shown, head } of pages) save(
   isLibrary(page) ? join(generated, 'library', page + '.md') : join(content, page + (basename(file) === 'README.md' ? '/index.md' : '.md')),
-  `---\n${Object.entries(head).filter(([, v]) => v).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join('\n')}\n---\n\n${media.present(shown)}`);
+  `---\n${Object.entries(head).filter(([, v]) => v).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join('\n')}\n---\n\n${media.present(page.startsWith('decisions/') ? figures(shown, basename(page), url => pictures.get(url)) : shown)}`);
 
 // The credits and licenses of the mod, for the credits page.
 const credits = parse(readFileSync(join(mod, 'CREDITS.md'), 'utf8')).body;
@@ -56,7 +56,6 @@ save(join(generated, 'licenses.json'), JSON.stringify([join(mod, 'LICENSE'), ...
 
 // The index of decisions, with the first picture of each article as its cover.
 const index = pages.find(p => p.page === 'decisions'), records = pages.filter(p => p.page.startsWith('decisions/'));
-const pictures = new Map([...media.outputs.values()].map(e => [e.url, e]));
 mkdirSync(join(root, 'public/library/covers'), { recursive: true });
 const groups = [];
 for (const line of index.text.split('\n')) {

@@ -31,6 +31,20 @@ export function place(body, found, article) {
   return result;
 }
 
+/**
+ * Pictures that follow each other without an empty line stand in one row with their caption, as in the HTML version of an article.
+ * src/styles/figures.css has the layout. `about(url)` tells what the import knows about a picture: its file in Git and its transparency.
+ */
+export function figures(body, article, about) {
+  return body.replace(/(?:<!-- decision-figure: (\S+)\.\w+ -->\n\n)?((?:(?:!\[|\[!\[).*\n)+)\n(\*[\s\S]*?\*)(?=\n\n|\n*$)/g, (_, name, block, caption) => {
+    const pictures = block.trim().split('\n'), known = pictures.map(p => about(/!\[[^\]]*\]\(([^)\s]+)\)/.exec(p)[1]) ?? {});
+    const classes = ['shots', article, pictures.length > 1 ? `series cols-${pictures.length}` : 'single'];
+    if (pictures.some((p, i) => p.startsWith('[') || /\.gif$/i.test(known[i].file))) classes.push('film');
+    else if (known.every(k => k.alpha)) classes.push('cutout');
+    return `<figure class="${classes.join(' ')}"${name ? ` data-figure="${name}"` : ''}>\n<div>\n${pictures.join('\n')}\n</div>\n<figcaption>${inline(caption)}</figcaption>\n</figure>`;
+  });
+}
+
 /** Reads the panels of the articles and names their files with the addresses on the site. */
 export function decisionPanels(root, base) {
   const files = JSON.parse(readFileSync(join(root, 'content/manifests/decisions/media.json'), 'utf8')), frames = new Map();

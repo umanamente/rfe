@@ -49,4 +49,8 @@ The articles stay plain Markdown in the mod, and GitHub shows them with ordinary
 | `<!-- decision-figure: a.png -->` | The panel replaces the pictures below the mark and keeps their caption |
 | `<!-- decision-widget: widget-1 -->` | The panel appears here. GitHub shows nothing |
 
-`content/decisions/<article>.html` has the same mark above the HTML of each panel. Pictures there are named `media/<file>`, and `content/manifests/decisions/media.json` tells where each file is. A mark without a panel changes nothing. A panel without its mark stops the build.
+`content/decisions/<article>.html` has the same mark above the HTML of each panel. Pictures there are named `media/<file>`, and `content/manifests/decisions/media.json` tells where each file is. A mark without a panel only names the figure. A panel without its mark stops the build.
+
+## Rows of pictures
+
+Pictures on lines that follow each other, with a caption below, become one figure. Two to five of them stand in a row, as small as the column needs. `figures()` in `tools/panels.mjs` does this, so a new article needs no work here. `src/styles/figures.css` has the sizes. It names the figures that need another layout, such as wide screenshots, by their mark: `[data-figure="dark-ports"]`.

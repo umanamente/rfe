@@ -5,6 +5,7 @@ import build from '../generated/build.json';
 import groups from '../generated/decisions.json';
 import Site from '../layouts/Site.astro';
 import '../styles/panels.css';
+import '../styles/figures.css';
 
 export async function getStaticPaths() {
   const entries = await getCollection('library');
