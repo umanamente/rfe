@@ -18,8 +18,6 @@ jobs:
     uses: ./.github/workflows/check.yml
     with:
       pages: ${{ vars.PUBLISH_SITE == 'true' }}
-    secrets:
-      MOD_READ_KEY: ${{ secrets.MOD_READ_KEY }}
 
   deploy:
     needs: build

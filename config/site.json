@@ -18,9 +18,9 @@
     "version": "0.0.0",
     "game": "1.7",
     "repository": "https://github.com/umanamente/rimfactory-evolved",
-    "public": false
+    "public": true
   },
-  "indexed": false,
+  "indexed": true,
   "permanent": [
     "",
     "guide/",

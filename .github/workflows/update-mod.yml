@@ -28,7 +28,6 @@ jobs:
         with:
           repository: umanamente/rimfactory-evolved
           path: mod
-          ssh-key: ${{ secrets.MOD_READ_KEY }}
           sparse-checkout: LICENSE
       - id: find
         run: git -C mod ls-remote --tags origin | node tools/publishing/release.mjs find >> "$GITHUB_OUTPUT"
@@ -40,8 +39,6 @@ jobs:
     with:
       tag: ${{ needs.find.outputs.tag }}
       revision: ${{ needs.find.outputs.revision }}
-    secrets:
-      MOD_READ_KEY: ${{ secrets.MOD_READ_KEY }}
 
   record:
     needs: [find, build]

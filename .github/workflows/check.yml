@@ -9,8 +9,6 @@ on:
       tag: { type: string, default: '' }
       revision: { type: string, default: '' }
       pages: { type: boolean, default: false }
-    secrets:
-      MOD_READ_KEY: { required: false }
 
 permissions:
   contents: read
@@ -34,22 +32,11 @@ jobs:
           if [ -n "$TAG" ]; then node tools/publishing/release.mjs set "$TAG" "$REVISION"; fi
           echo "revision=$(jq -r .mod.revision config/site.json)" >> "$GITHUB_OUTPUT"
 
-      - name: Remind about the key of the mod
-        env:
-          KEY: ${{ secrets.MOD_READ_KEY }}
-        run: |
-          status=$(curl -s -o /dev/null -w '%{http_code}' https://github.com/umanamente/rimfactory-evolved || true)
-          if [ -n "$KEY" ] && [ "$status" = 200 ]; then
-            echo "::warning title=Remove MOD_READ_KEY::The mod is public now. Delete the secret MOD_READ_KEY here and the deploy key in the mod, see docs/PUBLISHING.md."
-          fi
-
-      # MOD_READ_KEY is a read-only deploy key of the mod. It is needed only while that repository is private.
       - uses: actions/checkout@v7
         with:
           repository: umanamente/rimfactory-evolved
           ref: ${{ steps.mod.outputs.revision }}
           path: RimFactoryEvolved
-          ssh-key: ${{ secrets.MOD_READ_KEY }}
           persist-credentials: false
 
       - uses: actions/setup-node@v7
