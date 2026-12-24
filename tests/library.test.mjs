@@ -66,6 +66,7 @@ test('pictures become smaller, films become players and links to site code stay'
   assert.match(url, /^\/library\/[0-9a-f]{12}\/a\.webp$/);
   assert.deepEqual(await media.finish(), { files: 1, before: 8, after: 3 });
   assert.equal(media.present(`![A "belt"](${url})`), `<a href="${url}"><img src="${url}" alt="A &quot;belt&quot;" loading="lazy" width="1600" height="900"></a>`);
+  assert.match(media.present(`[![Film](${url})](https://youtu.be/abcdefghi-1)`), /^<iframe src="https:\/\/www\.youtube-nocookie\.com\/embed\/abcdefghi-1\?rel=0" title="Film" [^>]+><\/iframe>$/);
   assert.equal(sourceOf(`${repo}/blob/${commit}/assets/videos/a.mp4`, adr, [repo]).file, 'assets/videos/a.mp4');
   assert.equal(sourceOf(`${repo}/blob/${commit}/website/tools/shaders.mjs`, adr, [repo]), null);
 });

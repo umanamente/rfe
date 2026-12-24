@@ -5,6 +5,8 @@ import { dirname, join, posix } from 'node:path';
 import { promisify } from 'node:util';
 
 const image = /\.(?:gif|png|webp|jpe?g|svg|avif)$/i, film = /\.(?:mp4|webm)$/i, bitmap = /\.(?:gif|png|jpe?g)$/i;
+/** A film on YouTube, as an article links to it. */
+export const youtube = /^https:\/\/youtu\.be\/([\w-]{11})$/;
 const run = promisify(execFile);
 /** A change of these settings also changes the names in the cache. */
 const settings = { width: 1600, quality: 82, animated: 72 };
@@ -84,7 +86,7 @@ export function libraryMedia({ promo, mod, output, cache, repositories, base, sh
     return { files: outputs.size, before: sum('before'), after: sum('bytes') };
   }
 
-  /** Turns Markdown pictures into lazy ones with a fixed size, and a picture that links to a film into a player. */
+  /** Turns Markdown pictures into lazy ones with a fixed size, and a picture that links to a film into a player. A link to YouTube becomes the player of YouTube. */
   function present(text) {
     const known = new Map([...outputs.values()].map(e => [e.url, e]));
     const attribute = s => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
@@ -96,7 +98,9 @@ export function libraryMedia({ promo, mod, output, cache, repositories, base, sh
       .replace(/<img (?![^>]*width=)([^>]*src="([^"]+)")/g, (all, rest, url) => known.get(url)?.width ? `<img loading="lazy" width="${known.get(url).width}" height="${known.get(url).height}" ${rest}` : all)
       .replace(/\[!\[([^\]]*)\]\(([^)\s]+)\)\]\(([^)\s]+)\)/g, (all, alt, still, target) => !known.has(still) ? all : film.test(target)
         ? `<video src="${target}" poster="${still}" aria-label="${attribute(alt)}" controls playsinline loop muted preload="none"${known.get(still).width ? ` width="${known.get(still).width}" height="${known.get(still).height}"` : ''}></video>`
-        : `<a href="${target}">${picture(alt, still)}</a>`)
+        : youtube.test(target)
+          ? `<iframe src="https://www.youtube-nocookie.com/embed/${youtube.exec(target)[1]}?rel=0" title="${attribute(alt)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
+          : `<a href="${target}">${picture(alt, still)}</a>`)
       .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (all, alt, url) => known.has(url) ? `<a href="${url}">${picture(alt, url)}</a>` : all);
   }
   return { resolve, finish, present, outputs };

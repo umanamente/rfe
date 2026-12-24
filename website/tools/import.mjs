@@ -54,7 +54,7 @@ save(join(generated, 'licenses.json'), JSON.stringify([join(mod, 'LICENSE'), ...
   return { name: basename(file) === 'LICENSE' ? text.split('\n')[0] : basename(file, '.txt').replace(/-(\w+)$/, ' ($1)').replace(/([a-z])([A-Z])/g, '$1 $2'), text };
 }), null, 1) + '\n');
 
-// The index of decisions, with the first picture of each article as its cover.
+// The index of decisions, with the first picture of each article as its cover. The cover of a film on YouTube does not count.
 const index = pages.find(p => p.page === 'decisions'), records = pages.filter(p => p.page.startsWith('decisions/'));
 mkdirSync(join(root, 'public/library/covers'), { recursive: true });
 const groups = [];
@@ -65,7 +65,7 @@ for (const line of index.text.split('\n')) {
   if (!row) continue;
   const record = records.find(r => row[3] === `${config.base}/${r.page}/`);
   if (!record) throw Error(`The index of decisions names an unknown article: ${row[3]}`);
-  const cover = [...record.text.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)/g)].map(m => pictures.get(m[1])).find(e => e);
+  const cover = [...record.text.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)(?!\]\(https:\/\/youtu\.be\/)/g)].map(m => pictures.get(m[1])).find(e => e);
   if (cover) await sharp(join(root, 'public/library', cover.target)).resize(640, 360, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 78 })
     .toFile(join(root, 'public/library/covers', basename(record.page) + '.webp'));
   groups.at(-1).records.push({ number: +row[1], route: record.page, title: record.head.title, decision: row[2] === record.head.title ? null : row[2], date: row[4], cover: Boolean(cover) });

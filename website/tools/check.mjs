@@ -51,6 +51,7 @@ const report = { revision: config.mod.revision, links: checked, bytes: size, sce
 const browser = await launch(software);
 const open = async options => {
   const page = await browser.newPage(options);
+  await page.route('https://www.youtube-nocookie.com/**', r => r.fulfill({ contentType: 'text/html', body: '' })); // the check does not depend on YouTube
   page.on('pageerror', e => failures.push(`Page error: ${e.message} (${page.url()})`));
   page.on('console', m => { if (m.type() === 'error') failures.push(`Console: ${m.text()} (${page.url()})`); });
   return page;

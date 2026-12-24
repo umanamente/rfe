@@ -24,6 +24,9 @@
  }
 }
 
+/* The player of YouTube. */
+.record .shots iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+
 /* Groups with wide pictures: one under another. */
 .record .shots:is(.quantum-output-summary,.shared-repeat-counts,:is([data-figure="dark-ports"],[data-figure="processor-hops"],[data-figure="vat-mid"],[data-figure="display-pair"])).series>div{grid-template-columns:1fr;gap:10px}
 .record .shots:is(.quantum-output-summary,.shared-repeat-counts,.inventory-by-item.single,.filming-a-paused-game) img{max-height:none}
