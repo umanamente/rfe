@@ -1,0 +1,44 @@
+# Promotional film
+
+One command builds a ranch and a factory in a private copy of the game and films separate clips. Nothing is joined or scored here. The clips are source material for editing.
+
+```powershell
+dotnet run --project Tests/Runner -c Release -- --promo --shot intro --shot ui-belt --timeout 2400
+```
+
+It needs Windows, RimWorld 1.7, Biotech, Harmony and the Workshop copy of RimFridge. Biotech supplies the toxalope, and RimFridge enables the refrigerated storage unit. The run uses a new profile, so your saves and mod list stay untouched. Without `--shot` it films every take, which can take half an hour and about 40 GB.
+
+## Takes
+
+| Takes | Content |
+|---|---|
+| `zones` | Sketches of industrial zones. They stand on empty land in the south and are built only for this take. Two pictures of 46 by 26 cells make one sketch |
+| `intro` | A pasture without machines, then the arm of a slaughterhouse. The camera moves on to the machines. For this one sheep the scenario extends the range and slows the arm, on the way there and back. It also extends the reach of the shearer and the milker, which is one cell in the mod. The claw closes at 3.92 seconds to match the music. The workshops follow, with one extra carcass and no corn or rice on the belt, and the last view shows the warehouse |
+| `tour`, `overview` | One camera move along the whole factory |
+| `pasture`, `slaughterhouse`, `armored`, `harvesters`, `sorting`, `tailor`, `kitchen`, `storage`, `mine`, `assembly`, `drones`, `laboratory` | Close views of one section |
+| `wagon` | A construction wagon drives to a planned house and builders take wood from it |
+| `ui-…` | The player opens windows and builds. The clip includes the interface |
+| `stills` | A close view of the pasture, then 30 tiles of 32 by 18 cells. In rows of six they form one picture of the whole map |
+| `explore` | A list of the visible controls for writing new clips |
+
+The map was enlarged after the last filming. The cameras of all takes except `intro`, `stills` and `explore` still point at the old layout and need new positions.
+
+[PromoFactory](../../../Tests/Scenarios/Promo/PromoFactory.cs) builds the base together with [PromoMine](../../../Tests/Scenarios/Promo/PromoMine.cs), [PromoWorkshops](../../../Tests/Scenarios/Promo/PromoWorkshops.cs) and [PromoScenery](../../../Tests/Scenarios/Promo/PromoScenery.cs). [PromoCast](../../../Tests/Scenarios/Promo/PromoCast.cs) directs people and animals, and [PromoClips](../../../Tests/Scenarios/Promo/PromoClips.cs) holds the script of each clip.
+
+## What is staged
+
+Machines, belts, drones and the wagon work by their usual rules. The scene around them is arranged:
+
+- power has no limit, and the displayed surplus is a fixed number;
+- wool, milk and part of the crops are renewed between and during takes;
+- each slaughterhouse receives a quota for one chosen animal at a time;
+- drills produce their usual batches at a much shorter interval;
+- crates and storage units are filled in advance, and the swords beside the assemblers have a preset quality;
+- weather, chance events, advice and the power grid overlay are switched off;
+- colonists finish planned belts and walls in a time lapse.
+
+## The pointer
+
+[PlayerHand](../../../Tests/Scenarios/Promo/PlayerHand.cs) sends clicks, drags and typing through the game's own input, so the real mouse stays free. The pictures contain no pointer. `colony.json` stores its position and button state for each frame, and the pointer is drawn while the clip is encoded. The switch in the `ui-slaughter` clip is the one exception: the scenario sets it at the moment of the click.
+
+A failed take does not stop the others, but the run then ends with FAIL. Frames are written to `artifacts/machine-tests/<run>/colony/<take>/` at 30 frames per second. Keep them out of Git.

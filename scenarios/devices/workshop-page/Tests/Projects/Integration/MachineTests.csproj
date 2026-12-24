@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Compatibility/Contract.cs" Link="Contract.cs" />
+    <Compile Include="../Compatibility/Runtime.cs" Link="Runtime.cs" />
+    <PackageReference Include="Lib.Harmony" Version="3.0.0-rc.11" PrivateAssets="All" />
+    <ProjectReference Include="../../../Build/ProjectRimFactory.csproj">
+      <AdditionalProperties Condition="'$(MachineModOutput)' != ''">OutputPath=$(MachineModOutput)</AdditionalProperties>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup Label="Relocated sources">
+    <Compile Include="../../../Modules/Production/Assemblers/Tests/Integration/AssemblerMapRemoval.cs" />
+    <Compile Include="../../../Modules/Production/Assemblers/Tests/Integration/AssemblerStyles.cs" />
+    <Compile Include="../../Scenarios/Compatibility/CompatibilityMap.cs" />
+    <Compile Include="../../Scenarios/Compatibility/CompatibilityWork.cs" />
+    <Compile Include="../../../Modules/Logistics/Conveyors/Tests/Integration/ConveyorTiming.cs" />
+    <Compile Include="../../../Modules/Logistics/Conveyors/Tests/Integration/BeltSpeeds.cs" />
+    <Compile Include="../../../Modules/Logistics/Conveyors/Tests/Integration/TurntablePlaces.cs" />
+    <Compile Include="../../../Modules/Drones/Tests/Integration/CorpseEquipment.cs" />
+    <Compile Include="../../../Modules/Drones/Tests/Integration/DroneZones.cs" />
+    <Compile Include="../../../Modules/Storage/StorageUnits/Tests/Integration/DsuLimits.cs" />
+    <Compile Include="../../../Modules/Agriculture/AnimalHarvesters/Tests/Integration/FeedDisplay.cs" />
+    <Compile Include="../../Scenarios/Recovery/FieldObserver.cs" />
+    <Compile Include="../../Scenarios/Recovery/FieldScenario.cs" />
+    <Compile Include="../../Scenarios/Video/FilmCapture.cs" />
+    <Compile Include="../../Scenarios/Video/FilmLanes.cs" />
+    <Compile Include="../../Framework/Protocols/FilmProtocol.cs" />
+    <Compile Include="../../Framework/Protocols/ColonyProtocol.cs" />
+    <Compile Include="../../Scenarios/Colony/ColonyScene.cs" />
+    <Compile Include="../../Scenarios/Colony/SceneBuilder.cs" />
+    <Compile Include="../../Framework/Protocols/PromoProtocol.cs" />
+    <Compile Include="../../Scenarios/Promo/PromoCamera.cs" />
+    <Compile Include="../../Scenarios/Promo/PlayerHand.cs" />
+    <Compile Include="../../Scenarios/Promo/PromoCast.cs" />
+    <Compile Include="../../Scenarios/Promo/PromoInterface.cs" />
+    <Compile Include="../../Scenarios/Promo/PromoClips.cs" />
+    <Compile Include="../../Scenarios/Promo/PromoDevices.cs" />
+    <Compile Include="../../Scenarios/Promo/PromoFactory.cs" />
+    <Compile Include="../../Scenarios/Promo/PromoMine.cs" />
+    <Compile Include="../../Scenarios/Promo/PromoEstate.cs" />
+    <Compile Include="../../Scenarios/Promo/PromoYard.cs" />
+    <Compile Include="../../Scenarios/Promo/PromoFinale.cs" />
+    <Compile Include="../../Scenarios/Promo/PromoPrinters.cs" />
+    <Compile Include="../../Scenarios/Promo/PromoScenery.cs" />
+    <Compile Include="../../Scenarios/Promo/PromoTraffic.cs" />
+    <Compile Include="../../Scenarios/Promo/PromoWorkshops.cs" />
+    <Compile Include="../../Scenarios/Promo/PromoTakes.cs" />
+    <Compile Include="../../Framework/Protocols/BeltProtocol.cs" />
+    <Compile Include="../../Scenarios/Performance/BeltField.cs" />
+    <Compile Include="../../Scenarios/Video/FilmScenes.cs" />
+    <Compile Include="../../Scenarios/Interface/LoadingProgress.cs" />
+    <Compile Include="../../Scenarios/Logistics/LogisticsAudit.cs" />
+    <Compile Include="../../Scenarios/Logistics/LogisticsAutonomy.cs" />
+    <Compile Include="../../Framework/Protocols/LogisticsProtocol.cs" />
+    <Compile Include="../../Scenarios/Logistics/LogisticsRun.cs" />
+    <Compile Include="../../Scenarios/Logistics/LogisticsStorage.cs" />
+    <Compile Include="../../Scenarios/Logistics/LogisticsTransfers.cs" />
+    <Compile Include="../../Scenarios/Interface/MenuGrouping.cs" />
+    <Compile Include="../../Scenarios/Interface/PackedMachines.cs" />
+    <Compile Include="../../Framework/Protocols/PairProtocol.cs" />
+    <Compile Include="../../Scenarios/Comparison/PairScenario.cs" />
+    <Compile Include="../../../Modules/Storage/Ports/Tests/Integration/PortNameTests.cs" />
+    <Compile Include="../../../Modules/Storage/Ports/Tests/Integration/PortPickerTests.cs" />
+    <Compile Include="../../../Modules/Logistics/Pullers/Tests/Integration/PullerDelivery.cs" />
+    <Compile Include="../../../Modules/Mining/DeepQuarry/Tests/Integration/QuarryFuel.cs" />
+    <Compile Include="../../../Modules/Production/RecipeDatabase/Tests/Integration/RecipeImport.cs" />
+    <Compile Include="../../Scenarios/Production/RecipeProducts.cs" />
+    <Compile Include="../../Scenarios/Recovery/RecoveryRun.cs" />
+    <Compile Include="../../Scenarios/Production/Regressions.cs" />
+    <Compile Include="../../../Modules/Storage/Ports/Tests/Integration/RemotePortReachability.cs" />
+    <Compile Include="../../Scenarios/Recovery/RepairScenario.cs" />
+    <Compile Include="../../Framework/Protocols/RestartProtocol.cs" />
+    <Compile Include="../../Scenarios/Comparison/RestartScenario.cs" />
+    <Compile Include="../../Framework/Protocols/RunProtocol.cs" />
+    <Compile Include="../../../Modules/Production/SAL/Tests/Integration/SalRefund.cs" />
+    <Compile Include="../../Scenarios/Logistics/ShipStorage.cs" />
+    <Compile Include="../../../Compatibility/Mods/VanillaSocialInteractionsExpanded/Tests/Integration/SocialTraits.cs" />
+    <Compile Include="../../../Modules/Industry/StoneWorks/Tests/Integration/Stonecutting.cs" />
+    <Compile Include="../../../Modules/Storage/Shared/Tests/Integration/StorageMenuRegression.cs" />
+    <Compile Include="../../../Modules/Storage/Shared/Tests/Integration/StoragePlacement.cs" />
+    <Compile Include="../../../Compatibility/Mods/VanillaCookingExpandedSushi/Tests/Integration/SushiRecipes.cs" />
+  </ItemGroup>
+</Project>
