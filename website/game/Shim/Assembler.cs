@@ -137,6 +137,8 @@ namespace ProjectRimFactory.SAL3.Things.Assemblers
         }
         protected virtual void Notify_BillStarted() { }
         protected virtual void Notify_BillEnded() { }
+        public virtual void EffectOnPlaceThing(Thing t) { }
+        protected bool ForbidOnPlacing(Thing t) => false;
     }
     public class Building_SmartAssembler : Building_ProgrammableAssembler { }
     public class Building_SimpleAssembler : Building_ProgrammableAssembler { }

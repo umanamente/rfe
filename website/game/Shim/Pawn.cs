@@ -84,7 +84,12 @@ namespace Verse
     public class Pawn_RelationsTracker { public Pawn_RelationsTracker(Pawn pawn = null) { } public Pawn GetFirstDirectRelationPawn(PawnRelationDef d) => null; }
     public class Pawn_HealthTracker { public HediffSet hediffSet = new(); }
     public class Pawn_TrainingTracker { public bool HasLearned(TrainableDef d) => false; }
-    public class Pawn_AgeTracker { public long AgeChronologicalTicks, AgeBiologicalTicks; public int CurLifeStageIndex = 2; }
+    public class Pawn_AgeTracker { public long AgeChronologicalTicks, AgeBiologicalTicks; public int CurLifeStageIndex = 2; public LifeStageDef CurLifeStage { get; } = new(); }
+    public class LifeStageDef : Def { public bool reproductive = true; }
+    /// <summary>The slaughter rules of the colony. The machines in the scenes use their own limits.</summary>
+    public class AutoSlaughterConfig { public bool allowSlaughterBonded, allowSlaughterPregnant; }
+    public class AutoSlaughterManager { public List<Pawn> AnimalsToSlaughter { get; } = new(); public void Notify_ConfigChanged() { } public static bool CanEverAutoSlaughter(Pawn animal) => true; }
+    public static class SlaughterDesignatorUtility { public static bool ShouldBeSlaughtered(this Pawn animal) => false; }
     public class Pawn_MutantTracker { public MutantDef Def; }
     public class MutantDef : Def { public ThingDef bloodDef; }
     public class Pawn_CarryTracker : IThingHolder

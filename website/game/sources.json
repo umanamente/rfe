@@ -97,6 +97,7 @@
     "Modules/Storage/Ports/Code/Buildings/Building_StorageUnitIOPort.cs",
     "Modules/Storage/Ports/Code/Logic/DefModExtension_CanUseStorageIOPorts.cs",
     "Modules/Storage/Ports/Code/Logic/PortCooling.cs",
+    "Modules/Storage/Ports/Code/Logic/PortLinks.cs",
     "Modules/Storage/Ports/Code/Logic/PortMotion.cs",
     "Modules/Storage/Ports/Code/Logic/StorageIOMode.cs",
     "Modules/Storage/Ports/Code/Rendering/PortCargoDisplay.cs",

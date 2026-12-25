@@ -79,7 +79,7 @@ public struct CellRect(int minX, int minZ, int width, int height)
 }
 
 public struct IntRange(int min, int max) { public int min = min, max = max; public readonly float Average => (min + max) / 2f; }
-public static class GenTicks { public const int TickRareInterval = 250, TickLongInterval = 2000; }
+public static class GenTicks { public const int TickRareInterval = 250, TickLongInterval = 2000; public static int TicksGame => Find.TickManager.TicksGame; }
 public static class GenDate { public const int TicksPerDay = 60000, TicksPerHour = 2500, TicksPerTwelfth = 300000; }
 public struct FloatRange(float min, float max) { public float min = min, max = max; public readonly float Span => max - min; }
 
@@ -243,6 +243,7 @@ public class ThingDef : BuildableDef
     public Graphic graphic => graphicData.Graphic;
     public bool Minifiable => true;
     public bool EverHaulable => category == ThingCategory.Item;
+    public bool designateHaulable;
     public T GetModExtension<T>() where T : DefModExtension => modExtensions.OfType<T>().FirstOrDefault();
 }
 public class BuildableDef : Def { }
@@ -486,6 +487,7 @@ public class Thing : ILoadReferenceable
     public virtual Graphic Graphic => graphic ??= Stuff == null ? def.graphicData.Graphic : def.graphicData.Graphic.GetColoredVersion(def.graphicData.shaderType?.Shader ?? ShaderDatabase.Cutout, DrawColor, Color.white);
     public virtual Vector3 DrawPos => this.TrueCenter();
     public virtual void Notify_ThingSelected() { }
+    public virtual void Notify_MyMapRemoved() { }
     public virtual string LabelIndefinite() => def.label;
     public IntVec3 InteractionCell { get { var r = this.OccupiedRect(); return r.CenterCell + (Rotation.AsInt switch { 0 => new IntVec3(0, 0, -(r.Height / 2) - 1), 1 => new(-(r.Width / 2) - 1, 0, 0), 2 => new(0, 0, r.Height / 2 + 1), _ => new(r.Width / 2 + 1, 0, 0) }); } }
     public CellRect OccupiedRect() => GenAdj.Rect(Position, Rotation, def.size);
@@ -667,7 +669,7 @@ public class ThingOwner
     internal void DropAll(IntVec3 at, Map map) { for (int i = items.Count - 1; i >= 0; i--) TryDrop(items[i], at, map, ThingPlaceMode.Near, out _); }
     public void Clear() { for (int i = items.Count - 1; i >= 0; i--) Remove(items[i]); }
 }
-public class ThingOwner<T> : ThingOwner where T : Thing { public ThingOwner(IThingHolder owner) => this.owner = owner; }
+public class ThingOwner<T> : ThingOwner where T : Thing { public ThingOwner(IThingHolder owner, bool oneStackOnly = false) => this.owner = owner; }
 
 public class MapComponent(Map map)
 {
@@ -848,6 +850,7 @@ public class Map
     public readonly MapDrawer mapDrawer = new();
     public readonly ReservationManager reservationManager = new(), physicalInteractionReservationManager = new();
     public readonly DesignationManager designationManager = new();
+    public readonly AutoSlaughterManager autoSlaughterManager = new();
     public readonly ListerBuildingsRepairable listerBuildingsRepairable = new();
     public readonly FleckManager flecks = new();
     public readonly TerrainGrid terrainGrid;
@@ -905,6 +908,7 @@ public static class MapExtensions
     public static SlotGroup GetSlotGroup(this Thing t) => t.Spawned ? t.Position.GetSlotGroup(t.Map) : null;
     // Nothing is forbidden, reserved or on fire in the scenes.
     public static bool IsForbidden(this Thing t, object who) => false;
+    public static bool IsInValidStorage(this Thing t) => false;
     public static bool IsForbidden(this IntVec3 c, object who) => false;
     public static bool IsBurning(this Thing t) => false;
     public static bool NullOrEmpty(this string s) => string.IsNullOrEmpty(s);
@@ -937,6 +941,13 @@ public static class MapExtensions
     public static Vector2 MapToUIPosition(this Vector3 v) => default;
     public static string ToStringCached(this int n) => n.ToString();
     public static TaggedString Translate(this string key, params object[] _) => new(Web.Words.English.GetValueOrDefault(key, key));
+}
+/// <summary>A value for a translated text. The words of the scenes have no places for values.</summary>
+public readonly struct NamedArgument
+{
+    public static implicit operator NamedArgument(int value) => default;
+    public static implicit operator NamedArgument(string value) => default;
+    public static implicit operator NamedArgument(TaggedString value) => default;
 }
 public readonly struct TaggedString(string text)
 {
@@ -1089,6 +1100,9 @@ public static class Scribe_Collections
 public class ThingFilter
 {
     private readonly HashSet<ThingDef> denied = new();
+    // Only the kinds that a scene has switched off are known here.
+    public int AllowedDefCount => int.MaxValue;
+    public bool OnlySpecialFilters => false;
     public bool Allows(ThingDef d) => !denied.Contains(d);
     public bool Allows(Thing t) => !denied.Contains(t.def);
     public void SetAllowAll(ThingFilter parent) => denied.Clear();
@@ -1102,6 +1116,7 @@ public class SubEffecter_ProgressBar { public object mote; }
 public static class SilhouetteUtility { public static bool ShouldDrawSilhouette(Thing t) => false; }
 public static class ModsConfig { public static bool BiotechActive = true, OdysseyActive, IdeologyActive; }
 
+public class CompForbiddable : ThingComp { }
 public class Hediff { }
 public class HediffComp { }
 public class HediffWithComps : Hediff { public List<HediffComp> comps; }

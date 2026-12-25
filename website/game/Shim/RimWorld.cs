@@ -17,7 +17,7 @@ namespace RimWorld
     public static class HediffDefOf { public static HediffDef Pregnant = new(); }
     public static class TrainableDefOf { public static TrainableDef Obedience = new(); }
     public static class JobDefOf { public static JobDef Wait_MaintainPosture = new(), HaulToCell = new() { defName = "HaulToCell" }; }
-    public static class DesignationDefOf { public static DesignationDef Slaughter = new(), Deconstruct = new(), Uninstall = new(); }
+    public static class DesignationDefOf { public static DesignationDef Slaughter = new(), Deconstruct = new(), Uninstall = new(), Haul = new(); }
     public static class DamageDefOf { public static DamageDef ExecutionCut = new(), ToxGas = new(), Flame = new(); }
     public static class SoundDefOf { public static object Mouseover_ButtonToggle; }
     public static class MapMeshFlagDefOf { public const ulong Buildings = 1, Things = 2, FogOfWar = 4; }

@@ -78,7 +78,7 @@ namespace ProjectRimFactory.Common
         internal void Skipped(Thing candidate, int lifetime = 65) { }
         internal bool Draw(Building machine) => false;
     }
-    internal static class ProjectRimFactory_ModSettings { internal static bool AdvancedStorageColors => false; }
+    internal static class ProjectRimFactory_ModSettings { internal static bool AdvancedStorageColors => false; internal static bool CountArchive => false; }
     public class MoteProgressBar2 { public Func<float> progressGetter; }
     internal static class CommonColors { public static Color Instance = Color.white, OtherInstance = Color.white, BlueprintMin = Color.white, BlueprintMax = Color.white, OutputCell = Color.yellow, OutputZone = Color.yellow, InputCell = Color.white, SeedsInputZone = Color.white; }
     internal static class ConstructionTransition { internal static void Created(Thing next, Map map) { } internal static bool Replacing(Thing t) => false; }
@@ -136,9 +136,21 @@ namespace ProjectRimFactory.SAL3.Tools
 }
 namespace ProjectRimFactory.Storage
 {
-    public class Building_ColdStorage : Building_Storage { }
+    public class Building_ColdStorage : Building_Storage { internal StorageStackIndex<Thing, ThingDef> OutputIndex() => null; }
+    internal static class ArchiveStock { internal static int Stacks(Map map, ThingDef item) => 0; }
     public class Building_ColdStoragePowered : Building_ColdStorage { public int StoredItemsCount => 0; public bool Powered => true; }
     internal class ITab_Items { }
+    // Nobody gives an order to deconstruct a storage unit in a scene.
+    internal interface IClearableStorage { StorageClearing Clearing { get; } }
+    internal sealed class StorageClearing(Building building) { internal bool Ordered => false; internal void ExposeData() { } }
+    internal sealed class StorageClearings
+    {
+        private static readonly StorageClearings None = new();
+        internal static StorageClearings On(Map map) => None;
+        internal void Register(StorageClearing clearing) { }
+        internal void Deregister(StorageClearing clearing) { }
+        internal void Keep(CellRect cells, ThingOwner<Thing> contents) { }
+    }
     internal class Dialog_RenameMassStorageUnit(Building_MassStorageUnit unit) : Window { }
     internal static class StorageConstruction { internal static bool KeepStorageTab(Building b) => false; internal static void Apply(Building b, Map map, StorageSettings settings) { } }
     internal static class PortConstruction { internal static void ReplaceStore(Map map, Building old, Building next) { } internal static bool Available(Thing t, Map map) => false; }
@@ -171,8 +183,9 @@ namespace ProjectRimFactory.AutoMachineTool
     using ProjectRimFactory.Common;
     using ProjectRimFactory.Storage;
     public interface IRecipeProductWorker { Map Map { get; } IntVec3 Position { get; } }
-    internal class ExtractionCommand(Building_ItemPuller puller) : Gizmo { }
-    internal class ExtractionWindow : Window { }
+    internal class ArmSettingsCommand(Building_ItemPuller puller) : Gizmo { }
+    internal class ArmSettingsWindow : Window { }
+    internal class BatchCommand(Building_BeltConveyor belt) : Gizmo { }
     internal class RouteCommand(Building_ItemPuller puller, ArmRoute route) : Gizmo { }
     internal class RouteWindow : Window { }
     internal static class TunnelRepair { internal static Gizmo CommandFor(Building b) => null; }
