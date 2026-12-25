@@ -18,10 +18,10 @@
   <h2>Which storage to build</h2>
   <div class="models">
     <figure><img src="live/devices/PRF_DigitalStorageUnit_I.webp" alt="Digital storage unit"><figcaption><b>Digital storage unit</b><span>The main storage of a colony, with room for {{PRF_DigitalStorageUnit_I.capacity}} stacks. Colonists can take items straight from it.</span></figcaption></figure>
-    <figure><img src="live/devices/PRF_ColdStorageUnit_I.webp" alt="Archival storage unit"><figcaption><b>Archival storage unit</b><span>Holds {{PRF_ColdStorageUnit_I.capacity}} stacks. Colonists can only reach the items through ports.</span></figcaption></figure>
+    <figure><img src="live/devices/PRF_ColdStorageUnit_I.webp" alt="Archival storage unit"><figcaption><b>Archival storage unit</b><span>Holds {{PRF_ColdStorageUnit_I.capacity}} stacks. Colonists can bring items straight to it, but they can only take them through ports.</span></figcaption></figure>
   </div>
 
-  <p class="note">Both take {{PRF_DigitalStorageUnit_I.square}} cells and use {{code.storagePower}} W for every stack. A third, refrigerated one appears together with a refrigerator mod. Without it, stored food spoils as usual.</p>
+  <p class="note">Both take {{PRF_DigitalStorageUnit_I.square}} cells and use {{code.storagePower}} W for every stack. A third one is refrigerated and keeps food frozen. In the other two, food spoils as usual.</p>
 
   <h2>Which port to build</h2>
   <div class="models">
@@ -56,6 +56,6 @@
     <div><dt>The port is empty</dt><dd>Check the direction, the filter, the minimum and what is left in storage.</dd></div>
     <div><dt>The port does not move items</dt><dd>Both the port and the storage unit need power. Nothing inside is lost during an outage. <button class="try" data-do="power=0">Cut storage power</button></dd></div>
     <div><dt>Items go back to storage</dt><dd>The amount is below your minimum, or the filter has changed.</dd></div>
-    <div><dt>Everything vanished with the storage unit</dt><dd>By default, deconstructing it destroys its contents. Empty it first or choose to keep the items in the mod settings.</dd></div>
+    <div><dt>Nobody deconstructs the storage unit</dt><dd>It waits until it is empty. Point at the pause sign above it to unload the items around it or to destroy them.</dd></div>
   </dl>
 </article>

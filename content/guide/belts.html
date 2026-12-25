@@ -39,13 +39,16 @@
   <h2>Lay a line</h2>
   <ol class="steps">
     <li><b>Drag from the start to the end.</b> The arrow shows the direction, and corners form by themselves. <button class="try" data-do="tool=belt3">Take the express belt</button></li>
+    <li><b>Drag on through obstacles.</b> In the game the line becomes a wall belt inside a wall and a tunnel under a machine or another belt. Stop on a free cell behind the obstacle. Natural rock has to be mined first.</li>
     <li><b>End the line at a stockpile.</b> The last belt puts cargo on the floor or into the storage in front of it.</li>
-    <li><b>Give it power.</b> Surface belts pass power to each other. Without it the cargo ends up on the floor. <button class="try" data-do="power=0">Cut the power</button></li>
+    <li><b>Give it power.</b> Surface belts pass power to each other, but tunnels do not. Connect the line behind a tunnel too. Without power the cargo ends up on the floor. <button class="try" data-do="power=0">Cut the power</button></li>
+    <li><b>Collect items if you need full stacks.</b> Open <b>Batch</b> on one belt of the line. It waits for a full stack or for the amount you choose. By default an incomplete stack leaves after 10 seconds without new items.</li>
   </ol>
 
   <h2>If something goes wrong</h2>
   <dl class="faults">
     <div><dt>Cargo waits at the end of the line</dt><dd>The stockpile is full or does not accept the item. The belt goes on by itself once there is room. <button class="try" data-do="haul=0;power=1">Fill the stockpiles</button></dd></div>
+    <div><dt>Cargo waits in the middle of the line</dt><dd>A label such as 12 / 20 means that this belt collects items. Change it in <b>Batch</b>.</dd></div>
     <div><dt>An item stays on the turntable</dt><dd>No filter lets it through. Leave one low-priority output for everything else.</dd></div>
     <div><dt>Belts do not connect</dt><dd>They point at each other. Turn one around.</dd></div>
   </dl>

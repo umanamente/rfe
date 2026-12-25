@@ -43,15 +43,16 @@
   <ol class="steps">
     <li><b>Choose the input and output.</b> The white cell is the input and the yellow cell is the output. The Route button changes them after construction too.</li>
     <li><b>Set the filter.</b> Mark what to take on the Storage tab. Otherwise the arm takes everything. <button class="try" data-do="filters=0">Remove the filters</button></li>
-    <li><b>Turn it on.</b> A new arm is off so that it does not empty a stockpile too early. The switch is on the Extraction tab.</li>
-    <li><b>Choose the portion.</b> A whole stack or one item. One at a time suits machines better. <button class="try" data-do="single=1">Move one at a time</button></li>
+    <li><b>Turn it on.</b> A new arm is off so that it does not empty a stockpile too early. Open <b>Arm settings</b> and press <b>On</b>.</li>
+    <li><b>Choose the job.</b> <b>Move everything</b> takes whole stacks. <b>Keep stocked</b> refills the output to the number you choose and stops, for example at 20 of each ingredient beside a machine. <b>Batches</b> moves the chosen number at a time. <button class="try" data-do="single=1">Move one at a time</button></li>
     <li><b>Overclock it if it falls behind.</b> The arm pays for speed with electricity. <button class="try" data-do="speed=1">Overclock every arm</button></li>
   </ol>
 
   <h2>If something goes wrong</h2>
   <dl class="faults">
-    <div><dt>A new arm does nothing</dt><dd>Turn on Operation on the Extraction tab.</dd></div>
+    <div><dt>A new arm does nothing</dt><dd>Open <b>Arm settings</b> and press <b>On</b>.</dd></div>
     <div><dt>The arm holds an item and waits</dt><dd>The output is occupied or does not accept the item. Clear the cell or change the receiver’s filter.</dd></div>
+    <div><dt>It leaves a stack at the input</dt><dd><b>Batches</b> waits for a large enough stack, and <b>Keep stocked</b> stops at the chosen number. The line at the bottom of <b>Arm settings</b> says what the arm waits for.</dd></div>
     <div><dt>It takes items from the far side of a stockpile</dt><dd>That is intended. When the input belongs to a stockpile, the arm searches all of it.</dd></div>
     <div><dt>It ignores an item</dt><dd>Check the filter and whether the item is forbidden. A colonist may have reserved it.</dd></div>
   </dl>

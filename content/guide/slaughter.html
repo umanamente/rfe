@@ -41,6 +41,7 @@
   <ol class="steps">
     <li><b>Place it at the edge of a pen.</b> It only takes animals in front of itself, in a square of {{PRF_Slaughterhouse.squareLow}}×{{PRF_Slaughterhouse.squareLow}} cells. Overclocking extends that to {{PRF_Slaughterhouse.squareHigh}}×{{PRF_Slaughterhouse.squareHigh}}. <button class="try" data-do="zone=1">Show the range</button></li>
     <li><b>Set limits on the Slaughter tab.</b> Each kind has its own limit, with sex and age counted separately. Bonded, pregnant and trained animals stay protected until you allow them. <button class="try" data-do="keep=1">Keep one of each</button></li>
+    <li><b>Or follow the limits of the colony.</b> <b>Colony auto-slaughter rules</b> are the ones from the <b>Animals</b> tab of the game. They do not protect trained animals, so check the limits first.</li>
     <li><b>Choose the output cell.</b> Lead a belt from it and the carcass rides away. An I/O port there sends the carcass to its linked storage at once. With neither, it is left on the floor. <button class="try" data-do="line=1">Send carcasses to the port</button></li>
     <li><b>Overclock it when the herd grows faster.</b> Up to {{PRF_Slaughterhouse.speedUp}}× speed costs another {{PRF_Slaughterhouse.speedPower}}. The largest range costs another {{PRF_Slaughterhouse.rangePower}}. <button class="try" data-do="speed=1">Speed up the claw</button></li>
   </ol>
@@ -48,7 +49,7 @@
   <h2>If something goes wrong</h2>
   <dl class="faults">
     <div><dt>Surplus animals stay</dt><dd>Check the limits, the protected groups and the range.</dd></div>
-    <div><dt>It took an animal you wanted</dt><dd>Raise the limit and turn protection on before you restore power.</dd></div>
+    <div><dt>It took an animal you wanted</dt><dd>Raise the limit and turn protection on before you restore power. The colony rules have no protection for trained animals.</dd></div>
     <div><dt>It stands still with an open hatch</dt><dd>The output cell is occupied. Clear it or connect a belt.</dd></div>
   </dl>
 </article>
