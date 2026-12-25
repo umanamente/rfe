@@ -10,6 +10,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const count = (text: string) => text.replace(/\{(\w+)\}/g, (_, name) => String((build as Record<string, unknown>)[name]));
 ---
 <Site title="RimFactory Evolved" description={home.lead} page="factory">
+  <meta slot="head" name="google-site-verification" content="RfB4_61Xqoo49-tcEZG98DhC7voLynxVhDBFOUtEaDE" />
   <main id="main" data-pagefind-body>
     <div class="banner"><div role="img" aria-label="RimFactory Evolved"></div></div>
     <section class="head"><div><h1>{home.title}</h1><p class="lead">{home.lead}</p><div class="install"><Steam place="home" /><span>Free mod for RimWorld {build.game}{releases.length > 0 && <> · <a href={`${base}/releases/`}>What’s new</a></>}</span></div></div></section>
