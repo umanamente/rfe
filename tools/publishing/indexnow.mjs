@@ -15,8 +15,14 @@ if (process.argv[1]?.endsWith('indexnow.mjs')) {
     const pages = changed(existsSync(from) ? read(from) : {}, read(to));
     if (!pages.length || !config.indexed) console.log('Nothing to tell.');
     else {
-      const response = await fetch('https://api.indexnow.org/indexnow', { method: 'POST', headers: { 'content-type': 'application/json; charset=utf-8' },
+      const tell = () => fetch('https://api.indexnow.org/indexnow', { method: 'POST', headers: { 'content-type': 'application/json; charset=utf-8' },
         body: JSON.stringify({ host: new URL(home).host, key: config.indexNow, keyLocation: `${home}${config.indexNow}.txt`, urlList: pages.map(p => home + p) }) });
+      // Right after publishing, the file with the key can still be missing for some visitors. The answer is 403 then.
+      let response = await tell();
+      for (let i = 0; i < 4 && response.status === 403; i++) {
+        await new Promise(done => setTimeout(done, 60_000));
+        response = await tell();
+      }
       console.log(`${pages.length} pages, answer ${response.status}`);
       if (!response.ok) process.exitCode = 1;
     }
