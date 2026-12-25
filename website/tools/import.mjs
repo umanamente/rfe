@@ -1,9 +1,10 @@
 /** Imports the articles, the device data and the pictures of one mod revision, and fills the guide with its numbers. */
-import { mkdirSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import sharp from 'sharp';
 import { isLibrary, links, parse, route, unlink } from '../../tools/import/documentation/markdown.mjs';
 import { libraryMedia } from '../../tools/import/documentation/media.mjs';
+import { asides } from './asides.mjs';
 import { directory } from './directory.mjs';
 import { gameTextures } from './game-code.mjs';
 import * as guide from './guide.mjs';
@@ -31,16 +32,20 @@ const url = kind => `${config.mod.repository}/${kind}/${revision}`;
 const devices = JSON.parse(readFileSync(join(mod, 'Docs/Gamers/Devices/devices.json'), 'utf8'));
 const panels = decisionPanels(dirname(root), config.base);
 const described = new Map(), pages = [];
+// Articles that only the site has. Their links are written as if they stood beside the decisions of the mod.
+const own = new Map(readdirSync(join(root, '../content/decisions')).filter(f => f.endsWith('.md')).map(f => ['Docs/maintainers/ADR/' + f, 'content/decisions/' + f]));
+for (const [file, source] of own) if (existsSync(join(mod, file))) throw Error(`Both the mod and the site have this article: ${source}`); else files.add(file);
+const site = config.mediaRepositories[0];
 for (const file of files) {
   const page = route(file);
   if (!page || page === 'devices') continue;
-  const { fields, title, summary, body } = parse(readFileSync(join(mod, file), 'utf8'));
+  const { fields, title, summary, body } = parse(readFileSync(own.has(file) ? join(root, '..', own.get(file)) : join(mod, file), 'utf8'));
   const linked = links(body, file, files, '@@', media.resolve, config.base);
   const text = open ? linked.replace(/@@\/(blob|tree)/g, (_, kind) => url(kind)) : unlink(unlink(linked, '@@'), config.mod.repository);
   const intro = summary ?? /^[A-Z“"][^\n]+$/m.exec(text)?.[0].replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*`]/g, '');
   if (fields.defName) described.set(fields.defName, { ...fields, page, description: intro });
-  const shown = page.startsWith('decisions/') ? panels.insert(text, page, body, media.resolve) : text;
-  pages.push({ page, file, text, shown, head: { title, description: intro, source: file, ...(isLibrary(page) && { route: page }), ...(fields.defName && { device: fields.defName }) } });
+  const shown = page.startsWith('decisions/') ? asides(panels.insert(text, page, body, media.resolve), basename(page)) : text;
+  pages.push({ page, file, fields, text, shown, head: { title, description: intro, source: own.get(file) ?? file, ...(own.has(file) && { edit: `${site}/blob/main/${own.get(file)}` }), ...(isLibrary(page) && { route: page }), ...(fields.defName && { device: fields.defName }) } });
 }
 const saved = await media.finish(), pictures = new Map([...media.outputs.values()].map(e => [e.url, e]));
 for (const [name, file] of panels.frames) save(join(root, 'public/library/frames', name),
@@ -61,13 +66,7 @@ save(join(generated, 'licenses.json'), JSON.stringify([join(mod, 'LICENSE'), ...
 const index = pages.find(p => p.page === 'decisions'), records = pages.filter(p => p.page.startsWith('decisions/'));
 mkdirSync(join(root, 'public/library/covers'), { recursive: true });
 const groups = [];
-for (const line of index.text.split('\n')) {
-  const name = /^### (.+)$/.exec(line)?.[1];
-  if (name) groups.push({ name, records: [] });
-  const row = /^\| *(\d+) *\| *\[(.+?)\]\(([^)]+)\) *\| *(.*?) *\|$/.exec(line);
-  if (!row) continue;
-  const record = records.find(r => row[3] === `${config.base}/${r.page}/`);
-  if (!record) throw Error(`The index of decisions names an unknown article: ${row[3]}`);
+async function entry(record, decision, date) {
   const cover = [...record.text.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)(?!\]\(https:\/\/youtu\.be\/)/g)].map(m => pictures.get(m[1])).find(e => e);
   if (cover) await sharp(join(root, 'public/library', cover.target)).resize(640, 360, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 78 })
     .toFile(join(root, 'public/library/covers', basename(record.page) + '.webp'));
@@ -75,7 +74,21 @@ for (const line of index.text.split('\n')) {
   if (cover) await sharp(await sharp(join(root, 'public/library', cover.target)).resize(1200, 630, { fit: 'inside', withoutEnlargement: true }).png().toBuffer())
     .resize(1200, 630, { fit: 'contain', background: '#16302f', kernel: 'lanczos3', withoutEnlargement: false }).flatten({ background: '#16302f' }).jpeg({ quality: 84 })
     .toFile(join(root, 'public/library/covers', basename(record.page) + '.jpg'));
-  groups.at(-1).records.push({ number: +row[1], route: record.page, title: record.head.title, decision: row[2] === record.head.title ? null : row[2], date: row[4], cover: Boolean(cover), share: cover ? { path: `library/covers/${basename(record.page)}.jpg`, width: 1200, height: 630 } : null });
+  return { route: record.page, title: record.head.title, decision: decision === record.head.title ? null : decision, date, cover: Boolean(cover), share: cover ? { path: `library/covers/${basename(record.page)}.jpg`, width: 1200, height: 630 } : null };
+}
+for (const line of index.text.split('\n')) {
+  const name = /^### (.+)$/.exec(line)?.[1];
+  if (name) groups.push({ name, records: [] });
+  const row = /^\| *(\d+) *\| *\[(.+?)\]\(([^)]+)\) *\| *(.*?) *\|$/.exec(line);
+  if (!row) continue;
+  const record = records.find(r => row[3] === `${config.base}/${r.page}/`);
+  if (!record) throw Error(`The index of decisions names an unknown article: ${row[3]}`);
+  groups.at(-1).records.push(await entry(record, row[2], row[4]));
+}
+for (const record of records.filter(r => own.has(r.file))) {
+  const { section, date, decision } = record.fields, group = groups.find(g => g.name === section);
+  if (!group || !date || !decision) throw Error(`${own.get(record.file)} needs a date, a decision and a section from the index of decisions`);
+  group.records.push(await entry(record, decision, date));
 }
 const listed = new Set(groups.flatMap(g => g.records.map(r => r.route)));
 const lost = records.filter(r => !listed.has(r.page));

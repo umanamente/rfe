@@ -31,7 +31,7 @@ export function directory(demos, pages, covers) {
   for (const { id, header, article } of demos) save(join(root, 'public/guide', id + '.md'), markdown(header + article));
   const list = [
     ...demos.map(({ id, title, lead }) => ({ page: 'guide/' + id, title, about: lead, picture: `live/scenes/${id}.webp`, source: `guide/${id}.md` })),
-    ...pages.map(({ page, file, head }) => ({ page, title: head.title, about: head.description ?? '', picture: covers.has(page) ? `library/covers/${basename(page)}.webp` : '', source: file })),
+    ...pages.map(({ page, file, head }) => ({ page, title: head.title, about: head.description ?? '', picture: covers.has(page) ? `library/covers/${basename(page)}.webp` : '', source: head.source })),
   ];
   save(join(root, 'public/pages.json'), JSON.stringify(list, null, 1) + '\n');
   return list;

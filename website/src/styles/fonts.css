@@ -1,4 +1,4 @@
-/* Bitter and Golos Text are under the SIL Open Font License 1.1. */
+/* Bitter, Golos Text and Caveat are under the SIL Open Font License 1.1. */
 @font-face {
   font-family: 'Bitter';
   font-style: normal;
@@ -14,6 +14,14 @@
   font-display: swap;
   src: url('../assets/fonts/golos-text.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Handwriting, for one line in a letter. */
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/caveat.woff2') format('woff2');
 }
 /* The letters of other languages, for the translated release notes. A browser loads these files only when a page needs them. */
 @font-face {

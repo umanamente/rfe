@@ -7,7 +7,7 @@ import { docsSchema } from '@astrojs/starlight/schema';
 export const collections = {
   library: defineCollection({
     loader: glob({ base: './src/generated/library', pattern: '**/*.md' }),
-    schema: z.object({ source: z.string(), route: z.string(), title: z.string(), description: z.string().optional() }),
+    schema: z.object({ source: z.string(), edit: z.string().optional(), route: z.string(), title: z.string(), description: z.string().optional() }),
   }),
   releases: defineCollection({ loader: glob({ base: './src/generated/releases', pattern: '**/*.md', generateId: ({ entry }) => entry.slice(0, -3) }) }),
   docs: defineCollection({

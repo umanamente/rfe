@@ -22,7 +22,7 @@ Follow the [repository setup](../README.md#build-a-local-preview), then run `npm
 | Path | Contents |
 |---|---|
 | `../content/guide/` | The guide, one file for each article. `index.json` holds the order, the titles and the number of devices |
-| `../content/decisions/` | The interactive panels of the decisions, one file for each article |
+| `../content/decisions/` | The interactive panels of the decisions, one HTML file for each article, and the articles that only the site has, as Markdown |
 | `../content/pages/` | Texts of the front page |
 | `../tools/import/` | Synchronization with the mod, Markdown routes and pictures for the web |
 | `tools/` | Import, numbers, live scenes and checks |
@@ -50,6 +50,21 @@ The articles stay plain Markdown in the mod, and GitHub shows them with ordinary
 | `<!-- decision-widget: widget-1 -->` | The panel appears here. GitHub shows nothing |
 
 `content/decisions/<article>.html` has the same mark above the HTML of each panel. Pictures there are named `media/<file>`, and `content/manifests/decisions/media.json` tells where each file is. A mark without a panel only names the figure. A panel without its mark stops the build.
+
+## Letters and terms in the decisions
+
+A quote in an article begins with a line in bold. GitHub shows it as an ordinary quote, and `tools/asides.mjs` gives it another form on the site:
+
+| Quote in the Markdown | On the site |
+|---|---|
+| `> **From the maintainer**` | A letter on a sheet of paper. A last line `*…*` is in handwriting, and `— Name` becomes the signature |
+| `> **Refactoring**` | A programming term with its meaning, in the margin beside the paragraph above it |
+
+`src/components/Disclosure.astro` is the line above the banner of the front page. It leads to the article `ai-plus-i`.
+
+## Articles that only the site has
+
+Almost all articles come from the mod. An article about something else, such as `ai-plus-i`, is a Markdown file in `content/decisions/`. The fields at its top give the `section` of the list where it stands last, the `date` and the `decision` for the line below its title. Its links are written as if the file stood in `Docs/maintainers/ADR` of the mod. If the mod has an article of the same name, the build stops.
 
 ## Rows of pictures
 

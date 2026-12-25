@@ -15,7 +15,7 @@ const slug = (name: string) => name.toLowerCase().replace(/[^a-z]+/g, '-');
         <div class="tiles">
           {g.records.map(r => (
             <a href={`${base}/${r.route}/`}>
-              <div class="cover">{r.cover && <img src={`${base}/library/covers/${r.route.split('/').at(-1)}.webp`} alt="" loading="lazy" />}</div>
+              <div class="cover">{r.cover && <img src={`${base}/library/covers/${r.route.split('/').at(-1)}.webp`} alt="" loading="lazy" />}{!r.cover && <i aria-hidden="true">{r.title}</i>}</div>
               <b>{r.title}</b>{r.decision && <span>{r.decision}</span>}
             </a>
           ))}

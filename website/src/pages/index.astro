@@ -2,6 +2,7 @@
 import home from '../../../content/pages/home.json';
 import build from '../generated/build.json';
 import Case from '../components/Case.astro';
+import Disclosure from '../components/Disclosure.astro';
 import Download from '../components/Download.astro';
 import Buildings from '../components/Buildings.astro';
 import Steam from '../components/Steam.astro';
@@ -13,6 +14,7 @@ const count = (text: string) => text.replace(/\{(\w+)\}/g, (_, name) => String((
 <Site title="RimFactory Evolved" description={home.lead} page="factory">
   <meta slot="head" name="google-site-verification" content="RfB4_61Xqoo49-tcEZG98DhC7voLynxVhDBFOUtEaDE" />
   <main id="main" data-pagefind-body>
+    <Disclosure />
     <div class="banner"><div role="img" aria-label="RimFactory Evolved"></div></div>
     <section class="head"><div><h1>{home.title}</h1><p class="lead">{home.lead}</p><div class="install"><Steam place="home" /><span>Free mod for RimWorld {build.game}{releases.length > 0 && <> · <a href={`${base}/releases/`}>What’s new</a></>} · <a href={`${base}/trailer/`}>Trailer</a></span></div><Download /></div></section>
     <section class="live" aria-label="Live scene">
