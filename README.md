@@ -44,6 +44,14 @@ node tools/import/sync.mjs HEAD
 
 The argument refers to the **mod checkout**. An explicit commit ID also works. Omitting the argument refreshes the pinned version. See the [authoring guide](docs/README.md) and [website checks](website/README.md).
 
+### Prepare the next version of the mod
+
+The live scenes compile the code of the mod with stand-ins for the game in `website/game/Shim`. New code can need new stand-ins, and a new function can need a new text in `content/guide`. Such changes would break the site while it still shows the present version, so they wait in the branch `next`.
+
+1. The repository of the mod builds this site after every change of its branch `develop`, together with `next`. The summary of its release pull request shows the result in the row "Website".
+2. If the build fails, start `next` from `main`, or merge `main` into it, and repair the site there. Check it with the mod's `develop`, from the promo root: `node tools/publishing/release.mjs set v1.2.0 <commit>` and `npm run all` in `website`. Do not commit the change of `config/site.json`.
+3. When the version is released, the hourly workflow merges `next` into `main` and publishes the site.
+
 ## History and credits
 
 See [credits](CREDITS.md) and [license notices](LICENSE).

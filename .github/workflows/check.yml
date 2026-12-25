@@ -1,13 +1,16 @@
 name: Check the site
 
 # Builds the whole site and tests it in Chrome. Nothing is published here.
+# The repository of the mod calls this workflow too, with the newest commit of its branch develop. A version that the site cannot follow
+# is found there before the release.
 on:
   pull_request:
   workflow_dispatch:
   workflow_call:
     inputs:
-      tag: { type: string, default: '' }
+      tag: { type: string, default: '' } # A version of the mod that the site does not have yet. The branch "next" is added for it.
       revision: { type: string, default: '' }
+      draft: { type: boolean, default: false } # This version has no release yet. Its notes are taken from the same commit of the mod.
       pages: { type: boolean, default: false }
       notes: { type: boolean, default: false } # Takes the release notes from the artifact with this name.
 
@@ -21,7 +24,12 @@ jobs:
     steps:
       # Articles name pictures by commit, so the build needs the history of this repository.
       - uses: actions/checkout@v7
-        with: { path: promo, fetch-depth: 0, persist-credentials: false }
+        with: { repository: umanamente/rfe, path: promo, fetch-depth: 0, persist-credentials: false }
+
+      - if: inputs.tag
+        name: Add the changes for the next version
+        working-directory: promo
+        run: sh tools/publishing/next.sh
 
       - if: inputs.notes
         run: rm -rf promo/content/releases
@@ -45,6 +53,17 @@ jobs:
           ref: ${{ steps.mod.outputs.revision }}
           path: RimFactoryEvolved
           persist-credentials: false
+
+      - if: inputs.draft
+        name: Take the release notes of this version
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          cd RimFactoryEvolved
+          git fetch -q --depth 1 origin 'refs/tags/*:refs/tags/*'
+          git rev-parse -q --verify "refs/tags/$TAG" > /dev/null || git tag "$TAG"
+          git update-ref refs/remotes/origin/develop HEAD
+          node ../promo/tools/publishing/notes.mjs .
 
       - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm, cache-dependency-path: promo/website/package-lock.json }

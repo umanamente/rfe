@@ -62,7 +62,9 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
-        with: { ref: main }
+        with: { ref: main, fetch-depth: 0 }
+      - if: needs.find.outputs.tag
+        run: sh tools/publishing/next.sh
       - if: needs.find.outputs.notes
         run: rm -rf content/releases
       - if: needs.find.outputs.notes
