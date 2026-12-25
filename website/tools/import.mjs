@@ -4,11 +4,13 @@ import { basename, dirname, join } from 'node:path';
 import sharp from 'sharp';
 import { isLibrary, links, parse, route, unlink } from '../../tools/import/documentation/markdown.mjs';
 import { libraryMedia } from '../../tools/import/documentation/media.mjs';
+import { directory } from './directory.mjs';
 import { gameTextures } from './game-code.mjs';
 import * as guide from './guide.mjs';
 import { checkout, config, posix, root, save, walk } from './lib.mjs';
 import { numbers } from './numbers.mjs';
 import { decisionPanels, figures } from './panels.mjs';
+import { releases } from './releases.mjs';
 
 const { revision, path: mod } = checkout();
 const content = join(root, 'src/content/docs'), generated = join(root, 'src/generated');
@@ -17,7 +19,8 @@ for (const folder of [join(content, 'help'), join(content, 'devices'), generated
 
 // The guide.
 const articles = guide.articles(), read = numbers(mod);
-save(join(generated, 'guide.json'), JSON.stringify(articles.map(({ id, title, html }) => ({ id, title, ...guide.split(guide.fill(html, read, id), id, config.base) })), null, 1) + '\n');
+const demos = articles.map(({ id, title, html }) => ({ id, title, ...guide.split(guide.fill(html, read, id), id, config.base) }));
+save(join(generated, 'guide.json'), JSON.stringify(demos, null, 1) + '\n');
 
 // Markdown of the mod: help pages, device pages, decisions and the project history.
 const media = libraryMedia({ promo: dirname(root), mod, output: join(root, 'public/library'), cache: join(root, '.cache/media'), repositories: config.mediaRepositories, base: config.base, sharp });
@@ -31,10 +34,10 @@ const described = new Map(), pages = [];
 for (const file of files) {
   const page = route(file);
   if (!page || page === 'devices') continue;
-  const { fields, title, body } = parse(readFileSync(join(mod, file), 'utf8'));
+  const { fields, title, summary, body } = parse(readFileSync(join(mod, file), 'utf8'));
   const linked = links(body, file, files, '@@', media.resolve, config.base);
   const text = open ? linked.replace(/@@\/(blob|tree)/g, (_, kind) => url(kind)) : unlink(unlink(linked, '@@'), config.mod.repository);
-  const intro = /^[A-Z“"][^\n]+$/m.exec(text)?.[0].replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*`]/g, '');
+  const intro = summary ?? /^[A-Z“"][^\n]+$/m.exec(text)?.[0].replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*`]/g, '');
   if (fields.defName) described.set(fields.defName, { ...fields, page, description: intro });
   const shown = page.startsWith('decisions/') ? panels.insert(text, page, body, media.resolve) : text;
   pages.push({ page, file, text, shown, head: { title, description: intro, source: file, ...(isLibrary(page) && { route: page }), ...(fields.defName && { device: fields.defName }) } });
@@ -74,6 +77,12 @@ const listed = new Set(groups.flatMap(g => g.records.map(r => r.route)));
 const lost = records.filter(r => !listed.has(r.page));
 if (lost.length) throw Error(`Missing in the index of decisions: ${lost.map(r => r.file).join(', ')}`);
 save(join(generated, 'decisions.json'), JSON.stringify(groups, null, 1) + '\n');
+const list = directory(demos, pages, new Set(groups.flatMap(g => g.records.filter(r => r.cover).map(r => r.route))));
+
+// The release notes. Their pages show the same texts as Steam, in every language.
+const notes = releases(join(root, '../content/releases'), { address: `${config.site}${config.base}/`, base: config.base, known: list.flatMap(p => [p.page, p.picture]) });
+for (const { version, texts } of notes) for (const { code, body } of texts) save(join(generated, 'releases', version, code + '.md'), body);
+save(join(generated, 'releases.json'), JSON.stringify(notes.map(({ version, date, texts }) => ({ version, date, texts: texts.map(({ body, ...head }) => head) })), null, 1) + '\n');
 
 // Names of materials and projects, for readable cost tables.
 const names = {};

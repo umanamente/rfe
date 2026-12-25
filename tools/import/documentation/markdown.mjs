@@ -32,7 +32,9 @@ export function parse(text) {
   }
   const title = /^# +(.+)$/m.exec(text);
   if (!title) throw Error('A page needs a level 1 heading.');
-  return { fields, title: title[1], body: (text.slice(0, title.index) + text.slice(title.index + title[0].length)).trim() + '\n' };
+  const body = text.slice(0, title.index) + text.slice(title.index + title[0].length);
+  const summary = /^<!-- summary: (.+) -->\n/m.exec(body); // readers do not see it, but search engines and the list of pages do
+  return { fields, title: title[1], summary: summary?.[1] ?? null, body: body.replace(summary?.[0] ?? '', '').trim() + '\n' };
 }
 
 /** Rewrites links to Markdown files. Pages outside the site lead to the same revision on GitHub. */

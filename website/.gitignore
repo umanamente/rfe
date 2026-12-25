@@ -8,6 +8,8 @@ src/generated/
 public/devices/
 public/library/
 public/live/
+public/guide/
+public/pages.json
 game/bin/
 game/obj/
 game/Generated/

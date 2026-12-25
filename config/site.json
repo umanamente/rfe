@@ -42,6 +42,7 @@
     "help/installation/",
     "help/troubleshooting/",
     "help/compatibility/",
-    "help/research/"
+    "help/research/",
+    "releases/"
   ]
 }

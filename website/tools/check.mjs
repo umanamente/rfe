@@ -1,6 +1,7 @@
 /** Checks the built site in Chrome: links, live scenes, pictures, search, both schemes and the phone layout. */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { choose, place } from '../src/releases/choose.mjs';
 import { launch, serve, software } from './browser.mjs';
 import { config, posix, root, walk } from './lib.mjs';
 
@@ -9,7 +10,8 @@ mkdirSync(reports, { recursive: true });
 const failures = [];
 const expect = (ok, message) => { if (!ok) failures.push(message); return ok; };
 const data = name => JSON.parse(readFileSync(join(root, 'src/generated', name), 'utf8'));
-const build = data('build.json'), articles = data('guide.json').map(a => a.id), records = data('decisions.json').flatMap(g => g.records);
+const build = data('build.json'), articles = data('guide.json').map(a => a.id), records = data('decisions.json').flatMap(g => g.records), releases = data('releases.json');
+const translated = new Map(releases.flatMap(r => r.texts.map(t => [place(r.version, t.code) + 'index.html', t.code])));
 
 // Every internal link and resource must exist below the base path.
 const files = new Set([...walk(dist)].map(f => posix(dist, f)));
@@ -20,7 +22,7 @@ const ids = file => anchors.get(file) ?? anchors.set(file, new Set([...html(file
 for (const file of files) {
   if (!file.endsWith('.html')) continue;
   const text = html(file);
-  expect(text.includes('<html lang="' + config.locales.root.lang + '"'), file + ': incorrect document language');
+  expect(text.includes(`<html lang="${translated.get(file) ?? config.locales.root.lang}"`), file + ': incorrect document language');
   expect(config.indexed !== /name="robots" content="noindex/.test(text), file + ': the robots tag does not match config/site.json');
   // The button "Source Code" is the only link to the mod while it is private.
   const plain = text.replace(/<a class="source[^>]*>/g, '');
@@ -161,9 +163,27 @@ try {
   expect(await page.locator('device-catalog li:visible').count() === build.devices, 'The catalog is incomplete');
   await page.screenshot({ path: join(reports, 'catalog.png') });
 
+  // Release notes: Steam links to one address, which leads every reader to a language and a version.
+  for (const { version, texts } of releases) {
+    const codes = texts.map(t => t.code), visit = async (locale, hash) => {
+      const context = await browser.newContext({ locale }), page = await context.newPage();
+      await page.goto(`${origin}releases/${hash}`);
+      await page.waitForTimeout(500);
+      return { page, context, path: page.url().slice(origin.length) };
+    };
+    for (const locale of version === releases[0].version ? ['en-US', 'de-AT', 'zh-TW', 'pt-BR'] : ['en-US']) {
+      const { context, path } = await visit(locale, '#' + version), code = choose([locale], codes);
+      expect(path === (version === releases[0].version && code === 'en' ? `releases/#${version}` : place(version, code)), `Release notes ${version} in ${locale} open ${path}`);
+      await context.close();
+    }
+    const { page: later, context } = await visit('de-DE', '#99.0.0');
+    expect(await later.locator('.coming').isVisible(), 'A version that is not on the site yet has no explanation');
+    await context.close();
+  }
+
   // Phone layout.
   const phone = await open({ viewport: { width: 375, height: 800 }, reducedMotion: 'reduce' });
-  for (const path of ['', 'guide/', 'guide/belts/', 'decisions/', 'history/', 'credits/', 'help/', 'help/troubleshooting/', 'devices/', 'devices/logistics/conveyors/prf-conveyor-simple-i/']) {
+  for (const path of ['', 'guide/', 'guide/belts/', 'decisions/', 'history/', 'credits/', 'help/', 'help/troubleshooting/', 'devices/', 'devices/logistics/conveyors/prf-conveyor-simple-i/', 'releases/', ...[...translated.keys()].map(f => f.replace('index.html', ''))]) {
     await phone.goto(origin + path);
     const extra = await wide(phone);
     expect(extra <= 0, `${path || 'home'}: ${extra}px too wide for a phone`);

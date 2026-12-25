@@ -2,6 +2,7 @@
 import '../styles/fonts.css';
 import '../styles/page.css';
 import config from '../../../config/site.json';
+import releases from '../generated/releases.json';
 import { defaultLanguage } from '../i18n/ui';
 import SiteLinks from '../components/SiteLinks.astro';
 import Invite from '../components/Invite.astro';
@@ -9,12 +10,13 @@ import Steam from '../components/Steam.astro';
 import SourceCode from '../components/SourceCode.astro';
 import Search from '../components/Search.astro';
 
-interface Props { title: string; description?: string; page?: string; section?: string }
-const { title, description, page, section } = Astro.props;
+interface Props { title: string; description?: string; page?: string; section?: string; /** The language of the text, when only the frame of the page is English. */ lang?: string }
+const { title, description, page, section, lang = defaultLanguage } = Astro.props;
+const frame = lang === defaultLanguage ? undefined : defaultLanguage;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <!doctype html>
-<html lang={defaultLanguage} data-base={base}>
+<html lang={lang} data-base={base}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -23,11 +25,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     {description && <meta name="description" content={description} />}
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <link rel="icon" type="image/svg+xml" href={base + '/favicon.svg'} />
+    <slot name="head" />
   </head>
   <body data-scheme="light" data-page={page}>
     <script is:inline set:html={'{let s;try{s=localStorage.getItem("starlight-theme")}catch{}if(s!=="light"&&s!=="dark")s=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.body.dataset.scheme=s}'} />
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="site">
+    <a class="skip" href="#main" lang={frame}>Skip to content</a>
+    <header class="site" lang={frame}>
       <a class="logo" href={base + '/'}>RimFactory <b>Evolved</b></a>
       <nav aria-label="Site"><SiteLinks {section} /></nav>
       {page !== 'factory' && <Steam place="header" />}
@@ -36,8 +39,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <div class="look" role="group" aria-label="Color scheme"><button data-scheme="light"><i></i>Light</button><button data-scheme="dark"><i></i>Dark</button></div>
     </header>
     <slot />
-    <Invite />
-    <footer><span>RimFactory Evolved</span><a href={base + '/credits/'}>Credits</a><span>A mod for RimWorld {config.mod.game}. Not affiliated with Ludeon Studios.</span></footer>
+    <div lang={frame}><Invite /></div>
+    <footer lang={frame}><span>RimFactory Evolved</span>{releases.length > 0 && <a href={base + '/releases/'}>Release notes</a>}<a href={base + '/credits/'}>Credits</a><span>A mod for RimWorld {config.mod.game}. Not affiliated with Ludeon Studios.</span></footer>
     <script>
       // A scheme is only a set of color values in the style sheet. Help and device pages keep their choice under the same key.
       const buttons = [...document.querySelectorAll<HTMLElement>('.look button')];

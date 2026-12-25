@@ -9,6 +9,7 @@ export const collections = {
     loader: glob({ base: './src/generated/library', pattern: '**/*.md' }),
     schema: z.object({ source: z.string(), route: z.string(), title: z.string(), description: z.string().optional() }),
   }),
+  releases: defineCollection({ loader: glob({ base: './src/generated/releases', pattern: '**/*.md', generateId: ({ entry }) => entry.slice(0, -3) }) }),
   docs: defineCollection({
     loader: docsLoader(),
     schema: docsSchema({ extend: z.object({ source: z.string().optional(), device: z.string().optional() }) }),

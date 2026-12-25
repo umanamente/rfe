@@ -1,0 +1,8 @@
+---
+import Release from '../../../components/Release.astro';
+import releases from '../../../generated/releases.json';
+
+export const getStaticPaths = () => releases.flatMap(({ version, texts }) => texts.map(({ code }) => (
+  { params: { version, language: code === 'en' ? undefined : code.toLowerCase() }, props: { version, code } })));
+---
+<Release {...Astro.props} />

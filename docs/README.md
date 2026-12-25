@@ -11,7 +11,7 @@ Write documentation about code, gameplay or an architectural choice in the mod. 
 1. Run `node tools/import/sync.mjs <mod-commit>` from the promo root. The script exports a Git snapshot of that commit. It supplies the articles, numbers, device definitions, textures, shaders and machine code. Uncommitted changes never reach the site. For a preview of a working copy set `MOD_SOURCE` to its folder.
 2. Review the changed revision in `config/site.json`. Run `npm run all` inside `website/` for a complete import, test, build and browser check.
 
-Texts under `Docs/Gamers/` become the help and device pages. `Docs/maintainers/ADR/` becomes `decisions/`, and `History/README.md` becomes `history/`. The other maintainer pages stay in the mod's repository. A new decision needs a row in the index in `ADR/README.md`, otherwise the import stops. Its first picture becomes the cover.
+Texts under `Docs/Gamers/` become the help and device pages. `Docs/maintainers/ADR/` becomes `decisions/`, and `History/README.md` becomes `history/`. The other maintainer pages stay in the mod's repository. A new decision needs a row in the index in `ADR/README.md`, otherwise the import stops. Its first picture becomes the cover, and the line `<!-- summary: … -->` below its title becomes the description of the page.
 
 ## Add an illustration
 
@@ -25,6 +25,6 @@ Texts under `Docs/Gamers/` become the help and device pages. `Docs/maintainers/A
 
 ## Languages
 
-The root locale in [site.json](../config/site.json) is English. The website currently serves one set of routes. Its interface strings live in [content/localization/en.json](../content/localization/en.json). The mod’s in-game translation catalogs are independent.
+The root locale in [site.json](../config/site.json) is English. The website currently serves one set of routes. Only the [release notes](PUBLISHING.md#release-notes) have translated pages. Its interface strings live in [content/localization/en.json](../content/localization/en.json). The mod’s in-game translation catalogs are independent.
 
 When another language is ready, register its catalog in `website/src/i18n/ui.ts`, add its locale to the site configuration and supply localized routes and navigation. Localize page copy beside the corresponding source. Keep translated software documentation with the mod. The asset resolver can reuse the same artwork and animations across languages.

@@ -1,0 +1,29 @@
+---
+/** Steam and other places link to /releases/#1.2.0. This page opens that version, or the newest one, in the language of the reader. */
+import config from '../../../../config/site.json';
+import Release from '../../components/Release.astro';
+import releases from '../../generated/releases.json';
+import Site from '../../layouts/Site.astro';
+
+const languages = Object.fromEntries(releases.map(r => [r.version, r.texts.map(t => t.code)]));
+---
+{releases.length ? <Release version={releases[0].version} code="en" start><script is:inline type="application/json" id="releases" set:html={JSON.stringify(languages)} /></Release> : (
+  <Site title="Release notes"><main id="main">
+    <section class="head"><div><h1>Release notes</h1><p class="lead">The notes for the next version will appear here in every language of Steam. Until then, you can <a href={`${config.mod.repository}/releases`}>read all versions on GitHub</a>.</p></div></section>
+  </main></Site>
+)}
+<script>
+  import { choose, place } from '../../releases/choose.mjs';
+  const languages: Record<string, string[]> = JSON.parse(document.getElementById('releases')?.textContent ?? '{}');
+  const [newest] = Object.keys(languages), asked = location.hash.slice(1).replace(/^v/, ''), known = Object.hasOwn(languages, asked);
+  if (newest && (known || !/^\d+\.\d+\.\d+$/.test(asked))) {
+    let saved = null;
+    try { saved = localStorage.getItem('release-language'); } catch {}
+    const version = known ? asked : newest, code = choose(saved ? [saved, ...navigator.languages] : navigator.languages, languages[version]);
+    if (version !== newest || code !== 'en') location.replace(`${document.documentElement.dataset.base}/${place(version, code)}`);
+  } else if (newest) {
+    const coming = document.querySelector<HTMLElement>('.coming')!;
+    coming.querySelector('b')!.textContent = asked;
+    coming.hidden = false;
+  }
+</script>

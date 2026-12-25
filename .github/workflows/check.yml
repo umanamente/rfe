@@ -9,6 +9,7 @@ on:
       tag: { type: string, default: '' }
       revision: { type: string, default: '' }
       pages: { type: boolean, default: false }
+      notes: { type: boolean, default: false } # Takes the release notes from the artifact with this name.
 
 permissions:
   contents: read
@@ -21,6 +22,12 @@ jobs:
       # Articles name pictures by commit, so the build needs the history of this repository.
       - uses: actions/checkout@v7
         with: { path: promo, fetch-depth: 0, persist-credentials: false }
+
+      - if: inputs.notes
+        run: rm -rf promo/content/releases
+      - if: inputs.notes
+        uses: actions/download-artifact@v8
+        with: { name: notes, path: promo/content/releases }
 
       - name: Choose the version of the mod
         id: mod

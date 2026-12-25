@@ -36,7 +36,7 @@ Open the [front page](http://localhost:4321/) while the preview is running.
 
 The website reads a committed revision from [config/site.json](config/site.json). The importer extracts its Markdown, device data, textures and shaders. The website renders the articles from those inputs. Only the mod contains the article sources.
 
-The site follows the releases of the mod. A workflow looks for a new one every day. To select another version by hand, run this from the promo root.
+The site follows the releases of the mod. A workflow looks for a new one every hour and also brings new release notes and translations. To select another version by hand, run this from the promo root.
 
 ```sh
 node tools/import/sync.mjs HEAD

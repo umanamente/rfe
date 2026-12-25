@@ -1,9 +1,10 @@
 name: Follow the releases of the mod
 
-# Once a day: a new release of the mod is built and checked, then written to config/site.json and handed to "Publish the site".
+# Every hour: a new release of the mod, or new and corrected texts of its release notes, are built and checked. Then they are written to
+# config/site.json and content/releases/ and handed to "Publish the site".
 on:
   schedule:
-    - cron: '17 5 * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -15,30 +16,39 @@ concurrency:
 
 jobs:
   find:
-    # The daily run starts together with publishing.
+    # The hourly run starts together with publishing.
     if: github.event_name != 'schedule' || vars.PUBLISH_SITE == 'true'
     runs-on: ubuntu-latest
     outputs:
       tag: ${{ steps.find.outputs.tag }}
       revision: ${{ steps.find.outputs.revision }}
+      notes: ${{ steps.notes.outputs.changed }}
     steps:
       - uses: actions/checkout@v7
         with: { ref: main, persist-credentials: false }
-      - uses: actions/checkout@v7
-        with:
-          repository: umanamente/rimfactory-evolved
-          path: mod
-          sparse-checkout: LICENSE
+      # Only the list of files and the texts of the release notes are downloaded.
+      - run: |
+          git clone --quiet --filter=blob:none --sparse --branch develop https://github.com/umanamente/rimfactory-evolved mod
+          git -C mod sparse-checkout set Docs/ReleaseNotes
       - id: find
         run: git -C mod ls-remote --tags origin | node tools/publishing/release.mjs find >> "$GITHUB_OUTPUT"
+      - id: notes
+        run: |
+          node tools/publishing/notes.mjs mod
+          git status --short content/releases
+          [ -z "$(git status --porcelain content/releases)" ] || echo "changed=true" >> "$GITHUB_OUTPUT"
+      - if: steps.notes.outputs.changed
+        uses: actions/upload-artifact@v7
+        with: { name: notes, path: content/releases, retention-days: 1 }
 
   build:
     needs: find
-    if: needs.find.outputs.tag != ''
+    if: needs.find.outputs.tag != '' || needs.find.outputs.notes
     uses: ./.github/workflows/check.yml
     with:
       tag: ${{ needs.find.outputs.tag }}
       revision: ${{ needs.find.outputs.revision }}
+      notes: ${{ needs.find.outputs.notes == 'true' }}
 
   record:
     needs: [find, build]
@@ -53,11 +63,17 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with: { ref: main }
+      - if: needs.find.outputs.notes
+        run: rm -rf content/releases
+      - if: needs.find.outputs.notes
+        uses: actions/download-artifact@v8
+        with: { name: notes, path: content/releases }
       - run: |
-          node tools/publishing/release.mjs set "$TAG" "$REVISION"
+          if [ -n "$TAG" ]; then node tools/publishing/release.mjs set "$TAG" "$REVISION"; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Follow the mod to $TAG" config/site.json
+          git add config/site.json content/releases
+          git commit -m "$([ -n "$TAG" ] && echo "Follow the mod to $TAG" || echo "Update the release notes")"
           git push
       # A push with this token does not start other workflows, so the publishing one is started here.
       - run: gh workflow run publish.yml --ref main
