@@ -15,7 +15,7 @@
  /* More pictures than a row can hold. */
  &.series:not(.cols-2,.cols-3,.cols-4,.cols-5)>div{grid-template-columns:repeat(4,minmax(0,1fr))}
  /* Drawings without a background stand on a dark plate, like in the game. */
- &.cutout>div>a{background:#26383e}
+ &.cutout>div>a{background:var(--mat)}
  &.cutout.series img{max-height:286px;padding:5%}
  &.cutout.single img{max-height:480px}
  @media(max-width:700px){
@@ -46,7 +46,7 @@
 .record .shots:is([data-figure="meal-port"],[data-figure="mincer-run"],[data-figure="mincer-gap"],[data-figure="display-old"],[data-figure="cast-surface"],[data-figure="repair-fleet"],[data-figure="pickup-box"],[data-figure="styles"],[data-figure="port-cycle"]){max-width:480px}
 .record .shots:is([data-figure="rotor-studies"],[data-figure="fly-report"],[data-figure="audit-mini"]){max-width:410px}
 
-.record .shots:is([data-figure="mincer-work"],[data-figure="processor-parts"],[data-figure="buried-start"])>div>a{background:#26383e}
+.record .shots:is([data-figure="mincer-work"],[data-figure="processor-parts"],[data-figure="buried-start"])>div>a{background:var(--mat)}
 .record .shots[data-figure="buried-start"] img{padding:12%}
 
 /* Free space around drawings of different kinds. */
@@ -58,13 +58,13 @@
 .record .shots[data-figure="arm-A"] img{padding:0}
 .record .shots.moving-drone-stations.cutout>div>a:last-child{background:#557476}
 .record .shots[data-figure="vat-first-ready"]>div>a{background:#425c66}
-.record .shots[data-figure="audit-mini"]{>div>a{background:#26383e}img{width:auto;max-width:100%;max-height:320px;padding:18px}}
+.record .shots[data-figure="audit-mini"]{>div>a{background:var(--mat)}img{width:auto;max-width:100%;max-height:320px;padding:18px}}
 .record .shots[data-figure="cross-grinder"]>div{align-items:center;background:#183438}
 
 /* The machine beside a list of its editions. */
 .record .shots[data-figure="edition-machine"]{
  >div{grid-template-columns:27% 1fr}
- >div>a:first-child{background:#26383e}
+ >div>a:first-child{background:var(--mat)}
  >div>a:first-child img{padding:9%}
 }
 /* Five sculptures: three above, two below. */

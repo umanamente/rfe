@@ -2,10 +2,10 @@
 :root {
   --sl-content-width: 52rem;
   --sl-font: 'Golos Text', sans-serif;
-  --steam-key: #ff7d45;
-  --sl-color-accent-low: #3b2a20; --sl-color-accent: #c2410c; --sl-color-accent-high: #ffb494;
-  --sl-color-white: #ffffff; --sl-color-gray-1: #e9eee9; --sl-color-gray-2: #cdd5d2; --sl-color-gray-3: #a3afad; --sl-color-gray-4: #6b7573; --sl-color-gray-5: #3b4f56; --sl-color-gray-6: #26383e;
-  --sl-color-black: #1d2c31; --sl-color-bg-nav: #1d2c31; --sl-color-bg-sidebar: #1d2c31;
+  --steam-key: #d97757;
+  --sl-color-accent-low: #46302a; --sl-color-accent: #b5532f; --sl-color-accent-high: #f0b29a;
+  --sl-color-white: #ffffff; --sl-color-gray-1: #f3f1ea; --sl-color-gray-2: #d6d3ca; --sl-color-gray-3: #b0ada3; --sl-color-gray-4: #77746c; --sl-color-gray-5: #45443f; --sl-color-gray-6: #30302e;
+  --sl-color-black: #262624; --sl-color-bg-nav: #262624; --sl-color-bg-sidebar: #262624;
 }
 :root[data-theme='light'] {
   --steam-key: #d98a14;

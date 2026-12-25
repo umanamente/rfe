@@ -1,6 +1,6 @@
 /* The letter and the notes on programming terms in the articles about decisions. tools/asides.mjs makes them from quotes. */
 body[data-scheme=light]{--sheet:#fffaf0;--fold:#e6cf98}
-body[data-scheme=dark]{--sheet:#2b3e45;--fold:#4d646c}
+body[data-scheme=dark]{--sheet:#34332f;--fold:#55534c}
 
 /* A sheet of paper with a folded corner */
 .letter{--row:32px;position:relative;max-width:900px;margin:0 auto 34px;padding:var(--row) clamp(20px,6vw,72px) calc(var(--row)*1.25);background:linear-gradient(225deg,#0000 24px,var(--sheet) 25px);filter:drop-shadow(0 2px 1px #0002) drop-shadow(0 10px 16px #0002)}
