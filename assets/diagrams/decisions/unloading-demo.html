@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unloading an archival storage unit</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#183438;color:#f5f2e9;font:15px/1.4 "Segoe UI",Arial,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+.demo{padding:10px}
+.stage{position:relative}
+canvas{display:block;width:100%;height:auto;border-radius:4px;background:#2a251d}
+
+/* The question above the model. */
+.lead{margin-bottom:10px;padding:13px 18px 14px;border-left:5px solid #ffd04e;border-radius:4px;background:linear-gradient(100deg,#27505a,#1d3d42)}
+.lead h1{margin:0 0 5px;font:400 27px/1.15 Georgia,"Times New Roman",serif;color:#fff;letter-spacing:-.01em;text-wrap:balance}
+.lead h1 em{font-style:normal;font-weight:700;color:#ffd04e;white-space:nowrap}
+.lead p{margin:0;max-width:62em;font-size:14.5px;color:#d6e2dd;text-wrap:pretty}
+@media (max-width:699px){.lead h1{font-size:23px}}
+
+/* The card of the game. */
+.card{position:absolute;left:12px;top:12px;width:272px;padding:10px 12px 12px;background:#15191d;border:1px solid #5d6266;box-shadow:0 6px 22px rgba(0,0,0,.5);font:14px/1.3 Arial,"Segoe UI",sans-serif;color:#fff}
+.card h2{margin:0;font:inherit;color:#e6d94f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .status{margin:2px 0 7px;min-height:2.6em}
+.option{position:relative;display:block;width:100%;margin-top:6px;padding:5px 8px 7px;text-align:left;background:#2a2b2e;border:1px solid #4d4f53;border-radius:0;transition:background .12s,border-color .12s}
+.option:hover,.option:focus-visible{background:#3a3c41;border-color:#c8cbd0;outline:none}
+.option:active{background:#1f2023}
+.option b{display:block;font-weight:400}
+.option small{display:block;font-size:12px;color:#bdbdbd}
+.option.chosen{background:#57482c;border:2px solid #b99653;padding:4px 30px 6px 7px}
+.option.chosen:hover{background:#65532f}
+.option.chosen::after{content:"";position:absolute;right:11px;top:7px;width:7px;height:13px;border:solid #36e04a;border-width:0 3px 3px 0;transform:rotate(42deg)}
+.option.red b{color:#ff6b6b}
+.option .area{display:block;margin-top:5px;font-size:12px;color:#bdbdbd}
+.option .line{display:flex;gap:6px;align-items:center;margin-top:2px;font-size:12px;color:#bdbdbd}
+.option i{flex:none;width:11px;height:11px}
+.g{background:#5fd16a}.y{background:#ffd04e}
+.bar{height:18px;background:#000;margin-top:2px}
+.bar i{display:block;height:100%;width:0;background:#b89133}
+.left{margin:4px 0 12px}
+.note{margin:6px 0 10px;color:#d9d9d9}
+.option.plain{text-align:center;padding:7px 8px}
+[hidden]{display:none!important}
+
+/* Where to click. */
+.option.call{animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,208,78,0);border-color:#4d4f53}50%{box-shadow:0 0 0 3px rgba(255,208,78,.55);border-color:#ffd04e}}
+.hint{position:absolute;inset:0;z-index:3;pointer-events:none}
+.hint .say{position:absolute;white-space:nowrap;padding:6px 12px 7px;border-radius:15px;background:#ffd04e;color:#2a2204;font:600 14px/1.2 "Segoe UI",Arial,sans-serif;box-shadow:0 3px 12px rgba(0,0,0,.45)}
+.hint .say::before{content:"";position:absolute;left:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-left:0;border-right-color:#ffd04e}
+.hint.inside .say::before{display:none}
+.hint .mouse{position:absolute;width:26px;height:30px;margin:-3px 0 0 -4px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6));animation:come 2.8s cubic-bezier(.3,.7,.3,1) infinite}
+.hint .ring{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid #ffd04e;border-radius:50%;opacity:0;animation:ring 2.8s ease-out infinite}
+@keyframes come{0%{transform:translate(64px,46px);opacity:0}12%{opacity:1}40%{transform:translate(0,0)}46%{transform:translate(0,0) scale(.86)}54%{transform:translate(0,0) scale(1)}82%{transform:translate(0,0);opacity:1}100%{transform:translate(0,0);opacity:0}}
+@keyframes ring{0%,45%{transform:scale(.2);opacity:0}48%{opacity:.95}78%,100%{transform:scale(1.25);opacity:0}}
+.used .hint{display:none}
+.used .option.call{animation:none}
+@media (prefers-reduced-motion:reduce){.hint .mouse,.hint .ring,.option.call{animation:none}.hint .ring{display:none}.option.call{border-color:#ffd04e}}
+
+/* What the model has done so far. */
+.hud{position:absolute;right:10px;top:10px;display:flex;gap:6px;font-size:12.5px}
+.hud div{padding:4px 9px;border-radius:3px;background:rgba(18,26,28,.86);color:#c9d6d1}
+.hud strong{color:#f5f2e9;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* The settings of the model, which are not part of the game. */
+.bench{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:10px;padding:8px 12px;border-radius:4px;background:#214449;font-size:13.5px;color:#d6e2dd}
+.bench label{white-space:nowrap}
+.amount{display:grid;grid-template-columns:auto minmax(60px,1fr) auto;gap:0 10px;align-items:center;flex:1 1 260px;min-width:0}
+.amount input{width:100%;min-width:0;margin:0;min-height:24px;accent-color:#efba68}
+.amount output{min-width:3.6em;text-align:right;font-weight:600;color:#f5f2e9;font-variant-numeric:tabular-nums}
+.share{grid-column:1/-1;font-size:12px;color:#b9cbc5;font-variant-numeric:tabular-nums}
+.speed{display:flex;gap:6px;align-items:center}
+.bench button{min-height:30px;padding:3px 11px;border:1px solid #58797c;border-radius:3px;background:#183438}
+.bench button:hover,.bench button:focus-visible{border-color:#efba68;outline:none}
+.bench button[aria-pressed=true]{background:#efba68;border-color:#efba68;color:#122b2e;font-weight:600}
+
+@media (max-width:699px){
+ .card{position:static;width:auto;margin-top:10px;box-shadow:none}
+ .card .status{min-height:1.3em}
+ .hud{right:6px;top:6px;font-size:11.5px}
+}
+</style>
+</head>
+<body>
+<div class="demo" id="demo">
+ <header class="lead">
+  <h1>Can you picture <em>10,000 stacks</em>?</h1>
+  <p>Few players ever think about it. Put on the ground, one stack to a cell, they cover a good portion of your map. Here is what that looks like.</p>
+ </header>
+ <div class="stage" id="stage">
+  <canvas id="map" width="750" height="480" role="img" aria-label="A base seen from above with an archival storage unit. The cells that its stacks will take are marked around it."></canvas>
+  <div class="hud" aria-hidden="true"><div><strong id="onGround">0</strong> stacks on the ground</div><div><strong id="clock">0 min</strong> of game time</div></div>
+  <section class="card" id="card" aria-label="Archival storage unit">
+   <h2>Archival storage unit</h2>
+   <p class="status" id="status" aria-live="polite"></p>
+   <div id="choose">
+    <button type="button" class="option chosen" id="wait"><b>Wait until empty</b><small>Takes no new items. Ports can carry the rest away.</small></button>
+    <button type="button" class="option call" id="unload"><b>Unload around it</b><small>Puts items on the ground little by little.</small>
+     <span class="area" id="covers"></span>
+     <span class="line"><i class="g"></i><span id="roofed"></span></span>
+     <span class="line"><i class="y"></i><span id="outdoors"></span></span></button>
+    <button type="button" class="option" id="destroy"><b>Destroy contents</b><small>Asks once more.</small></button>
+    <button type="button" class="option" data-do="cancel"><b>Cancel deconstruction</b><small>Keeps the storage and its contents.</small></button>
+   </div>
+   <div id="ask" hidden>
+    <button type="button" class="option red" id="destroyYes"><b>Destroy everything</b><small>Then deconstruct the storage.</small></button>
+    <button type="button" class="option" id="back"><b>Go back</b><small>Nothing changes.</small></button>
+   </div>
+   <div id="working" hidden>
+    <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+    <p class="left" id="left"></p>
+    <button type="button" class="option" id="stop"><b id="stopName"></b><small id="stopHint"></small></button>
+    <button type="button" class="option" data-do="cancel"><b>Cancel deconstruction</b><small>Keeps the storage and its contents.</small></button>
+   </div>
+   <div id="after" hidden>
+    <p class="note" id="afterNote"></p>
+    <button type="button" class="option plain" id="again"></button>
+   </div>
+  </section>
+  <div class="hint" id="hint" aria-hidden="true">
+   <span class="say" id="say">Click to watch</span>
+   <span class="ring" id="ring"></span>
+   <svg class="mouse" id="mouse" viewBox="0 0 26 30"><path d="M4 3v21l5.4-4.8 3.7 8.3 3.9-1.7-3.6-8.2h7.6z" fill="#fff" stroke="#15191d" stroke-width="1.8" stroke-linejoin="round"/></svg>
+  </div>
+ </div>
+ <div class="bench">
+  <div class="amount"><label for="count">Stacks in the store</label><input id="count" type="range" min="100" max="10000" step="100" value="10000"><output id="countOut" for="count">10,000</output><span class="share" id="share"></span></div>
+  <div class="speed"><span id="speedLabel">Game speed</span>
+   <button type="button" data-speed="60" aria-pressed="false" aria-describedby="speedLabel">1×</button>
+   <button type="button" data-speed="180" aria-pressed="true" aria-describedby="speedLabel">2×</button>
+   <button type="button" data-speed="360" aria-pressed="false" aria-describedby="speedLabel">3×</button></div>
+  <button type="button" id="reset">Start again</button>
+ </div>
+</div>
+<script>
+'use strict'
+// The same rule as ClearingCells in the mod: walk outwards from the building through cells a colonist
+// can walk on, nearest first, and give every stack a cell of its own. Four stacks leave on every tick,
+// and forty are destroyed on every tick. The base and the map are invented.
+const W=250,H=160,CX=163,CY=80,PER_TICK=4,DESTROYED_PER_TICK=40,GAME_LIMIT=12.9
+const SOIL=0,WATER=1,ROCK=2,WALL=3,FLOOR=4,DOOR=5,STOCK=6,GROW=7,TREE=8,THING=9,STORE=10,PAVE=11
+const type=new Uint8Array(W*H),roof=new Uint8Array(W*H),kept=new Uint8Array(W*H)
+const at=(x,y)=>y*W+x
+function hash(x,y){let h=Math.imul(x,374761393)^Math.imul(y,668265263)^0x5bf03635;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296}
+function noise(x,y,s){x/=s;y/=s;const xi=Math.floor(x),yi=Math.floor(y),fx=x-xi,fy=y-yi,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy)
+ const a=hash(xi,yi),b=hash(xi+1,yi),c=hash(xi,yi+1),d=hash(xi+1,yi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+
+function buildMap(){
+ const rocks=[[241,13,19],[12,150,20],[245,151,11],[104,4,10],[131,40,8],[172,161,9]]
+ for(let y=0;y<H;y++){
+  const mid=226+10*Math.sin(y/21)+4*Math.sin(y/7.3)
+  for(let x=0;x<W;x++){
+   let t=SOIL
+   if(Math.abs(x-mid)<2.7+1.5*noise(x,y,11))t=WATER
+   for(const[rx,ry,r]of rocks)if(Math.hypot(x-rx,y-ry)<r+9*(noise(x,y,8)-.5))t=ROCK
+   if(t===SOIL&&((noise(x+90,y,13)>.58&&hash(x,y)<.3)||hash(y,x)<.022))t=TREE
+   type[at(x,y)]=t
+  }
+ }
+ const X=CX-125
+ for(let y=60;y<=104;y++)for(let x=88+X;x<=166+X;x++)type[at(x,y)]=PAVE
+ const room=(x0,y0,x1,y1,doors)=>{
+  for(let y=y0;y<=y1;y++)for(let x=x0+X;x<=x1+X;x++){
+   const edge=x===x0+X||x===x1+X||y===y0||y===y1
+   type[at(x,y)]=edge?WALL:FLOOR;roof[at(x,y)]=1
+  }
+  for(const[x,y]of doors)type[at(x+X,y)]=DOOR
+ }
+ room(112,70,138,90,[[125,90],[138,80],[112,80],[125,70]])
+ room(144,64,164,82,[[144,76],[154,82]])
+ room(94,62,108,72,[[101,72]])
+ room(92,86,108,98,[[108,92],[100,86]])
+ // Machines, benches and beds. A stack on the cell in front of a bench would be in the way, so it stays free.
+ const thing=(x0,y0,w,h,front)=>{
+  for(let y=y0;y<y0+h;y++)for(let x=x0+X;x<x0+X+w;x++)type[at(x,y)]=THING
+  if(front)kept[at(x0+X+(w>>1),y0+h)]=1
+ }
+ for(const x of[147,152,157])thing(x,66,3,1,true)
+ for(const x of[147,153,159])thing(x,78,3,1,false)
+ for(const x of[96,99,102,105])thing(x,64,1,2,false)
+ thing(94,88,3,1,true);thing(99,88,1,1,true);thing(95,94,2,2,false)
+ for(const[x,y]of[[119,80],[131,80],[125,74],[125,86]])thing(x,y,1,1,false)
+ for(let y=CY-1;y<=CY+1;y++)for(let x=CX-1;x<=CX+1;x++)type[at(x,y)]=STORE
+ for(let y=88;y<=100;y++)for(let x=146+X;x<=162+X;x++)type[at(x,y)]=STOCK
+ for(let y=106;y<=124;y++)for(let x=92+X;x<=114+X;x++)if(type[at(x,y)]!==WATER&&type[at(x,y)]!==ROCK)type[at(x,y)]=GROW
+}
+const walkable=i=>{const t=type[i];return t!==ROCK&&t!==WALL&&t!==THING&&t!==STORE}
+const allows=i=>{const t=type[i];return(t===SOIL||t===FLOOR||t===PAVE)&&!kept[i]}
+
+// A small binary heap keyed by the squared distance to the middle of the building.
+function search(limit){
+ const seen=new Uint8Array(W*H),keys=[],cells=[]
+ const push=(k,c)=>{let i=keys.length;keys.push(k);cells.push(c)
+  while(i>0){const p=(i-1)>>1;if(keys[p]<=k)break;keys[i]=keys[p];cells[i]=cells[p];i=p}keys[i]=k;cells[i]=c}
+ const pop=()=>{const top=cells[0],k=keys.pop(),c=cells.pop(),n=keys.length
+  if(n){let i=0;for(;;){let j=2*i+1;if(j>=n)break;if(j+1<n&&keys[j+1]<keys[j])j++;if(keys[j]>=k)break;keys[i]=keys[j];cells[i]=cells[j];i=j}keys[i]=k;cells[i]=c}
+  return top}
+ const visit=c=>{const x=c%W,y=(c-x)/W
+  for(const[dx,dy]of[[0,1],[1,0],[0,-1],[-1,0]]){const nx=x+dx,ny=y+dy
+   if(nx<0||ny<0||nx>=W||ny>=H)continue
+   const n=at(nx,ny);if(seen[n])continue;seen[n]=1
+   if(walkable(n))push((nx-CX)*(nx-CX)+(ny-CY)*(ny-CY),n)}}
+ const source=[];for(let y=CY-1;y<=CY+1;y++)for(let x=CX-1;x<=CX+1;x++)source.push(at(x,y))
+ for(const c of source)seen[c]=1
+ for(const c of source)visit(c)
+ const found=[],reach=[],dry=[]
+ while(keys.length&&found.length<limit){
+  const far=keys[0],c=pop()
+  if(allows(c)){found.push(c);reach.push(Math.max(far,reach.length?reach[reach.length-1]:0));dry.push((dry.length?dry[dry.length-1]:0)+roof[c])}
+  visit(c)
+ }
+ return{found,reach,dry}
+}
+
+buildMap()
+const plan=search(10000)
+const el=id=>document.getElementById(id)
+const demo=el('demo'),stage=el('stage'),canvas=el('map'),ctx=canvas.getContext('2d'),card=el('card')
+const CELL=3,VW=W*CELL,VH=H*CELL
+let ratio=0,zoom=1
+const ground=document.createElement('canvas'),marks=document.createElement('canvas')
+marks.width=W;marks.height=H
+const mctx=marks.getContext('2d'),pixels=mctx.createImageData(W,H)
+
+function paintGround(){
+ const s=CELL*ratio;ground.width=W*s;ground.height=H*s
+ const g=ground.getContext('2d')
+ const rgb=(r,gr,b,n)=>`rgb(${r+n|0},${gr+n|0},${b+n|0})`
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  const t=type[at(x,y)],n=(hash(x*3+1,y*7+2)-.5)*12,big=noise(x,y,22)
+  let c
+  if(t===WATER)c=rgb(66,104,126,n*.6+10*noise(x,y,5))
+  else if(t===ROCK)c=rgb(64,61,58,n+14*noise(x,y,6))
+  else if(t===WALL)c='#3b3936'
+  else if(t===FLOOR)c=rgb(146,142,134,((x+y)&1)*4+n*.3)
+  else if(t===DOOR)c='#9a744a'
+  else if(t===PAVE)c=rgb(112,112,108,n*.5)
+  else if(t===GROW)c=y&1?'#6f8a3f':'#59642f'
+  else if(t===THING)c='#56767c'
+  else if(t===STORE)c='#31474d'
+  else c=big>.5?rgb(92,96,60,n):rgb(104,87,63,n)
+  g.fillStyle=c;g.fillRect(x*s,y*s,s,s)
+  if(t===TREE){g.fillStyle=hash(x,y*5)>.5?'#2f5a33':'#3b6a36';g.beginPath();g.arc((x+.5)*s,(y+.5)*s,s*.62,0,7);g.fill()}
+ }
+ const zone=(CX+21)*s
+ g.fillStyle='rgba(214,190,96,.22)';g.fillRect(zone,88*s,17*s,13*s)
+ g.strokeStyle='rgba(214,190,96,.8)';g.lineWidth=ratio;g.strokeRect(zone+.5,88*s+.5,17*s-1,13*s-1)
+}
+
+const fmt=n=>n.toLocaleString('en-US')
+// mode: choose, ask, unload, destroy, empty or cancelled
+let total=10000,placed=0,destroyed=0,ticks=0,mode='choose',speed=180,last=0,carry=0,hover=false
+const left=()=>total-placed-destroyed
+const running=()=>mode==='unload'||mode==='destroy'
+
+function mark(i,alpha){const c=plan.found[i],o=c*4,dry=roof[c]
+ pixels.data[o]=dry?95:255;pixels.data[o+1]=dry?209:208;pixels.data[o+2]=dry?106:78;pixels.data[o+3]=alpha}
+function repaintMarks(){
+ pixels.data.fill(0)
+ for(let i=0;i<placed;i++)mark(i,238)
+ const show=mode==='choose'||mode==='unload'
+ if(show)for(let i=placed,end=placed+left();i<end;i++)mark(i,hover||mode==='unload'||placed?112:84)
+ mctx.putImageData(pixels,0,0)
+}
+// Text on the map keeps a readable size when the picture is shown smaller.
+function label(text,x,y,align){
+ const size=12*zoom,high=20*zoom
+ ctx.font=`600 ${size}px "Segoe UI",Arial,sans-serif`;const w=ctx.measureText(text).width+size
+ const from=align==='right'?x-w:align==='center'?x-w/2:x
+ const lx=Math.max(4,Math.min(VW-w-4,from)),ly=Math.max(4,Math.min(VH-high-4,y-high/2))
+ ctx.fillStyle='rgba(18,26,28,.86)';ctx.beginPath();ctx.roundRect(lx,ly,w,high,3);ctx.fill()
+ ctx.fillStyle='#f5f2e9';ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillText(text,lx+size/2,ly+high/2+.5)
+}
+const overlay=()=>getComputedStyle(card).position==='absolute'
+function draw(){
+ ctx.setTransform(ratio,0,0,ratio,0,0)
+ ctx.imageSmoothingEnabled=false
+ ctx.drawImage(ground,0,0,VW,VH)
+ ctx.drawImage(marks,0,0,VW,VH)
+ const cx=(CX+.5)*CELL,cy=(CY+.5)*CELL,signY=cy-16
+ // Where the search of the game ends.
+ ctx.setLineDash([3,4]);ctx.lineWidth=1.5;ctx.strokeStyle='rgba(245,242,233,.9)'
+ ctx.beginPath();ctx.arc(cx,cy,GAME_LIMIT*CELL,0,7);ctx.stroke()
+ // How far the stacks of this store reach.
+ const last=placed+(mode==='choose'||mode==='unload'?left():0)
+ const radius=last?Math.ceil(Math.sqrt(plan.reach[last-1])):0
+ if(radius){ctx.setLineDash([7,6]);ctx.lineWidth=2;ctx.strokeStyle='#ffd04e'
+  ctx.beginPath();ctx.arc(cx,cy,radius*CELL,0,7);ctx.stroke()}
+ ctx.setLineDash([])
+ // The card belongs to this building.
+ if(overlay()&&mode!=='cancelled'){
+  const box=card.getBoundingClientRect(),view=canvas.getBoundingClientRect(),k=VW/view.width
+  const fromX=(box.right-view.left)*k,fromY=(box.top-view.top+22)*k
+  ctx.strokeStyle='rgba(255,208,78,.9)';ctx.lineWidth=1.5
+  ctx.beginPath();ctx.moveTo(fromX,fromY);ctx.lineTo(cx-34,fromY);ctx.lineTo(cx-9,signY);ctx.stroke()
+ }
+ // The store and its sign.
+ ctx.fillStyle='#31474d';ctx.strokeStyle='#bfe3dc';ctx.lineWidth=1.5
+ ctx.fillRect(cx-4.5,cy-4.5,9,9);ctx.strokeRect(cx-5.25,cy-5.25,10.5,10.5)
+ if(mode!=='cancelled'){
+  ctx.fillStyle='#ffd04e';ctx.strokeStyle='#3a3004';ctx.lineWidth=1
+  ctx.beginPath();ctx.arc(cx,signY,8,0,7);ctx.fill();ctx.stroke()
+  ctx.fillStyle='#3a3004'
+  if(mode==='unload'){ctx.beginPath();ctx.moveTo(cx-4,signY-2);ctx.lineTo(cx+4,signY-2);ctx.lineTo(cx,signY+4);ctx.fill();ctx.fillRect(cx-1.2,signY-5,2.4,4)}
+  else if(mode==='empty'){ctx.strokeStyle='#3a3004';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx-4,signY);ctx.lineTo(cx-1,signY+3);ctx.lineTo(cx+4,signY-4);ctx.stroke()}
+  else{ctx.fillRect(cx-3.4,signY-4,2.4,8);ctx.fillRect(cx+1,signY-4,2.4,8)}
+ }
+ if(radius)label(`${radius} cells`,cx+radius*CELL*.72,cy-radius*CELL*.72-12*zoom,'center')
+ label('The game’s own search ends here',cx,cy+GAME_LIMIT*CELL+14*zoom,'center')
+ // Scale.
+ const high=30*zoom
+ ctx.font=`${12*zoom}px "Segoe UI",Arial,sans-serif`
+ const wide=Math.max(91,ctx.measureText('25 cells').width+16),sx=VW-wide-8
+ ctx.fillStyle='rgba(18,26,28,.86)';ctx.beginPath();ctx.roundRect(sx,VH-high-8,wide,high,3);ctx.fill()
+ ctx.fillStyle='#f5f2e9';ctx.fillRect(sx+8,VH-15,75,2);ctx.fillRect(sx+8,VH-19,2,8);ctx.fillRect(sx+81,VH-19,2,8)
+ ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText('25 cells',sx+8,VH-high-8+9*zoom)
+}
+function clock(){const minutes=Math.round(ticks*60/2500);return minutes<60?`${minutes} min`:`${Math.floor(minutes/60)} h ${minutes%60} min`}
+function numbers(){
+ el('onGround').textContent=fmt(placed)
+ el('clock').textContent=clock()
+ if(running()){el('bar').style.width=`${(total-left())*100/total}%`;el('left').textContent=`${fmt(left())} stacks left`}
+}
+// Shows the part of the card that belongs to the mode, as the card of the game does.
+function show(){
+ const n=left()
+ for(const part of['choose','ask','working','after'])el(part).hidden=true
+ if(mode==='choose'){
+  const end=placed+n,dry=plan.dry[end-1]-(placed?plan.dry[placed-1]:0)
+  el('status').textContent=`Deconstruction is on hold. ${fmt(n)} stacks inside.`
+  el('covers').textContent=`Covers about ${Math.ceil(Math.sqrt(plan.reach[end-1]))} cells around`
+  el('roofed').textContent=`${fmt(dry)} under a roof`
+  el('outdoors').textContent=`${fmt(n-dry)} outdoors, may deteriorate`
+  el('choose').hidden=false
+ }else if(mode==='ask'){
+  el('status').textContent=`Destroy ${fmt(n)} stacks? This cannot be undone.`
+  el('ask').hidden=false
+ }else if(running()){
+  const unloading=mode==='unload'
+  el('status').textContent=unloading?'Unloading around it':'Destroying contents'
+  el('stopName').textContent=unloading?'Stop unloading':'Stop destroying'
+  el('stopHint').textContent=unloading?'Items already outside stay there.':'Items that are left stay inside.'
+  el('working').hidden=false
+ }else{
+  el('status').textContent=mode==='empty'?'The storage unit is empty.':'Deconstruction is cancelled.'
+  el('afterNote').textContent=mode==='empty'?'A colonist can take it apart now.':`The storage unit keeps its ${fmt(n)} stacks.`
+  el('again').textContent=mode==='empty'?'Fill it and start again':'Order the deconstruction again'
+  el('after').hidden=false
+ }
+ el('countOut').textContent=fmt(total)
+ el('share').textContent=`${fmt(total)} cells, ${Math.max(1,Math.round(total/625))}% of a standard 250 × 250 map`
+ numbers();repaintMarks();draw();placeHint()
+}
+let quiet=0
+// A second click of a double click must not press the button that takes the place of the first one.
+const ready=()=>performance.now()>quiet
+function go(next){
+ mode=next;quiet=performance.now()+450
+ if(running()){carry=0;last=performance.now();requestAnimationFrame(frame)}
+ show()
+}
+const calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches
+function frame(now){
+ if(!running())return
+ const elapsed=Math.min(.1,(now-last)/1000);last=now
+ carry+=elapsed*speed
+ let steps=calm?1e6:Math.floor(carry);carry-=Math.floor(carry)
+ const before=placed
+ for(;steps>0&&left()>0;steps--){
+  ticks++
+  if(mode==='unload')placed+=Math.min(PER_TICK,left());else destroyed+=Math.min(DESTROYED_PER_TICK,left())
+ }
+ for(let i=before;i<placed;i++)mark(i,238)
+ if(placed>before)mctx.putImageData(pixels,0,0)
+ if(left()<=0){go('empty');return}
+ numbers();draw()
+ requestAnimationFrame(frame)
+}
+function restart(){placed=0;destroyed=0;ticks=0;go('choose')}
+function used(){demo.classList.add('used')}
+
+el('unload').addEventListener('click',()=>{if(!ready())return;used();go('unload')})
+el('wait').addEventListener('click',used)
+el('destroy').addEventListener('click',()=>{if(!ready())return;used();go('ask')})
+el('destroyYes').addEventListener('click',()=>{if(ready())go('destroy')})
+el('back').addEventListener('click',()=>{if(ready())go('choose')})
+el('stop').addEventListener('click',()=>{if(ready())go('choose')})
+for(const b of document.querySelectorAll('[data-do=cancel]'))b.addEventListener('click',()=>{if(!ready())return;used();go('cancelled')})
+el('again').addEventListener('click',()=>{if(!ready())return;if(mode==='empty')restart();else go('choose')})
+el('reset').addEventListener('click',restart)
+for(const[on,off]of[['pointerenter','pointerleave'],['focus','blur']]){
+ el('unload').addEventListener(on,()=>{hover=true;if(mode==='choose'){repaintMarks();draw()}})
+ el('unload').addEventListener(off,()=>{hover=false;if(mode==='choose'){repaintMarks();draw()}})
+}
+el('count').addEventListener('input',()=>{total=Number(el('count').value);restart()})
+for(const b of document.querySelectorAll('[data-speed]'))b.addEventListener('click',()=>{
+ speed=Number(b.dataset.speed)
+ for(const other of document.querySelectorAll('[data-speed]'))other.setAttribute('aria-pressed',String(other===b))
+})
+
+// The pointer and the words beside the button that starts the model.
+function placeHint(){
+ const hint=el('hint'),button=el('unload')
+ if(mode!=='choose'||demo.classList.contains('used')){hint.hidden=true;return}
+ hint.hidden=false
+ const b=button.getBoundingClientRect(),s=stage.getBoundingClientRect(),c=card.getBoundingClientRect(),say=el('say')
+ const inside=!overlay(),tipX=b.left-s.left+b.width*(inside?.42:.8),tipY=b.top-s.top+15
+ for(const part of[el('mouse'),el('ring')]){part.style.left=tipX+'px';part.style.top=tipY+'px'}
+ hint.classList.toggle('inside',inside)
+ if(inside){say.style.left='auto';say.style.right=(s.right-b.right+8)+'px';say.style.top=(b.top-s.top+7)+'px'}
+ else{say.style.right='auto';say.style.left=(c.right-s.left+12)+'px';say.style.top=(b.top-s.top+3)+'px'}
+}
+function resize(){
+ const next=Math.max(1,Math.min(3,Math.round(window.devicePixelRatio||1)))
+ if(next!==ratio){ratio=next;canvas.width=VW*ratio;canvas.height=VH*ratio;paintGround()}
+ zoom=Math.max(1,Math.min(2.2,VW/(canvas.clientWidth||VW)))
+ draw();placeHint()
+}
+window.addEventListener('resize',resize)
+resize();show()
+// The page that shows this model in a frame may fit the frame to it.
+if(window.parent!==window){
+ const tell=()=>window.parent.postMessage({clearingDemoHeight:Math.ceil(document.documentElement.getBoundingClientRect().height)},'*')
+ tell()
+ if('ResizeObserver'in window)new ResizeObserver(tell).observe(document.documentElement)
+}
+</script>
+</body>
+</html>

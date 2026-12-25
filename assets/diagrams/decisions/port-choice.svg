@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The layout of the test. A store with 5 meals stands in a sealed room. Port B is nearer to the colonist in a straight line but is walled in. Port A is farther away and can be reached on foot. The earlier search sent the meal to port B. The new search sends it to port A." viewBox="0 0 880 430" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#f5f2e9"><rect width="880" height="430" rx="6" fill="#183438"/>
+<text x="30" y="46" font-weight="600">Which port brings the meal out</text>
+<rect x="60" y="110" width="230" height="200" fill="none" stroke="#8fa5a3" stroke-width="10"/>
+<rect x="120" y="165" width="110" height="90" rx="4" fill="#47666a"/><text x="175" y="205" text-anchor="middle">Store</text><text x="175" y="228" text-anchor="middle" fill="#c9d6d1" font-size="15">5 meals</text>
+<text x="175" y="96" text-anchor="middle" fill="#c9d6d1" font-size="15">Sealed room</text>
+<rect x="475" y="105" width="90" height="90" fill="none" stroke="#8fa5a3" stroke-width="10"/>
+<rect x="498" y="128" width="44" height="44" rx="4" fill="#efba68"/><text x="520" y="156" text-anchor="middle" fill="#122b2e" font-weight="600">B</text>
+<text x="520" y="88" text-anchor="middle" fill="#c9d6d1" font-size="15">Port B, walled in</text>
+<rect x="328" y="318" width="44" height="44" rx="4" fill="#7fc9bd"/><text x="350" y="346" text-anchor="middle" fill="#122b2e" font-weight="600">A</text>
+<text x="350" y="388" text-anchor="middle" fill="#c9d6d1" font-size="15">Port A, in the open</text>
+<path d="M230 190C330 150 400 150 470 150" fill="none" stroke="#47666a" stroke-width="2" stroke-dasharray="4 6"/>
+<path d="M215 255C250 320 290 338 324 340" fill="none" stroke="#47666a" stroke-width="2" stroke-dasharray="4 6"/>
+<circle cx="700" cy="230" r="17" fill="#f5f2e9"/><text x="700" y="274" text-anchor="middle">Colonist</text><text x="700" y="296" text-anchor="middle" fill="#c9d6d1" font-size="15">20% food</text>
+<path d="M680 221L576 174" stroke="#efba68" stroke-width="4" stroke-linecap="round"/>
+<path d="M570 162l16 22m0 -22l-16 22" stroke="#efba68" stroke-width="4" stroke-linecap="round"/>
+<text x="710" y="160" text-anchor="middle" fill="#efba68" font-size="15">Earlier: the nearest port</text><text x="710" y="180" text-anchor="middle" fill="#efba68" font-size="15">in a straight line</text>
+<path d="M682 242C620 330 480 345 384 340" fill="none" stroke="#7fc9bd" stroke-width="4" stroke-linecap="round"/>
+<path d="M396 331l-12 9l12 9" fill="none" stroke="#7fc9bd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="650" y="372" text-anchor="middle" fill="#7fc9bd" font-size="15">Now: the nearest port the colonist can walk to</text>
+</svg>

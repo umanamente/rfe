@@ -215,6 +215,11 @@
  .art-sizes button[aria-pressed=true]{background:#ffcd82;color:#102b2f;border-color:#ffcd82}
  .art-sizes button:hover,.art-sizes button:focus-visible{border-color:#ffcd82}
  .wagon-demo iframe{display:block;width:100%;height:820px;border:0;border-radius:6px;background:#193638}
+ .clearing-demo{max-width:770px;container-type:inline-size}
+ .clearing-demo iframe{display:block;width:100%;height:calc(64cqw + 190px);border:0;border-radius:6px;background:#183438}
+ @container(max-width:699px){
+  .clearing-demo iframe{height:calc(64cqw + 680px)}
+ }
  @media(max-width:780px){
   .art-pairs{grid-template-columns:1fr}
   .art-pairs section{padding:10px 14px;gap:6px}

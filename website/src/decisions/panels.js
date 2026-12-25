@@ -289,6 +289,13 @@ if(wagonFrame)window.addEventListener('message',event=>{
  const height=event.data?.wagonStudyHeight
  if(Number.isFinite(height)&&height>=300&&height<=1400)wagonFrame.style.height=Math.ceil(height)+'px'
 })
+// The model of a store that unloads reports its height, which depends on the width and on the open card.
+const clearingFrame=document.querySelector('.clearing-demo iframe')
+if(clearingFrame)window.addEventListener('message',event=>{
+ if(event.source!==clearingFrame.contentWindow)return
+ const height=event.data?.clearingDemoHeight
+ if(Number.isFinite(height)&&height>=300&&height<=1600)clearingFrame.style.height=Math.ceil(height)+'px'
+})
 for(const frame of document.querySelectorAll('.compare9')){
  const slider=frame.querySelector('input')
  const surface=frame.querySelector('.views9')

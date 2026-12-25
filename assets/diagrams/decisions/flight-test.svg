@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The test flight. The gravship is loaded with 500 stacks of jade and 200 stacks of silver, launches, lands a quarter turn round on a second map, launches again, is saved and loaded in flight and lands at home. On the earlier code the last landing stopped with an error and 200 of 200 stacks of silver were lost. Now all the cargo arrives. Four ports stay on the ground and sleep until the ship returns." viewBox="0 0 880 400" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#f5f2e9"><rect width="880" height="400" rx="6" fill="#183438"/>
+<text x="30" y="46" font-weight="600">The test flight with 500 stacks of jade and 200 stacks of silver</text>
+<path d="M90 120H790" stroke="#7d9896" stroke-width="3"/>
+<circle cx="90" cy="120" r="11" fill="#183438" stroke="#f5f2e9" stroke-width="3"/>
+<text x="76" y="92" text-anchor="start" font-weight="600">Home map</text>
+<text x="76" y="158" text-anchor="start" fill="#c9d6d1" font-size="15">Launch</text>
+<circle cx="320" cy="120" r="11" fill="#183438" stroke="#f5f2e9" stroke-width="3"/>
+<text x="320" y="92" text-anchor="middle" font-weight="600">Second map</text>
+<text x="320" y="158" text-anchor="middle" fill="#c9d6d1" font-size="15">Landing, a quarter turn round</text>
+<circle cx="560" cy="120" r="11" fill="#183438" stroke="#f5f2e9" stroke-width="3"/>
+<text x="560" y="92" text-anchor="middle" font-weight="600">In flight</text>
+<text x="560" y="158" text-anchor="middle" fill="#c9d6d1" font-size="15">Saved and loaded</text>
+<circle cx="790" cy="120" r="11" fill="#183438" stroke="#f5f2e9" stroke-width="3"/>
+<text x="804" y="92" text-anchor="end" font-weight="600">Home map</text>
+<text x="804" y="158" text-anchor="end" fill="#c9d6d1" font-size="15">Landing</text>
+<path d="M198.0 113l9 7l-9 7" fill="none" stroke="#7d9896" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M433.0 113l9 7l-9 7" fill="none" stroke="#7d9896" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M668.0 113l9 7l-9 7" fill="none" stroke="#7d9896" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="222" fill="#c9d6d1" font-size="15">Cargo after the landing</text>
+<text x="30" y="262">Earlier</text><rect x="200" y="238" width="240" height="36" rx="3" fill="#efba68"/><text x="320.0" y="262" text-anchor="middle" fill="#122b2e" font-size="16">500 jade, 200 silver</text>
+<rect x="580" y="238" width="270" height="36" rx="3" fill="#efba68"/><text x="715.0" y="262" text-anchor="middle" fill="#122b2e" font-size="16">Error, 0 of 200 silver</text>
+<text x="30" y="310">Now</text><rect x="200" y="286" width="240" height="36" rx="3" fill="#7fc9bd"/><text x="320.0" y="310" text-anchor="middle" fill="#122b2e" font-size="16">500 jade, 200 silver</text>
+<rect x="580" y="286" width="270" height="36" rx="3" fill="#7fc9bd"/><text x="715.0" y="310" text-anchor="middle" fill="#122b2e" font-size="16">500 jade, 200 silver</text>
+<path d="M30 340H850" stroke="#47666a" stroke-width="1"/>
+<text x="30" y="372" fill="#c9d6d1" font-size="15">Four ports stay on the home map. They sleep while the stores are away and work again after the return.</text>
+</svg>
