@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One fix in four forms. The commit title: Keep the cargo when a ship lands after loading a save. On GitHub: Gravships keep their storage units and cargo when you save in flight, load the game and land, with a grey note that names the class and the cause. On Steam the same sentence without the note. On the website the same sentence in German." viewBox="0 0 880 544" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#f5f2e9"><rect width="880" height="544" rx="6" fill="#183438"/>
+<text x="30" y="40" font-weight="600">One fix of version 1.1.0 in four places</text>
+<rect x="210" y="70" width="640" height="76" rx="5" fill="#122b2e" stroke="#47666a" stroke-width="1.5"/>
+<text x="30" y="101" font-weight="600" fill="#efba68">Before</text><text x="30" y="123" fill="#c9d6d1" font-size="15">the commit title</text>
+<text x="230" y="114" font-family="Consolas, Menlo, monospace" font-size="15.5">Keep the cargo when a ship lands after loading a save (#12)</text>
+<rect x="210" y="164" width="640" height="162" rx="5" fill="#122b2e" stroke="#47666a" stroke-width="1.5"/>
+<text x="30" y="195" font-weight="600" fill="#7fc9bd">GitHub</text><text x="30" y="217" fill="#c9d6d1" font-size="15">with the grey note</text>
+<text x="230" y="196"><tspan font-weight="700">Gravships</tspan> keep their storage units and cargo when you save in</text>
+<text x="230" y="220">flight, load the game and land.</text>
+<rect x="232" y="243" width="4" height="70" fill="#7d9896"/>
+<text x="248" y="258" fill="#c9d6d1" font-size="15">CompOutputAdjustable turned its output with the ship while</text>
+<text x="248" y="282" fill="#c9d6d1" font-size="15">possibleOutputs was still empty. The landing stopped with an error.</text>
+<text x="248" y="306" fill="#c9d6d1" font-size="15">The list is now filled first. d18f0fd</text>
+<rect x="210" y="344" width="640" height="76" rx="5" fill="#122b2e" stroke="#47666a" stroke-width="1.5"/>
+<text x="30" y="375" font-weight="600" fill="#7fc9bd">Steam</text><text x="30" y="397" fill="#c9d6d1" font-size="15">for players only</text>
+<text x="230" y="376"><tspan font-weight="700">Gravships</tspan> keep their storage units and cargo when you save in</text>
+<text x="230" y="400">flight, load the game and land.</text>
+<rect x="210" y="438" width="640" height="76" rx="5" fill="#122b2e" stroke="#47666a" stroke-width="1.5"/>
+<text x="30" y="469" font-weight="600" fill="#7fc9bd">Website</text><text x="30" y="491" fill="#c9d6d1" font-size="15">in German</text>
+<text x="230" y="470"><tspan font-weight="700">Gravschiffe</tspan> behalten ihre Lager und ihre Fracht, wenn du im Flug</text>
+<text x="230" y="494">speicherst, den Spielstand lädst und landest.</text>
+</svg>

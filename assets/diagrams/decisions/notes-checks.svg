@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The way of a text. The model reads the commits, the guides and the changed files and writes a draft. A second request checks every statement against the files. A program checks commits, names and lengths and sends a wrong text back to the model, at most twice. The accepted text is saved in the folder of the version. From there it goes to GitHub as a whole, to Steam without the notes about the code, and through the translation into 29 languages to the website." viewBox="0 0 880 500" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#f5f2e9"><rect width="880" height="500" rx="6" fill="#183438"/>
+<text x="30" y="40" font-weight="600">From the changed files to the saved text</text>
+<rect x="30" y="110" width="180" height="90" rx="5" fill="#122b2e" stroke="#47666a" stroke-width="1.5"/>
+<text x="120.0" y="142" text-anchor="middle" font-weight="600">The release</text>
+<text x="120.0" y="166" text-anchor="middle" fill="#c9d6d1" font-size="15">commits, guides,</text>
+<text x="120.0" y="186" text-anchor="middle" fill="#c9d6d1" font-size="15">changed files</text>
+<rect x="250" y="110" width="180" height="90" rx="5" fill="#122b2e" stroke="#7fc9bd" stroke-width="1.5"/>
+<text x="340.0" y="142" text-anchor="middle" font-weight="600">The model writes</text>
+<text x="340.0" y="166" text-anchor="middle" fill="#c9d6d1" font-size="15">and may open</text>
+<text x="340.0" y="186" text-anchor="middle" fill="#c9d6d1" font-size="15">any other file</text>
+<rect x="470" y="110" width="180" height="90" rx="5" fill="#122b2e" stroke="#7fc9bd" stroke-width="1.5"/>
+<text x="560.0" y="142" text-anchor="middle" font-weight="600">A second request</text>
+<text x="560.0" y="166" text-anchor="middle" fill="#c9d6d1" font-size="15">checks every</text>
+<text x="560.0" y="186" text-anchor="middle" fill="#c9d6d1" font-size="15">statement</text>
+<rect x="690" y="110" width="180" height="90" rx="5" fill="#122b2e" stroke="#efba68" stroke-width="1.5"/>
+<text x="780.0" y="142" text-anchor="middle" font-weight="600">A program checks</text>
+<text x="780.0" y="166" text-anchor="middle" fill="#c9d6d1" font-size="15">commits, names,</text>
+<text x="780.0" y="186" text-anchor="middle" fill="#c9d6d1" font-size="15">lengths</text>
+<path d="M214 155H244" fill="none" stroke="#7d9896" stroke-width="2.5" stroke-linejoin="round"/><path d="M237 149l9 6l-9 6" fill="none" stroke="#7d9896" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M434 155H464" fill="none" stroke="#7d9896" stroke-width="2.5" stroke-linejoin="round"/><path d="M457 149l9 6l-9 6" fill="none" stroke="#7d9896" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M654 155H684" fill="none" stroke="#7d9896" stroke-width="2.5" stroke-linejoin="round"/><path d="M677 149l9 6l-9 6" fill="none" stroke="#7d9896" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M780 106V82H340V104" fill="none" stroke="#efba68" stroke-width="2.5" stroke-linejoin="round"/><path d="M334 97l6 9l6 -9" fill="none" stroke="#efba68" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="560" y="72" text-anchor="middle" fill="#efba68" font-size="15">A wrong text goes back, at most twice</text>
+<path d="M780 204V249" fill="none" stroke="#7d9896" stroke-width="2.5" stroke-linejoin="round"/><path d="M774 242l6 9l6 -9" fill="none" stroke="#7d9896" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="768" y="236" text-anchor="end" fill="#c9d6d1" font-size="15">accepted</text>
+<rect x="560" y="255" width="310" height="80" rx="5" fill="#122b2e" stroke="#47666a" stroke-width="1.5"/>
+<text x="715.0" y="287" text-anchor="middle" font-weight="600">Saved in the repository</text>
+<text x="715.0" y="311" text-anchor="middle" fill="#c9d6d1" font-size="15">one folder for each version</text>
+<rect x="250" y="255" width="250" height="80" rx="5" fill="#122b2e" stroke="#7fc9bd" stroke-width="1.5"/>
+<text x="375.0" y="287" text-anchor="middle" font-weight="600">Translated</text>
+<text x="375.0" y="311" text-anchor="middle" fill="#c9d6d1" font-size="15">into 29 languages</text>
+<path d="M556 295H508" fill="none" stroke="#7d9896" stroke-width="2.5" stroke-linejoin="round"/><path d="M513 289l-9 6l9 6" fill="none" stroke="#7d9896" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="250" y="390" width="250" height="80" rx="5" fill="#122b2e" stroke="#47666a" stroke-width="1.5"/>
+<text x="375.0" y="422" text-anchor="middle" font-weight="600">Website</text>
+<text x="375.0" y="446" text-anchor="middle" fill="#c9d6d1" font-size="15">30 languages</text>
+<rect x="560" y="390" width="145" height="80" rx="5" fill="#122b2e" stroke="#47666a" stroke-width="1.5"/>
+<text x="632.5" y="422" text-anchor="middle" font-weight="600">GitHub</text>
+<text x="632.5" y="446" text-anchor="middle" fill="#c9d6d1" font-size="15">the whole text</text>
+<rect x="725" y="390" width="145" height="80" rx="5" fill="#122b2e" stroke="#47666a" stroke-width="1.5"/>
+<text x="797.5" y="422" text-anchor="middle" font-weight="600">Steam</text>
+<text x="797.5" y="446" text-anchor="middle" fill="#c9d6d1" font-size="15">for players only</text>
+<path d="M375 339V384" fill="none" stroke="#7d9896" stroke-width="2.5" stroke-linejoin="round"/><path d="M369 377l6 9l6 -9" fill="none" stroke="#7d9896" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M632 339V384" fill="none" stroke="#7d9896" stroke-width="2.5" stroke-linejoin="round"/><path d="M626 377l6 9l6 -9" fill="none" stroke="#7d9896" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M797 339V384" fill="none" stroke="#7d9896" stroke-width="2.5" stroke-linejoin="round"/><path d="M791 377l6 9l6 -9" fill="none" stroke="#7d9896" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
