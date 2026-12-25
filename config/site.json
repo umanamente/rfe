@@ -22,6 +22,7 @@
     "steam": "https://steamcommunity.com/sharedfiles/filedetails/?id=3861838116"
   },
   "indexed": true,
+  "indexNow": "574c9d854d5a41b10db220782b01663f",
   "permanent": [
     "",
     "guide/",
@@ -43,6 +44,7 @@
     "help/troubleshooting/",
     "help/compatibility/",
     "help/research/",
+    "trailer/",
     "releases/"
   ]
 }

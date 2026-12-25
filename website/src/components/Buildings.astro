@@ -15,7 +15,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <div class="group">
       <Heading>{g.name}</Heading>
       <div class="plates">
-        {g.articles.map(a => <a href={`${base}/guide/${a.id}/`} data-open={a.id}><img src={`${base}/live/scenes/${a.id}.webp`} alt="" width="640" height="360" loading="lazy" /><b>{a.title}</b><span>{a.devices} {a.devices === 1 ? 'device' : 'devices'}</span></a>)}
+        {g.articles.map(a => <a href={`${base}/guide/${a.id}/`} data-open={a.id}><img src={`${base}/live/scenes/${a.id}.webp`} alt={`${a.title} at work in a RimWorld colony`} width="640" height="360" loading="lazy" /><b>{a.title}</b><span>{a.devices} {a.devices === 1 ? 'device' : 'devices'}</span></a>)}
       </div>
     </div>
   ))}

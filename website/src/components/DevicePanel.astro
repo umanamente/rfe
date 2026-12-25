@@ -27,7 +27,7 @@ const rows = ([
     <dt>defName</dt><dd>{device.source ? <a href={device.source}><code>{device.defName}</code></a> : <code>{device.defName}</code>}</dd>
   </dl>
   {article && <a class="scene" href={`${base}/guide/${article.id}/`}>
-    <img src={`${base}/live/scenes/${article.id}.webp`} alt="" width="640" height="360" />
+    <img src={`${base}/live/scenes/${article.id}.webp`} alt={`${article.title} at work in a RimWorld colony`} width="640" height="360" />
     <span><b>{device.similar ? t.liveSimilar : t.live}: {article.title}</b><small>{t.liveNote}</small></span>
     <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></i>
   </a>}

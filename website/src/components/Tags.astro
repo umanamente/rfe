@@ -1,0 +1,6 @@
+---
+/** The tags that src/seo.js gives for a page. */
+import { tags } from '../seo.js';
+const list = tags(Astro.props as Parameters<typeof tags>[0]);
+---
+{list.map(({ tag: Tag, attrs, content }) => <Tag {...attrs} set:html={content} />)}

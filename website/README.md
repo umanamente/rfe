@@ -59,6 +59,12 @@ Pictures on lines that follow each other, with a caption below, become one figur
 
 A picture that links to `https://youtu.be/<id>` becomes the player of YouTube. GitHub shows the picture, and a click on it opens YouTube.
 
+## Search engines and link previews
+
+`src/seo.js` makes the title, the description, the preview picture and the structured data of every page. A new page gets them from its own title and description. `content/pages/search.json` holds better words for single pages, with `{game}` for the version of RimWorld. The check fails when a page has no description or picture, or shares its title with another page.
+
+The preview of an article is the picture of its scene or its cover. All other pages use `public/branding/share.jpg`. After publishing, `tools/publishing/indexnow.mjs` tells Bing, Yandex and others about changed pages. `indexNow` in `config/site.json` is the public key for this, and `public/<key>.txt` must have the same name.
+
 ## Links to Steam
 
 `src/components/Steam.astro` draws the button on the front page, in the header and in the band at the end of every page. The address is `mod.steam` in `config/site.json`. The check fails when a page has no such link.

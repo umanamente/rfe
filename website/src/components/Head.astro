@@ -1,0 +1,11 @@
+---
+/** Help and device pages get the same tags as the rest of the site. Starlight adds its own for everything else. */
+import devices from '../generated/catalog.json';
+import { place, scene } from '../seo.js';
+import Tags from './Tags.astro';
+const { head, entry } = Astro.locals.starlightRoute;
+const ours = ({ tag, attrs = {} }: (typeof head)[number]) => tag === 'title' || attrs.rel === 'canonical' || attrs.name === 'description' || /^(og|twitter):/.test(String(attrs.property ?? attrs.name));
+const guide = devices.find(d => d.defName === entry.data.device)?.guide;
+---
+{head.filter(item => !ours(item)).map(({ tag: Tag, attrs, content }) => <Tag {...attrs} set:html={content} />)}
+<Tags page={place(Astro.url.pathname)} title={entry.data.title} description={entry.data.description} image={guide ? scene(guide) : undefined} />

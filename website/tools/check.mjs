@@ -17,6 +17,7 @@ const translated = new Map(releases.flatMap(r => r.texts.map(t => [place(r.versi
 const files = new Set([...walk(dist)].map(f => posix(dist, f)));
 let checked = 0;
 const anchors = new Map();
+const heads = new Map();
 const html = file => readFileSync(join(dist, file), 'utf8');
 const ids = file => anchors.get(file) ?? anchors.set(file, new Set([...html(file).matchAll(/\sid="([^"]+)"/g)].map(m => m[1]))).get(file);
 for (const file of files) {
@@ -24,6 +25,16 @@ for (const file of files) {
   const text = html(file);
   expect(text.includes(`<html lang="${translated.get(file) ?? config.locales.root.lang}"`), file + ': incorrect document language');
   expect(config.indexed !== /name="robots" content="noindex/.test(text), file + ': the robots tag does not match config/site.json');
+  // Search engines and link previews need these on every page.
+  if (!file.startsWith('library/') && file !== '404.html') {
+    const tag = pattern => pattern.exec(text)?.[1], title = tag(/<title>([^<]+)<\/title>/), about = tag(/<meta name="description" content="([^"]+)"/), picture = tag(/<meta property="og:image" content="([^"]+)"/);
+    const canonical = tag(/<link rel="canonical" href="([^"]+)"/), own = canonical === `${config.site}${config.base}/${file.replace(/index\.html$/, '')}`;
+    expect(title && about && text.split('</head>')[0].split('<title>').length === 2 && text.split('name="description"').length === 2, `${file}: needs one title and one description`);
+    expect(picture && files.has(picture.slice(`${config.site}${config.base}/`.length)), `${file}: the picture for link previews is missing: ${picture}`);
+    expect(canonical && files.has(canonical.slice(`${config.site}${config.base}/`.length) + 'index.html'), `${file}: wrong canonical address ${canonical}`);
+    if (own) for (const words of [title, about]) { expect(!heads.has(words), `${file}: the same title or description as ${heads.get(words)}: ${words}`); heads.set(words, file); }
+    try { JSON.parse(tag(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)); } catch { expect(false, `${file}: the data for search engines cannot be read`); }
+  }
   // The button "Source Code" is the only link to the mod while it is private.
   const plain = text.replace(/<a class="source[^>]*>/g, '');
   expect(plain !== text || file.startsWith('library/'), file + ': has no button "Source Code"');
@@ -183,7 +194,7 @@ try {
 
   // Phone layout.
   const phone = await open({ viewport: { width: 375, height: 800 }, reducedMotion: 'reduce' });
-  for (const path of ['', 'guide/', 'guide/belts/', 'decisions/', 'history/', 'credits/', 'help/', 'help/troubleshooting/', 'devices/', 'devices/logistics/conveyors/prf-conveyor-simple-i/', 'releases/', ...[...translated.keys()].map(f => f.replace('index.html', ''))]) {
+  for (const path of ['', 'guide/', 'guide/belts/', 'decisions/', 'history/', 'credits/', 'help/', 'help/troubleshooting/', 'devices/', 'devices/logistics/conveyors/prf-conveyor-simple-i/', 'releases/', 'trailer/', ...[...translated.keys()].map(f => f.replace('index.html', ''))]) {
     await phone.goto(origin + path);
     const extra = await wide(phone);
     expect(extra <= 0, `${path || 'home'}: ${extra}px too wide for a phone`);

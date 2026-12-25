@@ -88,6 +88,10 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with: { name: reports, path: promo/website/reports, retention-days: 7, if-no-files-found: ignore }
+      # After publishing, search engines hear which pages changed.
+      - uses: actions/upload-artifact@v7
+        if: inputs.pages
+        with: { name: page-hashes, path: promo/website/dist/page-hashes.json, retention-days: 1 }
       - uses: actions/upload-pages-artifact@v5
         if: inputs.pages
         with: { path: promo/website/dist, retention-days: 1 }

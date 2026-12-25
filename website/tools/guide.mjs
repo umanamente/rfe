@@ -43,7 +43,9 @@ export function split(html, id, base) {
     if (!found) throw Error(`${id}.html has no <${name}> part.`);
     return found[1].trim();
   };
-  const header = part('header');
+  // The picture beside the heading shows what the article is about.
+  const title = /<h1>([^<]+)/.exec(text)?.[1].trim();
+  const header = part('header').replace(/(<img [^>]*?)alt=""/, `$1alt="${title} in RimFactory Evolved"`);
   return { header, controls: part('controls'), hint: part('hint'), article: part('article'), lead: /class="lead">([\s\S]*?)<\/p>/.exec(header)[1].replace(/<[^>]*>/g, '') };
 }
 

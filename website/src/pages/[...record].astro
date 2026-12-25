@@ -4,6 +4,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import build from '../generated/build.json';
 import groups from '../generated/decisions.json';
 import Site from '../layouts/Site.astro';
+import { finished } from '../seo.js';
 import '../styles/panels.css';
 import '../styles/figures.css';
 
@@ -18,7 +19,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const all = groups.flatMap(g => g.records.map(r => ({ ...r, group: g.name }))), at = all.findIndex(r => r.route === route), record = all[at];
 const { Content } = await render(entry);
 ---
-<Site {title} {description} section="decisions">
+<Site {title} {description} section="decisions" date={record && finished(record.date)} image={record?.share ?? undefined}>
   <main id="main" data-pagefind-body>
     <p class="crumb" data-pagefind-ignore><a href={`${base}/decisions/`}>Behind the Scenes</a>{record && <><span>{record.group}</span><span>{record.date} 2026</span></>}</p>
     <article class="text record"><h1>{title}</h1><Content /></article>

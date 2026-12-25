@@ -9,9 +9,11 @@ import Invite from '../components/Invite.astro';
 import Steam from '../components/Steam.astro';
 import SourceCode from '../components/SourceCode.astro';
 import Search from '../components/Search.astro';
+import Tags from '../components/Tags.astro';
+import { place } from '../seo.js';
 
-interface Props { title: string; description?: string; page?: string; section?: string; /** The language of the text, when only the frame of the page is English. */ lang?: string }
-const { title, description, page, section, lang = defaultLanguage } = Astro.props;
+interface Props { title: string; description?: string; page?: string; section?: string; image?: { path: string; width: number; height: number }; /** The day of an article, such as 2026-12-24. */ date?: string; canonical?: string; languages?: [string, string][]; /** The language of the text, when only the frame of the page is English. */ lang?: string }
+const { title, description, page, section, lang = defaultLanguage, image, date, canonical, languages } = Astro.props;
 const frame = lang === defaultLanguage ? undefined : defaultLanguage;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
@@ -21,9 +23,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {!config.indexed && <meta name="robots" content="noindex, nofollow" />}
-    <title>{title === config.name ? title : `${title} · ${config.name}`}</title>
-    {description && <meta name="description" content={description} />}
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <Tags page={place(Astro.url.pathname)} {title} {description} {image} {date} {lang} {canonical} {languages} />
     <link rel="icon" type="image/svg+xml" href={base + '/favicon.svg'} />
     <slot name="head" />
   </head>
@@ -40,7 +40,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     </header>
     <slot />
     <div lang={frame}><Invite /></div>
-    <footer lang={frame}><span>RimFactory Evolved</span>{releases.length > 0 && <a href={base + '/releases/'}>Release notes</a>}<a href={base + '/credits/'}>Credits</a><span>A mod for RimWorld {config.mod.game}. Not affiliated with Ludeon Studios.</span></footer>
+    <footer lang={frame}><span>RimFactory Evolved</span>{releases.length > 0 && <a href={base + '/releases/'}>Release notes</a>}<a href={base + '/trailer/'}>Trailer</a><a href={base + '/credits/'}>Credits</a><span>A mod for RimWorld {config.mod.game}. Not affiliated with Ludeon Studios.</span></footer>
     <script>
       // A scheme is only a set of color values in the style sheet. Help and device pages keep their choice under the same key.
       const buttons = [...document.querySelectorAll<HTMLElement>('.look button')];

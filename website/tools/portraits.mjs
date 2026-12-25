@@ -42,7 +42,11 @@ export async function portraits(folder, scenes, pages) {
       }
       return all;
     }, pages);
-    for (const [id, url] of Object.entries(views)) await sharp(Buffer.from(url.split(',')[1], 'base64')).resize(640, 360).webp({ quality: 82 }).toFile(join(folder, 'scenes', id + '.webp'));
+    for (const [id, url] of Object.entries(views)) {
+      const view = Buffer.from(url.split(',')[1], 'base64');
+      await sharp(view).resize(640, 360).webp({ quality: 82 }).toFile(join(folder, 'scenes', id + '.webp'));
+      await sharp(view).flatten().jpeg({ quality: 84 }).toFile(join(folder, 'scenes', id + '.jpg')); // for link previews, which do not all read WebP
+    }
     for (const [name, url] of Object.entries(found)) await sharp(Buffer.from(url.split(',')[1], 'base64')).resize(320, 320).webp({ quality: 90, alphaQuality: 95 }).toFile(join(folder, 'devices', name + '.webp'));
   } finally {
     await browser.close();

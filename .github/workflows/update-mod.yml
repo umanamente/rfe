@@ -92,12 +92,22 @@ jobs:
     if: vars.PUBLISH_SITE == 'true' && needs.record.outputs.built
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v7
+        with: { ref: main, persist-credentials: false }
+      - uses: actions/download-artifact@v8
+        with: { name: page-hashes, path: new }
+      - run: node tools/publishing/indexnow.mjs before old.json
+        continue-on-error: true
       - uses: actions/configure-pages@v6
       - uses: actions/deploy-pages@v5
         id: deploy
+      # Bing, Yandex and others hear about new and changed pages. A failure here does not matter for the site.
+      - run: node tools/publishing/indexnow.mjs send old.json new/page-hashes.json
+        continue-on-error: true

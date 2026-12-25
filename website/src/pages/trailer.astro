@@ -1,0 +1,14 @@
+---
+import Site from '../layouts/Site.astro';
+import { film } from '../seo.js';
+import '../styles/figures.css';
+---
+<Site title="Trailer" description={film.description} image={{ path: 'branding/trailer.jpg', width: 1280, height: 720 }}>
+  <main id="main" data-pagefind-body>
+    <section class="head"><div><h1>Trailer</h1><p class="lead">{film.description}</p></div></section>
+    <article class="text record trailer">
+      <iframe src={`https://www.youtube-nocookie.com/embed/${film.id}?rel=0`} title={film.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <p>Music: Marco Varjos — Wired West. <a href={`https://youtu.be/${film.id}`}>Watch on YouTube</a></p>
+    </article>
+  </main>
+</Site>

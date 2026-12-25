@@ -4,6 +4,7 @@ import { getEntry, render } from 'astro:content';
 import config from '../../../config/site.json';
 import releases from '../generated/releases.json';
 import Site from '../layouts/Site.astro';
+import { alternates } from '../seo.js';
 import { place } from '../releases/choose.mjs';
 import '../styles/releases.css';
 
@@ -14,12 +15,10 @@ const release = releases.find(r => r.version === version)!, text = release.texts
 const date = new Date(release.date).toLocaleDateString(code, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const { Content } = await render((await getEntry('releases', `${version}/${code}`))!);
 const english = code === 'en', to = (v: string, c: string) => `${base}/${place(v, c)}`;
+const path = (c: string) => place(version, c).slice(0, -1);
 const other = (r: typeof release) => r.texts.some(t => t.code === code) ? code : 'en';
 ---
-<Site title={`${text.title} · ${version}`} description={text.summary} lang={code}>
-  <Fragment slot="head">
-    {release.texts.map(t => <link rel="alternate" hreflang={t.code} href={new URL(to(version, t.code), Astro.site)} />)}
-  </Fragment>
+<Site title={`${text.title} · ${version}`} description={text.summary} lang={code} date={release.date} canonical={path(code)} languages={start ? [] : alternates(release.texts.map(t => [t.code, path(t.code)]))}>
   <main id="main" data-pagefind-body={english && !start}>
     <div class="release-bar" data-pagefind-ignore>
       <nav aria-label="Versions" lang="en">{releases.map(r => <a href={to(r.version, other(r))} class:list={{ here: r.version === version }} aria-current={r.version === version ? 'page' : undefined}>{r.version}</a>)}</nav>

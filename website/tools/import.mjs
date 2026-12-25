@@ -71,7 +71,11 @@ for (const line of index.text.split('\n')) {
   const cover = [...record.text.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)(?!\]\(https:\/\/youtu\.be\/)/g)].map(m => pictures.get(m[1])).find(e => e);
   if (cover) await sharp(join(root, 'public/library', cover.target)).resize(640, 360, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 78 })
     .toFile(join(root, 'public/library/covers', basename(record.page) + '.webp'));
-  groups.at(-1).records.push({ number: +row[1], route: record.page, title: record.head.title, decision: row[2] === record.head.title ? null : row[2], date: row[4], cover: Boolean(cover) });
+  // Link previews need a JPEG of one shape. Small pictures keep their size.
+  if (cover) await sharp(await sharp(join(root, 'public/library', cover.target)).resize(1200, 630, { fit: 'inside', withoutEnlargement: true }).png().toBuffer())
+    .resize(1200, 630, { fit: 'contain', background: '#16302f', kernel: 'lanczos3', withoutEnlargement: false }).flatten({ background: '#16302f' }).jpeg({ quality: 84 })
+    .toFile(join(root, 'public/library/covers', basename(record.page) + '.jpg'));
+  groups.at(-1).records.push({ number: +row[1], route: record.page, title: record.head.title, decision: row[2] === record.head.title ? null : row[2], date: row[4], cover: Boolean(cover), share: cover ? { path: `library/covers/${basename(record.page)}.jpg`, width: 1200, height: 630 } : null });
 }
 const listed = new Set(groups.flatMap(g => g.records.map(r => r.route)));
 const lost = records.filter(r => !listed.has(r.page));
