@@ -1,7 +1,8 @@
 name: Follow the releases of the mod
 
-# Every hour: a new release of the mod, or new and corrected texts of its release notes, are built and checked. Then they are written to
-# config/site.json and content/releases/ and handed to "Publish the site".
+# A new release of the mod, or new and corrected texts of its release notes, are built and checked. Then they are written to
+# config/site.json and content/releases/ and published. The mod starts this after a release, see mod-released.yml. The schedule is a
+# reserve, because GitHub skips most of its runs.
 on:
   schedule:
     - cron: '17 * * * *'
@@ -49,6 +50,7 @@ jobs:
       tag: ${{ needs.find.outputs.tag }}
       revision: ${{ needs.find.outputs.revision }}
       notes: ${{ needs.find.outputs.notes == 'true' }}
+      pages: ${{ vars.PUBLISH_SITE == 'true' }}
 
   record:
     needs: [find, build]
@@ -56,6 +58,8 @@ jobs:
     permissions:
       contents: write
       actions: write
+    outputs:
+      built: ${{ steps.main.outputs.built }}
     env:
       TAG: ${{ needs.find.outputs.tag }}
       REVISION: ${{ needs.find.outputs.revision }}
@@ -63,6 +67,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with: { ref: main, fetch-depth: 0 }
+      - id: main
+        run: if [ "$(git rev-parse HEAD)" = "$GITHUB_SHA" ]; then echo built=true >> "$GITHUB_OUTPUT"; fi
       - if: needs.find.outputs.tag
         run: sh tools/publishing/next.sh
       - if: needs.find.outputs.notes
@@ -77,5 +83,21 @@ jobs:
           git add config/site.json content/releases
           git commit -m "$([ -n "$TAG" ] && echo "Follow the mod to $TAG" || echo "Update the release notes")"
           git push
-      # A push with this token does not start other workflows, so the publishing one is started here.
-      - run: gh workflow run publish.yml --ref main
+      # Somebody changed main during the build, so the finished pages are too old. A push with this token does not start other workflows.
+      - if: "!steps.main.outputs.built"
+        run: gh workflow run publish.yml --ref main
+
+  deploy:
+    needs: record
+    if: vars.PUBLISH_SITE == 'true' && needs.record.outputs.built
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v6
+      - uses: actions/deploy-pages@v5
+        id: deploy

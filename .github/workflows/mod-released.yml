@@ -1,0 +1,18 @@
+name: Hear about a release of the mod
+
+# The release workflow of the mod pushes a tag here, such as mod/v1.2.0, and the site follows at once. The tag itself has no other use.
+on:
+  push:
+    tags: ['mod/*']
+
+permissions:
+  actions: write
+
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run update-mod.yml --repo "$GITHUB_REPOSITORY" --ref main

@@ -36,7 +36,7 @@ Open the [front page](http://localhost:4321/) while the preview is running.
 
 The website reads a committed revision from [config/site.json](config/site.json). The importer extracts its Markdown, device data, textures and shaders. The website renders the articles from those inputs. Only the mod contains the article sources.
 
-The site follows the releases of the mod. A workflow looks for a new one every hour and also brings new release notes and translations. To select another version by hand, run this from the promo root.
+The site follows the releases of the mod. The release workflow of the mod reports a new version with a tag such as `mod/v1.2.0` and a deploy key, and the site is public a few minutes later. A workflow also looks for new versions, release notes and translations on a schedule. To select another version by hand, run this from the promo root.
 
 ```sh
 node tools/import/sync.mjs HEAD
@@ -50,7 +50,7 @@ The live scenes compile the code of the mod with stand-ins for the game in `webs
 
 1. The repository of the mod builds this site after every change of its branch `develop`, together with `next`. The summary of its release pull request shows the result in the row "Website".
 2. If the build fails, start `next` from `main`, or merge `main` into it, and repair the site there. Check it with the mod's `develop`, from the promo root: `node tools/publishing/release.mjs set v1.2.0 <commit>` and `npm run all` in `website`. Do not commit the change of `config/site.json`.
-3. When the version is released, the hourly workflow merges `next` into `main` and publishes the site.
+3. When the version is released, the same workflow merges `next` into `main` and publishes the site.
 
 ## History and credits
 
