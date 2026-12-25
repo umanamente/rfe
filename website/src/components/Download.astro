@@ -1,0 +1,28 @@
+---
+/** How to install the mod without Steam. The archive stays in the releases of the mod on GitHub. */
+import config from '../../../config/site.json';
+const { repository, version } = config.mod;
+const archive = `${repository}/releases/download/v${version}/RimFactoryEvolved-v${version}.zip`;
+---
+<details class="by-hand">
+  <summary>Download without Steam</summary>
+  <div>
+    <ol>
+      <li>Download <a href="https://github.com/pardeike/HarmonyRimWorld/releases/latest">Harmony</a> and <a href={archive}>RimFactory Evolved {version}</a> (ZIP, from GitHub).</li>
+      <li>Unpack both into the <b>Mods</b> folder of the game. You should get <b>Mods/RimFactoryEvolved/About</b>.</li>
+      <li>Start RimWorld, open <b>Mods</b> and enable Harmony first, then RimFactory Evolved.</li>
+    </ol>
+    <p>To update, delete the old RimFactoryEvolved folder before you unpack the new one.</p>
+  </div>
+</details>
+<style>
+  .by-hand { grid-column: 1 / -1; font-size: 16px; }
+  summary { width: fit-content; margin-left: auto; min-height: 44px; display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+  [open] summary::after { transform: translateY(2px) rotate(225deg); }
+  .by-hand div { margin-top: 10px; padding: 18px 22px; border-radius: 8px; background: var(--card); }
+  ol { margin: 0; padding-left: 1.3em; }
+  li + li, p { margin-top: 8px; }
+  @media (max-width: 800px) { summary { margin: 0 auto; } }
+</style>
