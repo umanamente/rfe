@@ -19,6 +19,13 @@ namespace ProjectRimFactory.Common
     {
         internal OutputCells OutputCells { get; } = new();
         internal Thing PendingProduct(Building source) => null;
+        /// <summary>The belt in the output cell comes first, as in the game. The scenes keep no waiting products.</summary>
+        internal void Deliver(Building source, Thing item, IntVec3 cell, Predicate<IntVec3> valid = null, Action<Thing, int> placed = null)
+        {
+            var belt = cell.GetThingList(map).OfType<ProjectRimFactory.AutoMachineTool.IBeltConveyorLinkable>().FirstOrDefault(b => b.CanReceiveFromLevel(ProjectRimFactory.AutoMachineTool.ConveyorLevel.Ground));
+            if (belt?.AcceptsThing(item, source as IPRF_Building) != true) PlaceThingUtility.TryPlaceNear(item, cell, map, valid, placed);
+        }
+        internal bool OutputBlocked(Building source) => false;
         internal void KeepUnplacedItem(Thing item, IntVec3 position) => GenSpawn.Spawn(item, position, map);
         internal void KeepProduct(Building source, Thing item, IntVec3 destination) => PlaceThingUtility.TryPlaceNear(item, destination, map, null);
         public override void MapComponentTick() => BeltSpeeds.Refresh();
@@ -84,7 +91,7 @@ namespace ProjectRimFactory.Common
     internal static class ConstructionTransition { internal static void Created(Thing next, Map map) { } internal static bool Replacing(Thing t) => false; }
     public static class ThingFilterHelper { public static readonly ThingFilter FilterConfigParentNoAnimalNoPlants = new(); }
     internal static class ProjectRimFactory_ModComponent { internal static bool ModSupport_SOS2_MoveShip => false; internal static bool ModSupport_SeedsPlease => false; internal static bool ModSupport_SeedsPleaseLite => false; internal static bool ModSupport_VEF_DualCropExtension => false; }
-    internal static class SeedsPleaseSupport { public static CellRect InputArea(Building building) => building.OccupiedRect().ExpandedBy(1); public static void CreatePlantSeeds(Plant p, IntVec3 outputCell, Map map) { } }
+    internal static class SeedsPleaseSupport { public static CellRect InputArea(Building building) => building.OccupiedRect().ExpandedBy(1); public static void CreatePlantSeeds(Plant p, Building machine, IntVec3 outputCell) { } }
     internal class OutputWindow { }
     internal class Dialog_OutputMinMax(object settings) : Window { }
     public class ModExtension_Graphic : DefModExtension

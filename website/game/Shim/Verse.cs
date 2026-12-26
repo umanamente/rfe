@@ -1068,7 +1068,7 @@ public static class KeyBindingDefOf { public static object Misc1, Misc2; }
 public static class InspectPaneUtility { public static void OpenTab(Type t) { } }
 public static class UI { public static int screenHeight => 0; }
 public static class GenMapUI { public static Vector2 LabelDrawPosFor(Thing t, float z) => default; public static Color DefaultThingLabelColor; public static void DrawThingLabel(Vector2 at, string text, Color c) { } public static void DrawThingLabel(Thing t, string text) { } }
-public static class GenDraw { public static void DrawFieldEdges(List<IntVec3> cells) => DrawFieldEdges(cells, Color.white); public static void DrawFieldEdges(List<IntVec3> cells, Color c) => Web.Frame.Edges(cells, c); }
+public static class GenDraw { public static void DrawFieldEdges(List<IntVec3> cells) => DrawFieldEdges(cells, Color.white); public static void DrawFieldEdges(List<IntVec3> cells, Color c, int renderQueue = 2900) => Web.Frame.Edges(cells, c); }
 public static class DebugViewSettings { public static bool drawThingsPrinted = true, drawShadows = true; }
 public class Gizmo { }
 public class Command_Action : Gizmo { public string defaultLabel, defaultDesc; public Texture2D icon; public Action action; public Color defaultIconColor; public object hotKey; }
