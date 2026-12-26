@@ -2,169 +2,195 @@
   "english": {
     "save": ["Fully save compatible", "Replace Project RimFactory Revived with this mod,", "load your save and keep playing."],
     "logistics": "Conveyor Logistics", "storage": "Digital Storage", "manufacturing": "Manufacturing", "mining": "Mining",
-    "fields": "Fields and Animals", "construction": "Construction", "start": "Getting Started", "switching": "From Revived"
+    "fields": "Fields and Animals", "construction": "Construction", "start": "Getting Started", "switching": "From Revived",
+    "bug": ["Found a bug?", "Click the bug icon in the panel of a machine", "and send a report right from the game.", "Industrial cooker", "Not enough ingredients"]
   },
   "russian": {
     "save": ["Сохранения совместимы", "Замените Project RimFactory Revived этим модом,", "загрузите сохранение и играйте дальше."],
     "language": ["Русский язык поддерживается", "Интерфейс, постройки и описания на русском языке"],
     "logistics": "Конвейеры и логистика", "storage": "Цифровое хранилище", "manufacturing": "Производство", "mining": "Добыча руды",
-    "fields": "Поля и животные", "construction": "Строительство", "start": "С чего начать", "switching": "Переход с Revived"
+    "fields": "Поля и животные", "construction": "Строительство", "start": "С чего начать", "switching": "Переход с Revived",
+    "bug": ["Нашли ошибку?", "Нажмите на жука в панели машины", "и отправьте отчёт прямо из игры.", "Автоматическая плита", "Не хватает сырья"]
   },
   "ukrainian": {
     "save": ["Збереження сумісні", "Замініть Project RimFactory Revived цим модом,", "завантажте збереження і грайте далі."],
     "language": ["Українська мова підтримується", "Інтерфейс, споруди та описи українською мовою"],
     "logistics": "Конвеєри та логістика", "storage": "Цифрове сховище", "manufacturing": "Виробництво", "mining": "Видобуток руди",
-    "fields": "Поля і тварини", "construction": "Будівництво", "start": "З чого почати", "switching": "Перехід з Revived"
+    "fields": "Поля і тварини", "construction": "Будівництво", "start": "З чого почати", "switching": "Перехід з Revived",
+    "bug": ["Знайшли помилку?", "Натисніть на жука в панелі машини", "і надішліть звіт прямо з гри.", "Промислова автоматична кухня", "Недостатньо інгредієнтів"]
   },
   "schinese": {
     "save": ["完全兼容旧存档", "用本模组替换 Project RimFactory Revived，", "读取存档即可继续游戏。"],
     "language": ["支持简体中文", "界面、建筑和说明提供简体中文"],
     "logistics": "传送带物流", "storage": "数字存储", "manufacturing": "生产制造", "mining": "采矿",
-    "fields": "农田与动物", "construction": "建造", "start": "快速入门", "switching": "从 Revived 迁移"
+    "fields": "农田与动物", "construction": "建造", "start": "快速入门", "switching": "从 Revived 迁移",
+    "bug": ["发现错误？", "点击机器面板上的虫子图标，", "直接在游戏中发送报告。", "工业自动烹饪机", "原料不足"]
   },
   "tchinese": {
     "save": ["完全相容舊存檔", "用本模組取代 Project RimFactory Revived，", "讀取存檔即可繼續遊戲。"],
     "language": ["支援繁體中文", "介面、建築與說明提供繁體中文"],
     "logistics": "輸送帶物流", "storage": "數位儲存", "manufacturing": "生產製造", "mining": "採礦",
-    "fields": "農田與動物", "construction": "建造", "start": "快速入門", "switching": "從 Revived 轉移"
+    "fields": "農田與動物", "construction": "建造", "start": "快速入門", "switching": "從 Revived 轉移",
+    "bug": ["發現錯誤？", "點擊機器面板上的蟲子圖示，", "直接在遊戲中傳送回報。", "工業自動烹飪機", "原料不足"]
   },
   "koreana": {
     "save": ["기존 저장 파일 완벽 호환", "Project RimFactory Revived를 이 모드로 바꾸고", "저장 파일을 불러와 계속 플레이하세요."],
     "language": ["한국어 지원", "인터페이스, 건물, 설명을 한국어로 제공"],
     "logistics": "컨베이어 물류", "storage": "디지털 저장고", "manufacturing": "생산", "mining": "채굴",
-    "fields": "농장과 동물", "construction": "건설", "start": "시작하기", "switching": "Revived에서 옮기기"
+    "fields": "농장과 동물", "construction": "건설", "start": "시작하기", "switching": "Revived에서 옮기기",
+    "bug": ["버그를 발견하셨나요?", "기계 패널의 벌레 아이콘을 누르고", "게임에서 바로 신고를 보내세요.", "산업용 조리기", "재료 부족"]
   },
   "brazilian": {
     "save": ["Compatível com seus saves", "Troque o Project RimFactory Revived por este mod,", "carregue o save e continue jogando."],
     "language": ["Disponível em português", "Interface, construções e descrições em português"],
     "logistics": "Logística e esteiras", "storage": "Armazenamento digital", "manufacturing": "Produção", "mining": "Mineração",
-    "fields": "Campos e animais", "construction": "Construção", "start": "Primeiros passos", "switching": "Vindo do Revived"
+    "fields": "Campos e animais", "construction": "Construção", "start": "Primeiros passos", "switching": "Vindo do Revived",
+    "bug": ["Encontrou um bug?", "Clique no inseto no painel de uma máquina", "e envie um relato direto do jogo.", "Fogão automático industrial", "Ingredientes insuficientes"]
   },
   "italian": {
     "save": ["Salvataggi compatibili", "Sostituisci Project RimFactory Revived con questa mod,", "carica il salvataggio e continua a giocare."],
     "language": ["Lingua italiana supportata", "Interfaccia, edifici e descrizioni in italiano"],
     "logistics": "Nastri e logistica", "storage": "Deposito digitale", "manufacturing": "Produzione", "mining": "Estrazione",
-    "fields": "Campi e animali", "construction": "Costruzione", "start": "Primi passi", "switching": "Da Revived"
+    "fields": "Campi e animali", "construction": "Costruzione", "start": "Primi passi", "switching": "Da Revived",
+    "bug": ["Trovato un bug?", "Clicca sull'insetto nel pannello di una macchina", "e invia una segnalazione direttamente dal gioco.", "Cucina automatica industriale", "Ingredienti insufficienti"]
   },
   "finnish": {
     "save": ["Tallennukset toimivat", "Vaihda Project RimFactory Revived tähän modiin,", "lataa tallennus ja jatka pelaamista."],
     "language": ["Suomen kieli tuettu", "Käyttöliittymä, rakennukset ja kuvaukset suomeksi"],
     "logistics": "Hihnat ja logistiikka", "storage": "Digitaalinen varasto", "manufacturing": "Tuotanto", "mining": "Louhinta",
-    "fields": "Pellot ja eläimet", "construction": "Rakentaminen", "start": "Näin aloitat", "switching": "Vaihto Revivedistä"
+    "fields": "Pellot ja eläimet", "construction": "Rakentaminen", "start": "Näin aloitat", "switching": "Vaihto Revivedistä",
+    "bug": ["Löysitkö virheen?", "Napsauta ötökkää koneen paneelissa", "ja lähetä ilmoitus suoraan pelistä.", "Teollinen automaattikeitin", "Raaka-aineet eivät riitä"]
   },
   "french": {
     "save": ["Sauvegardes compatibles", "Remplacez Project RimFactory Revived par ce mod,", "chargez votre partie et continuez à jouer."],
     "language": ["Français pris en charge", "Interface, bâtiments et descriptions en français"],
     "logistics": "Convoyeurs et logistique", "storage": "Stockage numérique", "manufacturing": "Production", "mining": "Extraction",
-    "fields": "Champs et animaux", "construction": "Construction", "start": "Premiers pas", "switching": "Depuis Revived"
+    "fields": "Champs et animaux", "construction": "Construction", "start": "Premiers pas", "switching": "Depuis Revived",
+    "bug": ["Un bug ?", "Cliquez sur l'insecte dans le panneau d'une machine", "et envoyez un rapport directement depuis le jeu.", "Cuiseur industriel", "Pas assez d'ingrédients"]
   },
   "german": {
     "save": ["Spielstände bleiben nutzbar", "Ersetze Project RimFactory Revived durch diese Mod,", "lade deinen Spielstand und spiel weiter."],
     "language": ["Deutsch wird unterstützt", "Oberfläche, Gebäude und Beschreibungen auf Deutsch"],
     "logistics": "Förderbänder und Logistik", "storage": "Digitallager", "manufacturing": "Produktion", "mining": "Bergbau",
-    "fields": "Felder und Tiere", "construction": "Bauwesen", "start": "Erste Schritte", "switching": "Umstieg von Revived"
+    "fields": "Felder und Tiere", "construction": "Bauwesen", "start": "Erste Schritte", "switching": "Umstieg von Revived",
+    "bug": ["Fehler gefunden?", "Klicke auf den Käfer im Fenster einer Maschine", "und sende einen Bericht direkt aus dem Spiel.", "Industrieller Kochautomat", "Nicht genügend Zutaten"]
   },
   "spanish": {
     "save": ["Partidas compatibles", "Sustituye Project RimFactory Revived por este mod,", "carga tu partida y sigue jugando."],
     "language": ["Disponible en español", "Interfaz, edificios y descripciones en español"],
     "logistics": "Cintas y logística", "storage": "Almacén digital", "manufacturing": "Producción", "mining": "Minería",
-    "fields": "Campos y animales", "construction": "Construcción", "start": "Primeros pasos", "switching": "Desde Revived"
+    "fields": "Campos y animales", "construction": "Construcción", "start": "Primeros pasos", "switching": "Desde Revived",
+    "bug": ["¿Has encontrado un error?", "Haz clic en el insecto del panel de una máquina", "y envía un informe directamente desde el juego.", "Cocina automática industrial", "No hay suficientes ingredientes"]
   },
   "latam": {
     "save": ["Partidas compatibles", "Reemplaza Project RimFactory Revived por este mod,", "carga tu partida y sigue jugando."],
     "language": ["Disponible en español latino", "Interfaz, edificios y descripciones en español latino"],
     "logistics": "Cintas y logística", "storage": "Almacén digital", "manufacturing": "Producción", "mining": "Minería",
-    "fields": "Campos y animales", "construction": "Construcción", "start": "Primeros pasos", "switching": "Desde Revived"
+    "fields": "Campos y animales", "construction": "Construcción", "start": "Primeros pasos", "switching": "Desde Revived",
+    "bug": ["¿Encontraste un error?", "Haz clic en el insecto del panel de una máquina", "y envía un reporte directamente desde el juego.", "Cocina automática industrial", "No hay suficientes ingredientes"]
   },
   "czech": {
     "supported": false,
     "save": ["Uložené hry fungují dál", "Nahraďte Project RimFactory Revived tímto modem,", "načtěte uloženou hru a hrajte dál."],
     "language": ["Čeština zatím není podporována", "V budoucnu ji můžeme přidat"],
     "logistics": "Pásy a logistika", "storage": "Digitální sklad", "manufacturing": "Výroba", "mining": "Těžba",
-    "fields": "Pole a zvířata", "construction": "Stavba", "start": "Jak začít", "switching": "Přechod z Revived"
+    "fields": "Pole a zvířata", "construction": "Stavba", "start": "Jak začít", "switching": "Přechod z Revived",
+    "bug": ["Našli jste chybu?", "Klikněte na brouka v panelu stroje", "a pošlete hlášení přímo ze hry."]
   },
   "danish": {
     "supported": false,
     "save": ["Dine saves virker stadig", "Erstat Project RimFactory Revived med dette mod,", "indlæs dit save, og spil videre."],
     "language": ["Dansk understøttes ikke endnu", "Vi kan tilføje det i fremtiden"],
     "logistics": "Bånd og logistik", "storage": "Digitalt lager", "manufacturing": "Produktion", "mining": "Minedrift",
-    "fields": "Marker og dyr", "construction": "Byggeri", "start": "Kom godt i gang", "switching": "Skift fra Revived"
+    "fields": "Marker og dyr", "construction": "Byggeri", "start": "Kom godt i gang", "switching": "Skift fra Revived",
+    "bug": ["Fundet en fejl?", "Klik på insektikonet i en maskines panel", "og send en rapport direkte fra spillet."]
   },
   "dutch": {
     "supported": false,
     "save": ["Je saves blijven werken", "Vervang Project RimFactory Revived door deze mod,", "laad je save en speel verder."],
     "language": ["Nederlands wordt nog niet ondersteund", "We kunnen het in de toekomst toevoegen"],
     "logistics": "Banden en logistiek", "storage": "Digitale opslag", "manufacturing": "Productie", "mining": "Mijnbouw",
-    "fields": "Velden en dieren", "construction": "Bouw", "start": "Aan de slag", "switching": "Overstap van Revived"
+    "fields": "Velden en dieren", "construction": "Bouw", "start": "Aan de slag", "switching": "Overstap van Revived",
+    "bug": ["Bug gevonden?", "Klik op de kever in het paneel van een machine", "en stuur een melding direct vanuit het spel."]
   },
   "greek": {
     "supported": false,
     "save": ["Τα save σας λειτουργούν", "Αντικαταστήστε το Project RimFactory Revived,", "φορτώστε το save και συνεχίστε."],
     "language": ["Τα ελληνικά δεν υποστηρίζονται ακόμη", "Ίσως τα προσθέσουμε στο μέλλον"],
     "logistics": "Μεταφορά υλικών", "storage": "Ψηφιακή αποθήκη", "manufacturing": "Παραγωγή", "mining": "Εξόρυξη",
-    "fields": "Χωράφια και ζώα", "construction": "Κατασκευή", "start": "Πρώτα βήματα", "switching": "Από το Revived"
+    "fields": "Χωράφια και ζώα", "construction": "Κατασκευή", "start": "Πρώτα βήματα", "switching": "Από το Revived",
+    "bug": ["Βρήκατε σφάλμα;", "Κάντε κλικ στο ζουζούνι στον πίνακα της μηχανής", "και στείλτε αναφορά μέσα από το παιχνίδι."]
   },
   "hungarian": {
     "supported": false,
     "save": ["A mentéseid tovább működnek", "Cseréld le a Project RimFactory Revived modot erre,", "töltsd be a mentésed, és játssz tovább."],
     "language": ["A magyar nyelv még nem támogatott", "A jövőben hozzáadhatjuk"],
     "logistics": "Szalagok és logisztika", "storage": "Digitális raktár", "manufacturing": "Gyártás", "mining": "Bányászat",
-    "fields": "Földek és állatok", "construction": "Építkezés", "start": "Első lépések", "switching": "Váltás a Revivedről"
+    "fields": "Földek és állatok", "construction": "Építkezés", "start": "Első lépések", "switching": "Váltás a Revivedről",
+    "bug": ["Hibát találtál?", "Kattints a bogárra egy gép paneljén,", "és küldj jelentést közvetlenül a játékból."]
   },
   "japanese": {
     "supported": false,
     "save": ["セーブデータはそのまま", "Project RimFactory Revived をこの Mod に置き換え、", "セーブを読み込んで続きを遊べます。"],
     "language": ["日本語は未対応です", "将来追加する可能性があります"],
     "logistics": "コンベアと物流", "storage": "デジタル倉庫", "manufacturing": "生産", "mining": "採掘",
-    "fields": "畑と動物", "construction": "建設", "start": "はじめに", "switching": "Revived からの移行"
+    "fields": "畑と動物", "construction": "建設", "start": "はじめに", "switching": "Revived からの移行",
+    "bug": ["バグを見つけたら", "機械のパネルにある虫のアイコンをクリックして、", "ゲーム内からそのまま報告を送信できます。"]
   },
   "norwegian": {
     "supported": false,
     "save": ["Lagringene dine virker", "Bytt ut Project RimFactory Revived med denne modden,", "last inn lagringen og spill videre."],
     "language": ["Norsk støttes ikke ennå", "Vi kan legge det til i fremtiden"],
     "logistics": "Bånd og logistikk", "storage": "Digitalt lager", "manufacturing": "Produksjon", "mining": "Gruvedrift",
-    "fields": "Marker og dyr", "construction": "Bygging", "start": "Kom i gang", "switching": "Bytte fra Revived"
+    "fields": "Marker og dyr", "construction": "Bygging", "start": "Kom i gang", "switching": "Bytte fra Revived",
+    "bug": ["Funnet en feil?", "Klikk på insektikonet i panelet til en maskin", "og send en rapport rett fra spillet."]
   },
   "polish": {
     "supported": false,
     "save": ["Twoje zapisy będą działać", "Zamień Project RimFactory Revived na ten mod,", "wczytaj zapis i graj dalej."],
     "language": ["Język polski nie jest jeszcze obsługiwany", "Możemy go dodać w przyszłości"],
     "logistics": "Taśmy i logistyka", "storage": "Cyfrowy magazyn", "manufacturing": "Produkcja", "mining": "Wydobycie",
-    "fields": "Pola i zwierzęta", "construction": "Budowa", "start": "Pierwsze kroki", "switching": "Przejście z Revived"
+    "fields": "Pola i zwierzęta", "construction": "Budowa", "start": "Pierwsze kroki", "switching": "Przejście z Revived",
+    "bug": ["Widzisz błąd?", "Kliknij robaka w panelu maszyny", "i wyślij zgłoszenie prosto z gry."]
   },
   "portuguese": {
     "supported": false,
     "save": ["Compatível com os teus saves", "Substitui o Project RimFactory Revived por este mod,", "carrega o save e continua a jogar."],
     "language": ["Português europeu ainda não disponível", "Poderemos adicioná-lo no futuro"],
     "logistics": "Tapetes e logística", "storage": "Armazém digital", "manufacturing": "Produção", "mining": "Mineração",
-    "fields": "Campos e animais", "construction": "Construção", "start": "Primeiros passos", "switching": "Mudar do Revived"
+    "fields": "Campos e animais", "construction": "Construção", "start": "Primeiros passos", "switching": "Mudar do Revived",
+    "bug": ["Encontraste um erro?", "Clica no inseto no painel de uma máquina", "e envia um relatório diretamente do jogo."]
   },
   "romanian": {
     "supported": false,
     "save": ["Salvările rămân compatibile", "Înlocuiește Project RimFactory Revived cu acest mod,", "încarcă salvarea și joacă mai departe."],
     "language": ["Limba română nu este încă disponibilă", "O putem adăuga în viitor"],
     "logistics": "Benzi și logistică", "storage": "Depozit digital", "manufacturing": "Producție", "mining": "Minerit",
-    "fields": "Câmpuri și animale", "construction": "Construcții", "start": "Primii pași", "switching": "Trecerea de la Revived"
+    "fields": "Câmpuri și animale", "construction": "Construcții", "start": "Primii pași", "switching": "Trecerea de la Revived",
+    "bug": ["Ai găsit o eroare?", "Apasă pe gândacul din panoul unei mașini", "și trimite un raport direct din joc."]
   },
   "swedish": {
     "supported": false,
     "save": ["Dina sparfiler fungerar", "Ersätt Project RimFactory Revived med den här modden,", "ladda din sparfil och spela vidare."],
     "language": ["Svenska stöds inte ännu", "Vi kan lägga till det i framtiden"],
     "logistics": "Band och logistik", "storage": "Digitalt lager", "manufacturing": "Tillverkning", "mining": "Gruvdrift",
-    "fields": "Fält och djur", "construction": "Byggande", "start": "Kom igång", "switching": "Byta från Revived"
+    "fields": "Fält och djur", "construction": "Byggande", "start": "Kom igång", "switching": "Byta från Revived",
+    "bug": ["Hittat en bugg?", "Klicka på skalbaggen i en maskins panel", "och skicka en rapport direkt från spelet."]
   },
   "turkish": {
     "supported": false,
     "save": ["Kayıtlarınız çalışır", "Project RimFactory Revived yerine bu modu kurun,", "kaydınızı yükleyip oynamaya devam edin."],
     "language": ["Türkçe henüz desteklenmiyor", "Gelecekte ekleyebiliriz"],
     "logistics": "Bantlar ve lojistik", "storage": "Dijital depo", "manufacturing": "Üretim", "mining": "Madencilik",
-    "fields": "Tarlalar ve hayvanlar", "construction": "İnşaat", "start": "Başlangıç", "switching": "Revived modundan geçiş"
+    "fields": "Tarlalar ve hayvanlar", "construction": "İnşaat", "start": "Başlangıç", "switching": "Revived modundan geçiş",
+    "bug": ["Hata mı buldunuz?", "Bir makinenin panelindeki böceğe tıklayın", "ve raporu doğrudan oyundan gönderin."]
   },
   "vietnamese": {
     "supported": false,
     "save": ["Dùng tiếp được file save", "Thay Project RimFactory Revived bằng mod này,", "tải file save và chơi tiếp."],
     "language": ["Chưa hỗ trợ tiếng Việt", "Chúng tôi có thể bổ sung trong tương lai"],
     "logistics": "Băng chuyền và vận chuyển", "storage": "Kho kỹ thuật số", "manufacturing": "Sản xuất", "mining": "Khai khoáng",
-    "fields": "Đồng ruộng và vật nuôi", "construction": "Xây dựng", "start": "Bắt đầu", "switching": "Chuyển từ Revived"
+    "fields": "Đồng ruộng và vật nuôi", "construction": "Xây dựng", "start": "Bắt đầu", "switching": "Chuyển từ Revived",
+    "bug": ["Bạn gặp lỗi?", "Nhấp vào biểu tượng con bọ trên bảng của máy", "và gửi báo cáo ngay trong trò chơi."]
   }
 }

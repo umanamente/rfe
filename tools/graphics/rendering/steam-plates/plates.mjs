@@ -191,6 +191,32 @@ function languagePlate([title, details], language, face, supported) {
     + line(details, face.body, { x: 177, y: 149, size: wide.includes(language) ? 38 : 42, max: 960, fill: '#5BE8D6' }));
 }
 
+// The panel of the game: its own font, colours and icons. An icon is 64 units wide.
+const gameFont = language => ({ schinese: style([font('noto-sans-sc', 500)]), tchinese: style([font('noto-sans-tc', 500)]), koreana: style([font('noto-sans-kr', 500)]) })[language] ?? style([font('arimo', 400)]);
+function bugIcon(x, y, size, fill) {
+  const legs = 'M22 6.5L25.5 11M42 6.5L38.5 11M9 25L18 30M55 25L46 30M8 40H16M56 40H48M11.5 56L20 49M52.5 56L44 49';
+  const limbs = (width, stroke) => `<path d="${legs}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round"/>`;
+  return `<g transform="translate(${n(x)} ${n(y)}) scale(${n(size / 64)})">${limbs(11, '#000')}${limbs(6.2, fill)}<circle cx="32" cy="18.5" r="8.6" fill="${fill}" stroke="#000" stroke-width="3"/><ellipse cx="32" cy="39" rx="13" ry="16.5" fill="${fill}" stroke="#000" stroke-width="3.4"/><path d="M32 27V55" stroke="#000" stroke-width="4"/></g>`;
+}
+const gameIcon = (x, y, size, body) => `<g transform="translate(${n(x)} ${n(y)}) scale(${n(size / 64)})" fill="#E3E3E3" stroke="#000" stroke-width="3">${body}</g>`;
+
+// Orange sets this plate apart from the amber headings.
+const look = { face: '#FF8A3D', edge: '#A8481A', light: '#FFC08F', title: color.ink, text: color.ink, ring: color.amber, arrow: color.white, outline: color.dark };
+/** The panel of a selected machine with an arrow to the bug icon that sends a report. */
+function bugPlate([title, first, second, machine = texts.english.bug[3], problem = texts.english.bug[4]], language, face) {
+  const game = gameFont(language), cjk = wide.includes(language), size = 45, icons = 356, top = 36, bug = icons + size / 2, middle = top + size / 2;
+  const panel = `<rect x="34" y="26" width="470" height="130" fill="#15191D" stroke="#6D7A82" stroke-width="2"/>`
+    + line(machine, game, { x: 52, y: 69, size: 30, max: 280, fill: '#FFF' }) + `<rect x="52" y="84" width="134" height="25" fill="#25292B"/>` + line('250 / 250', gameFont('english'), { x: 58, y: 103, size: 19, max: 120, fill: '#FFF' })
+    + line(problem, game, { x: 52, y: 141, size: 23.5, max: 310, fill: '#FFF' }) + bugIcon(icons, top, size, '#F0CC82')
+    + gameIcon(icons + size, top, size, `<circle cx="31" cy="10.5" r="7.2"/><path d="M21.5 21.5H40V52H48.5V60H15.5V52H24.5V31L21.5 28Z"/>`)
+    + gameIcon(icons + 2 * size, top, size, `<path d="M49.6 28H62.4L38.4 55.7L31.5 48.3ZM1.6 23.2H49.6L25.6 49.9Z"/>`)
+    + [['#000', 9], [look.ring, 5]].map(([stroke, width]) => `<circle cx="${bug}" cy="${middle}" r="32" fill="none" stroke="${stroke}" stroke-width="${width}"/>`).join('');
+  const arrow = [[look.outline, 17, 9], [look.arrow, 9, 1]].map(([fill, width, edge]) => `<path d="M606 100C560 150 ${bug + 60} 150 ${bug + 24} ${middle + 52}" fill="none" stroke="${fill}" stroke-width="${width}" stroke-linecap="round"/><path transform="translate(${bug + 11} ${middle + 33}) rotate(237)" d="M0 0L-26-17V17Z" fill="${fill}" stroke="${fill}" stroke-width="${edge}" stroke-linejoin="round"/>`).join('');
+  const body = Math.min(cjk ? 30 : 34, ...[first, second].map(l => 520 / outline(l, face.body).width * 1000));
+  return svg(1200, 190, `${title} ${first} ${second}`, plate(4, 4, 1192, 182, 26, color.dark) + plate(10, 10, 1180, 166, 22, look.edge) + plate(10, 10, 1180, 156, 22, look.face) + `<path d="M34 15H1166" stroke="${look.light}" stroke-width="4"/>`
+    + panel + arrow + line(title, face.title, { x: 636, y: 72, size: cjk ? 56 : highMarks(title) ? 56 : 62, max: 520, fill: look.title }) + [first, second].map((l, i) => line(l, face.body, { x: 636, y: 113 + 39 * i, size: body, max: 520, fill: look.text })).join(''));
+}
+
 const chosen = process.argv.slice(2);
 for (const language of chosen) if (!texts[language]) throw new Error(`Unknown language "${language}". Known: ${Object.keys(texts).join(', ')}`);
 for (const language of chosen.length ? chosen : Object.keys(texts)) {
@@ -204,7 +230,7 @@ for (const language of chosen.length ? chosen : Object.keys(texts)) {
   for (const name of names) {
     const text = texts[language][name];
     if (!text) throw new Error(`${language} has no text for "${name}"`);
-    const drawing = name === 'save' ? savePlate(text, language, face) : name === 'language' ? languagePlate(text, language, face, supported) : await divider(name, text, language, face.heading);
+    const drawing = name === 'save' ? savePlate(text, language, face) : name === 'bug' ? bugPlate(text, language, face) : name === 'language' ? languagePlate(text, language, face, supported) : await divider(name, text, language, face.heading);
     writeFileSync(join(folder, `${name}.svg`), drawing);
     await sharp(Buffer.from(drawing)).png({ compressionLevel: 9, ...name === 'language' ? {} : { palette: true, quality: 95 } }).toFile(join(folder, `${name}.png`));
   }
