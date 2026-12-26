@@ -12,6 +12,7 @@ import { checkout, config, posix, root, save, walk } from './lib.mjs';
 import { numbers } from './numbers.mjs';
 import { decisionPanels, figures } from './panels.mjs';
 import { releases } from './releases.mjs';
+import { descriptions } from '../../tools/publishing/steam.mjs';
 
 const { revision, path: mod } = checkout();
 const content = join(root, 'src/content/docs'), generated = join(root, 'src/generated');
@@ -100,6 +101,9 @@ const list = directory(demos, pages, new Set(groups.flatMap(g => g.records.filte
 const notes = releases(join(root, '../content/releases'), { address: `${config.site}${config.base}/`, base: config.base, known: list.flatMap(p => [p.page, p.picture]) });
 for (const { version, texts } of notes) for (const { code, body } of texts) save(join(generated, 'releases', version, code + '.md'), body);
 save(join(generated, 'releases.json'), JSON.stringify(notes.map(({ version, date, texts }) => ({ version, date, texts: texts.map(({ body, ...head }) => head) })), null, 1) + '\n');
+
+// The descriptions for the Steam page of the mod, to copy from /steam/.
+save(join(generated, 'steam.json'), JSON.stringify(descriptions(), null, 1) + '\n');
 
 // Names of materials and projects, for readable cost tables.
 const names = {};

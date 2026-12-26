@@ -12,8 +12,8 @@ import Search from '../components/Search.astro';
 import Tags from '../components/Tags.astro';
 import { place } from '../seo.js';
 
-interface Props { title: string; description?: string; page?: string; section?: string; image?: { path: string; width: number; height: number }; /** The day of an article, such as 2026-12-24. */ date?: string; canonical?: string; languages?: [string, string][]; /** The language of the text, when only the frame of the page is English. */ lang?: string }
-const { title, description, page, section, lang = defaultLanguage, image, date, canonical, languages } = Astro.props;
+interface Props { title: string; description?: string; page?: string; section?: string; image?: { path: string; width: number; height: number }; /** The day of an article, such as 2026-12-24. */ date?: string; canonical?: string; languages?: [string, string][]; /** A page for the authors, which search engines leave out. */ internal?: boolean; /** The language of the text, when only the frame of the page is English. */ lang?: string }
+const { title, description, page, section, lang = defaultLanguage, image, date, canonical, languages, internal = false } = Astro.props;
 const frame = lang === defaultLanguage ? undefined : defaultLanguage;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
@@ -22,7 +22,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {!config.indexed && <meta name="robots" content="noindex, nofollow" />}
+    {(internal || !config.indexed) && <meta name="robots" content="noindex, nofollow" />}
     <Tags page={place(Astro.url.pathname)} {title} {description} {image} {date} {lang} {canonical} {languages} />
     <link rel="icon" type="image/svg+xml" href={base + '/favicon.svg'} />
     <slot name="head" />

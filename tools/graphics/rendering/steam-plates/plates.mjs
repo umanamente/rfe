@@ -20,7 +20,7 @@ const lettering = JSON.parse(readFileSync(join(here, 'lettering.json'), 'utf8'))
 const output = join(root, 'website/public/s');
 
 // Steam limits a description to 8000 bytes, and every link counts. That is why the folders have short names.
-const folders = { english: 'en', russian: 'ru', ukrainian: 'uk', schinese: 'zh', tchinese: 'tw', koreana: 'ko', brazilian: 'br', italian: 'it', finnish: 'fi', french: 'fr', german: 'de', spanish: 'es', latam: 'mx', czech: 'cs', danish: 'da', dutch: 'nl', greek: 'el', hungarian: 'hu', japanese: 'ja', norwegian: 'no', polish: 'pl', portuguese: 'pt', romanian: 'ro', swedish: 'sv', turkish: 'tr', vietnamese: 'vi' };
+const folders = JSON.parse(readFileSync(join(root, 'publications/steam-workshop/languages.json'), 'utf8'));
 
 const color = { ink: '#101B20', dark: '#0C171C', panel: '#1D2D35', amber: '#FFBD38', light: '#FFE58D', rust: '#BC7021', white: '#F4F7F7', steel: '#8FA5AB', mint: '#36D6C3', green: '#7BD84A', red: '#E5484D' };
 const n = value => +value.toFixed(2);

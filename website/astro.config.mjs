@@ -14,7 +14,7 @@ const read = name => { const file = new URL(`./src/generated/${name}.json`, impo
 const home = `${config.site}${config.base}/`, days = new Map(read('decisions').flatMap(g => g.records.map(r => [r.route, finished(r.date)])));
 for (const { version, date } of releases) days.set(`releases/${version}`, date);
 const day = url => { const page = url.slice(home.length, -1); return days.get(page) ?? days.get(page.split('/').slice(0, 2).join('/')); };
-const map = sitemap({ filter: url => !(releases.length && url === home + 'releases/'), serialize: item => ({ ...item, lastmod: day(item.url) }) });
+const map = sitemap({ filter: url => url !== home + 'steam/' && !(releases.length && url === home + 'releases/'), serialize: item => ({ ...item, lastmod: day(item.url) }) });
 
 // Starlight builds the help and device pages. The guide and the decisions have their own layout in src/layouts/Site.astro.
 export default defineConfig({

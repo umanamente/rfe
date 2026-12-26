@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { test } from 'node:test';
+import { descriptions, fill, folders, limit, size } from '../tools/publishing/steam.mjs';
+
+const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+const config = JSON.parse(read('config/site.json')), site = `${config.site}${config.base}/`;
+
+test('a line without its text is left out, and a forgotten text stops the build', () => {
+  const template = '{{a}}\n\n[b]{{b}}[/b]{{gap}}{{c}}\n\n{{d}}\n';
+  assert.equal(fill(template, { a: '1', b: '2', c: '3', d: '4' }, 'german'), '1\n\n[b]2[/b] 3\n\n4');
+  assert.equal(fill(template, { a: '1', b: '2', c: '3', d: '4' }, 'japanese'), '1\n\n[b]2[/b]3\n\n4');
+  assert.equal(fill(template, { a: '1', b: '', c: '3', d: '4' }, 'german'), '1\n\n4');
+  assert.throws(() => fill(template, { a: '1', b: '2', c: '3' }, 'german'), /german has no text "d"/);
+  assert.throws(() => fill(template, { a: '1', b: '2', c: '3', d: '4', e: '5' }, 'german'), /does not use: e/);
+});
+
+test('Steam counts bytes, and line breaks twice', () => assert.equal(size('ж\na'), 5));
+
+test('the descriptions have the same languages as the plates', () => {
+  const languages = Object.keys(folders).sort();
+  assert.deepEqual(Object.keys(JSON.parse(read('publications/steam-workshop/plates/texts.json'))).sort(), languages);
+  const files = readdirSync(new URL('../publications/steam-workshop/descriptions/', import.meta.url)).filter(f => f.endsWith('.json'));
+  assert.deepEqual(files.map(f => f.slice(0, -5)).sort(), languages);
+});
+
+for (const { language, text, size: bytes } of descriptions()) test(`the ${language} description fits, and its links and tags are whole`, () => {
+  assert.ok(bytes < limit, `${bytes} bytes, Steam takes less than ${limit}`);
+  assert.doesNotMatch(text, /\{\{|\}\}|\r/);
+  for (const [, picture] of text.matchAll(/\[img\](.*?)\[\/img\]/g)) {
+    assert.ok(picture.startsWith(site) && existsSync(new URL('../website/public/' + picture.slice(site.length), import.meta.url)), `No picture ${picture}`);
+  }
+  for (const [, link] of text.matchAll(/\[url=(.*?)\]/g)) {
+    if (link.startsWith(site)) assert.ok(config.permanent.includes(link.slice(site.length) + '/'), `${link} is not in "permanent" of config/site.json`);
+  }
+  const open = [];
+  for (const [, end, tag] of text.matchAll(/\[(\/?)(\w+)(?:=[^\]]*)?\]/g)) {
+    if (end) assert.equal(open.pop(), tag, `[/${tag}] closes nothing`);
+    else open.push(tag);
+  }
+  assert.deepEqual(open, []);
+});
