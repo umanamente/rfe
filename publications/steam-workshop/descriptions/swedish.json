@@ -39,7 +39,6 @@
   "links.guide": "Spelarguide",
   "links.devices": "Enhetskatalog",
   "links.report": "Rapportera en bugg",
-  "links.report.note": "Bifoga din moddlista, stegen och det första röda felet från loggen.",
   "credits.title": "Medverkande:",
   "credits.text": "Baserat på Project RimFactory av spdskatr och Project RimFactory Revived av zymex22, Sn1p3rr3c0n och andra medverkande, som inte ansvarar för den här utgåvan. Fullständiga listor och licenser följer med modden."
 }

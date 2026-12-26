@@ -39,7 +39,6 @@
   "links.guide": "玩家指南",
   "links.devices": "设备目录",
   "links.report": "报告错误",
-  "links.report.note": "请附上模组列表、操作步骤和日志中的第一条红色错误。",
   "credits.title": "制作人员：",
   "credits.text": "基于 spdskatr 的 Project RimFactory，以及 zymex22、Sn1p3rr3c0n 等人的 Project RimFactory Revived。他们不对本版本负责。完整的名单和许可证随模组提供。"
 }

@@ -39,7 +39,6 @@
   "links.guide": "Pelaajan opas",
   "links.devices": "Laiteluettelo",
   "links.report": "Ilmoita virheestä",
-  "links.report.note": "Liitä mukaan modilista, vaiheet ja lokin ensimmäinen punainen virhe.",
   "credits.title": "Tekijät:",
   "credits.text": "Perustuu Project RimFactoryyn (spdskatr) ja Project RimFactory Revivediin (zymex22, Sn1p3rr3c0n ja muut tekijät). He eivät vastaa tästä versiosta. Täydet tekijätiedot ja lisenssit ovat modin mukana."
 }
