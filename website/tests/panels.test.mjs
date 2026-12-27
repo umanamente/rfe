@@ -23,3 +23,18 @@ test('pictures that follow each other stand in one row with their caption', () =
   assert.ok(result.includes('<figure class="shots story single cutout" data-figure="c">'));
   assert.ok(figures('[![Film](/f.webp)](/f.mp4)\n\n*Caption.*\n', 'story', about).includes('class="shots story single film"'));
 });
+
+test('a bare mark never consumes the next widget or its Markdown fallback', () => {
+  const found = panels('<!-- decision-widget: first -->\nOne\n<!-- decision-widget: next -->\nTwo');
+  const result = place('<!-- decision-widget: first -->\n\nKeep this.\n\n<!-- decision-widget: next -->\n\n| Cell |\n| --- |\n\n<!-- /decision-widget -->\n\nEnd.', found, 'story');
+  assert.match(result, /One[\s\S]*Keep this\.[\s\S]*Two[\s\S]*diagram-fallback[\s\S]*\| Cell \|/);
+  assert.ok(result.endsWith('End.') && !result.includes('decision-widget'));
+});
+
+test('widgets can reuse the Markdown examples and films without copying them into the site', () => {
+  const found = panels('<!-- decision-widget: choices -->\n<div>{{example}}</div>\n<!-- decision-figure: films -->\n<figure>{{pictures}}<figcaption>{{caption}}</figcaption></figure>');
+  const result = place('<!-- decision-widget: choices -->\n\n**One**\n\nText\n\n<!-- /decision-widget -->\n\n<!-- decision-figure: films -->\n\n[![A](a.jpg)](a.mp4)\n\n[![B](b.jpg)](b.mp4)\n\n*Both.*', found, 'story');
+  assert.ok(result.includes('<div>\n\n**One**\n\nText\n\n</div>'));
+  assert.ok(result.includes('[![A](a.jpg)](a.mp4)\n[![B](b.jpg)](b.mp4)<figcaption>Both.</figcaption>'));
+  assert.throws(() => place('<!-- decision-widget: choices -->', found, 'story'), /missing example/);
+});
