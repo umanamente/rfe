@@ -198,7 +198,7 @@ try {
 
   // Phone layout.
   const phone = await open({ viewport: { width: 375, height: 800 }, reducedMotion: 'reduce' });
-  for (const path of ['', 'guide/', 'guide/belts/', 'decisions/', 'history/', 'credits/', 'help/', 'help/troubleshooting/', 'devices/', 'devices/logistics/conveyors/prf-conveyor-simple-i/', 'releases/', 'trailer/', 'steam/', ...[...translated.keys()].map(f => f.replace('index.html', ''))]) {
+  for (const path of ['', 'guide/', 'guide/belts/', 'decisions/', 'history/', 'credits/', 'help/', 'help/troubleshooting/', 'devices/', 'devices/logistics/conveyors/prf-conveyor-simple-i/', 'releases/', 'trailer/', 'steam/', 'steam/notes/', ...[...translated.keys()].map(f => f.replace('index.html', ''))]) {
     await phone.goto(origin + path);
     const extra = await wide(phone);
     expect(extra <= 0, `${path || 'home'}: ${extra}px too wide for a phone`);

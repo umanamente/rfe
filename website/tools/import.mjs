@@ -1,4 +1,5 @@
 /** Imports the articles, the device data and the pictures of one mod revision, and fills the guide with its numbers. */
+import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import sharp from 'sharp';
@@ -105,6 +106,11 @@ save(join(generated, 'releases.json'), JSON.stringify(notes.map(({ version, date
 
 // The descriptions for the Steam page of the mod, to copy from /steam/.
 save(join(generated, 'steam.json'), JSON.stringify(descriptions(), null, 1) + '\n');
+
+// The translated notes of the newest version, to paste on Steam from /steam/notes/.
+const pasted = JSON.parse(execFileSync('python3', [join(root, 'tools/steam_notes.py'), mod, join(root, '../content/releases')], { encoding: 'utf8' }));
+const spoken = JSON.parse(readFileSync(join(root, '../content/localization/releases.json'), 'utf8'));
+save(join(generated, 'steam-notes.json'), JSON.stringify({ ...pasted, languages: pasted.languages.map(l => ({ ...l, ...spoken[l.steam] })) }, null, 1) + '\n');
 
 // Names of materials and projects, for readable cost tables.
 const names = {};

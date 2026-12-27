@@ -1,0 +1,21 @@
+---
+/** The translated release notes of the newest version for the change notes on Steam. For the author only, so nothing links here. */
+import config from '../../../../config/site.json';
+import Paste from '../../components/Paste.astro';
+import notes from '../../generated/steam-notes.json';
+import Site from '../../layouts/Site.astro';
+
+const languages = notes.languages.map(({ steam, size, ...l }) => ({ ...l, note: `${steam} · ${size} of 8000 bytes` }));
+const item = new URL(config.mod.steam).searchParams.get('id');
+---
+<Site title="Steam change notes" description="The release notes of the newest version in every language, ready to paste." internal>
+  <main id="main">
+    <section class="head"><div>
+      <h1>Steam change notes {notes.version}</h1>
+      <p class="lead">This page copies the translated release notes and opens the form for the same language. You paste and save.</p>
+    </div></section>
+    <Paste id={`notes-${notes.version}`} address={`https://steamcommunity.com/sharedfiles/editchangelogentry/${item}/{stamp}/?language=`} {languages}>
+      <p>In the <a href={`https://steamcommunity.com/sharedfiles/filedetails/changelog/${item}`}>change notes on Steam</a>, right-click “Edit” at version {notes.version} and copy the address of the link.</p>
+    </Paste>
+  </main>
+</Site>
