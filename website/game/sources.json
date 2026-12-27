@@ -35,6 +35,7 @@
     "Modules/Storage/Crates/Code",
     "Modules/Storage/ItemSlides/Code/ChuteDisplay.cs",
     "Core/Runtime/Caching/Cache.cs",
+    "Core/UI/Controls/CellMarker.cs",
     "Core/UI/Controls/Building_Base.cs",
     "Core/UI/Controls/Building_BaseMachine.cs",
     "Core/UI/Controls/Building_BaseRange.cs",
