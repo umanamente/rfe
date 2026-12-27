@@ -1,7 +1,8 @@
 /**
  * Puts the interactive panels into the articles about decisions. The Markdown in the mod has only pictures and invisible marks:
  *   <!-- decision-figure: a.png -->   the pictures and the caption below it become the panel of the same name, which keeps the caption
- *   <!-- decision-widget: widget-1 --> the panel appears here, and GitHub shows nothing
+ *   <!-- decision-widget: widget-1 --> the panel appears here. A closing <!-- /decision-widget --> marks the end of the GitHub example.
+ *   {{example}} and {{pictures}} reuse the original Markdown inside a widget or a figure.
  * content/decisions/<article>.html holds the panels under the same marks. Pictures and frames there are named media/<file>,
  * and content/manifests/decisions/media.json tells where each file is.
  */
@@ -25,8 +26,20 @@ export function place(body, found, article) {
   const left = new Set(found.keys());
   const take = key => { left.delete(key); return `<div class="panel ${article}" data-pagefind-ignore>\n${found.get(key)}\n</div>`; };
   const result = body
-    .replace(/<!-- decision-figure: (\S+) -->\n\n(!\[|\[!\[)[\s\S]*?\n\n(\*[\s\S]*?\*)(?=\n\n|\n*$)/g, (all, name, _, caption) => found.has(`figure ${name}`) ? take(`figure ${name}`).replace('{{caption}}', () => inline(caption)) : all)
-    .replace(/<!-- decision-widget: (\S+) -->/g, (all, name) => found.has(`widget ${name}`) ? take(`widget ${name}`) : all);
+    .replace(/<!-- decision-figure: (\S+) -->\n\n((?:!\[|\[!\[)[\s\S]*?)\n\n(\*[\s\S]*?\*)(?=\n\n|\n*$)/g, (all, name, pictures, caption) => {
+      if (!found.has('figure ' + name)) return all;
+      return take('figure ' + name).replace('{{caption}}', () => inline(caption)).replace('{{pictures}}', () => pictures.replace(/\n+/g, '\n'));
+    })
+    .replace(/<!-- decision-widget: (\S+) -->(?:\n\n((?:(?!<!-- decision-)[\s\S])*?)\n\n<!-- \/decision-widget -->)?/g, (all, name, example) => {
+      if (!found.has('widget ' + name)) return all;
+      const widget = take('widget ' + name);
+      if (widget.includes('{{example}}')) {
+        if (!example) throw Error(article + ': missing example for ' + name);
+        return widget.replace('{{example}}', () => '\n\n' + example + '\n\n');
+      }
+      // Leave the table readable until the diagram is ready, including when scripts are disabled.
+      return example ? widget + '\n\n<div class="diagram-fallback">\n\n' + example + '\n\n</div>' : widget;
+    });
   if (left.size) throw Error(`${article}: no place in the text for ${[...left].join(', ')}`);
   return result;
 }
@@ -54,9 +67,10 @@ export function decisionPanels(root, base) {
       const article = basename(page), file = join(root, 'content/decisions', article + '.html');
       if (!existsSync(file)) return body;
       // The pictures belong to the commit that the article names.
-      const pinned = /https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/blob\/[0-9a-f]{40}\//.exec(source)[0];
+      const pinned = /https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/blob\/[0-9a-f]{40}\//.exec(source)?.[0];
       const found = panels(readFileSync(file, 'utf8').replace(/media\/([\w.%-]+)/g, (_, name) => {
         if (!files[name]) throw Error(`${article}: ${name} is not in content/manifests/decisions/media.json`);
+        if (!pinned && !name.endsWith('.html')) throw Error(article + ': no media revision for ' + name);
         if (!name.endsWith('.html')) return resolve(`${pinned}${files[name]}`, page);
         frames.set(name, join(root, files[name]));
         return `${base}/library/frames/${name}`;

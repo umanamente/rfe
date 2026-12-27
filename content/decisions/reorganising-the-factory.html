@@ -1,0 +1,32 @@
+<!-- decision-widget: route -->
+<figure id="route" class="diagram illustration"><div id="rfe79route" lang="en">
+ <div class="viz-controls">
+  <button type="button" class="btn" data-mode="0" aria-pressed="true">In the game</button>
+  <button type="button" class="btn" data-mode="1" aria-pressed="false">In the code</button>
+ </div>
+ <svg role="img" aria-label="Before and after the move. The map tick stays in Core. Conveyor and drone data move to Modules. Arms and belts share drawing code. The optional breaker patch goes into Compatibility."></svg>
+ <div class="r79end" aria-live="polite"></div>
+</div>
+</figure>
+
+<!-- decision-widget: class -->
+<figure id="class" class="diagram illustration"><div id="rfe79class" lang="en">
+ <h3>One map component, nine source files</h3>
+ <svg role="img" aria-label="Before, one C# file contained PRFMapComponent. After, nine partial declarations still compile into a single type."></svg>
+ <label class="form-label">Trace a member
+  <select class="form-select" aria-label="Trace a member">
+   <option>Map update</option><option selected>Next belt</option><option>Growing zone</option>
+   <option>Memorial shadow</option><option>Assembly orders</option><option>Recipe updates</option>
+   <option>Port positions</option><option>Storage menus</option><option>Cold stores</option>
+  </select>
+ </label>
+ <div aria-live="polite" class="lookup"></div>
+</div>
+<figcaption>Line numbers refer to the revisions immediately before and after the move on 20 December 2026. The chip represents one compiled type. The warning library for a mod conflict is separate.</figcaption></figure>
+
+<!-- decision-figure: breakers -->
+<figure class="diagram comparison">
+<div class="picker"></div>
+<div aria-live="polite">{{pictures}}</div>
+<figcaption>{{caption}}</figcaption>
+</figure>
