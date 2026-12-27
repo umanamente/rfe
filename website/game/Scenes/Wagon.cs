@@ -27,6 +27,8 @@ public sealed class Wagon(int model) : Building
     // The site shows no conduits, so nothing charges the wagon.
     internal readonly WagonGlow Glow = new();
     internal IntVec3 WireNearby => IntVec3.Invalid;
+    // The place is a pose of the planned route, and this wagon has no definition to find a centre with.
+    public override Vector3 DrawPos => default;
 }
 
 /// <summary>Stands in for the light between a conduit and the wagon.</summary>
