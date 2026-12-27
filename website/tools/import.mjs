@@ -98,7 +98,8 @@ save(join(generated, 'decisions.json'), JSON.stringify(groups, null, 1) + '\n');
 const list = directory(demos, pages, new Set(groups.flatMap(g => g.records.filter(r => r.cover).map(r => r.route))));
 
 // The release notes. Their pages show the same texts as Steam, in every language.
-const notes = releases(join(root, '../content/releases'), { address: `${config.site}${config.base}/`, base: config.base, known: list.flatMap(p => [p.page, p.picture]) });
+const small = [...walk(join(root, 'public/releases'))].map(file => posix(join(root, 'public'), file));
+const notes = releases(join(root, '../content/releases'), { address: `${config.site}${config.base}/`, base: config.base, known: [...list.flatMap(p => [p.page, p.picture]), ...small] });
 for (const { version, texts } of notes) for (const { code, body } of texts) save(join(generated, 'releases', version, code + '.md'), body);
 save(join(generated, 'releases.json'), JSON.stringify(notes.map(({ version, date, texts }) => ({ version, date, texts: texts.map(({ body, ...head }) => head) })), null, 1) + '\n');
 
