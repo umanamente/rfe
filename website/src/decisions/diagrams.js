@@ -350,3 +350,6 @@ for (const panel of panels) {
   const fallback = panel.nextElementSibling
   if (fallback?.classList.contains('diagram-fallback')) fallback.hidden = true
 }
+
+// The browser may have looked for the fragment while only the Markdown table was visible.
+if (window.scrollY === 0) document.querySelector('.diagram:target')?.scrollIntoView({ behavior: 'instant' })
