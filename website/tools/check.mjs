@@ -174,7 +174,7 @@ try {
   expect(await page.locator('device-catalog li:visible').count() === build.devices, 'The catalog is incomplete');
   await page.screenshot({ path: join(reports, 'catalog.png') });
 
-  // Release notes: Steam links to one address, which leads every reader to a language and a version.
+  // Release notes: the list has every version. Steam links to one address, which leads every reader to a language and a version.
   for (const { version, texts } of releases) {
     const codes = texts.map(t => t.code), visit = async (locale, hash) => {
       const context = await browser.newContext({ locale }), page = await context.newPage();
@@ -184,9 +184,13 @@ try {
     };
     for (const locale of version === releases[0].version ? ['en-US', 'de-AT', 'zh-TW', 'pt-BR'] : ['en-US']) {
       const { context, path } = await visit(locale, '#' + version), code = choose([locale], codes);
-      expect(path === (version === releases[0].version && code === 'en' ? `releases/#${version}` : place(version, code)), `Release notes ${version} in ${locale} open ${path}`);
+      expect(path === place(version, code), `Release notes ${version} in ${locale} open ${path}`);
       await context.close();
     }
+    const { page: list, path, context: reader } = await visit('de-DE', '');
+    expect(path === 'releases/', `The list of versions opens ${path}`);
+    expect((await list.locator(`[id="${version}"] h2 a`).getAttribute('href'))?.endsWith(place(version, choose(['de-DE'], codes))), `The list of versions does not lead to ${version} in German`);
+    await reader.close();
     const { page: later, context } = await visit('de-DE', '#99.0.0');
     expect(await later.locator('.coming').isVisible(), 'A version that is not on the site yet has no explanation');
     await context.close();

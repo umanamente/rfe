@@ -1,0 +1,12 @@
+{
+  "title": "Release notes",
+  "lead": "All versions of the mod, the newest first. The notes open in your language if they are translated.",
+  "earlier": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-24",
+      "title": "The first public release",
+      "summary": "RimFactory Evolved continues Project RimFactory Revived 3.0.0 on RimWorld 1.7, with better performance, new graphics, 13 languages and fixes for old bugs. Your colony from Revived loads with its machines, storage and drones."
+    }
+  ]
+}

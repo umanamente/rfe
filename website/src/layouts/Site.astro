@@ -2,7 +2,6 @@
 import '../styles/fonts.css';
 import '../styles/page.css';
 import config from '../../../config/site.json';
-import releases from '../generated/releases.json';
 import { defaultLanguage } from '../i18n/ui';
 import SiteLinks from '../components/SiteLinks.astro';
 import Invite from '../components/Invite.astro';
@@ -40,7 +39,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     </header>
     <slot />
     <div lang={frame}><Invite /></div>
-    <footer lang={frame}><span>RimFactory Evolved</span>{releases.length > 0 && <a href={base + '/releases/'}>Release notes</a>}<a href={base + '/trailer/'}>Trailer</a><a href={base + '/credits/'}>Credits</a><span>A mod for RimWorld {config.mod.game}. Not affiliated with Ludeon Studios.</span></footer>
+    <footer lang={frame}><span>RimFactory Evolved</span><a href={base + '/releases/'}>Release notes</a><a href={base + '/trailer/'}>Trailer</a><a href={base + '/credits/'}>Credits</a><span>A mod for RimWorld {config.mod.game}. Not affiliated with Ludeon Studios.</span></footer>
     <script>
       // A scheme is only a set of color values in the style sheet. Help and device pages keep their choice under the same key.
       const buttons = [...document.querySelectorAll<HTMLElement>('.look button')];

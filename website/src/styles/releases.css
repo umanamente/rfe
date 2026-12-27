@@ -33,3 +33,16 @@ main:is(:lang(vi),:lang(el)){--title:Georgia,"Noto Serif",serif;font-family:syst
 .release-bar~*:lang(ko){word-break:keep-all}
 .release-bar~*:lang(ja){word-break:auto-phrase}
 @media(max-width:700px){.languages ul{columns:2}.release>p>img{float:none;width:100%;margin-bottom:12px}}
+
+/* The list of all versions */
+.versions{margin:0;padding:0;list-style:none}
+.versions li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:6px 28px;padding:26px 0;border-top:1px solid var(--rule);scroll-margin-top:12px}
+.versions li:first-child{border-top:0;padding-top:0}
+.versions li>p{display:grid;gap:6px;align-content:start;font-size:15px}
+.versions li>p b{font:700 28px/1.1 var(--title);color:var(--accent-ink)}
+.versions h2{font-size:26px;line-height:1.2;margin-bottom:8px}
+.versions h2 a{text-decoration:none}
+.versions h2 a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:4px}
+.versions div>p{max-width:66ch}
+.versions .where{margin-top:8px;font-size:15px}
+@media(max-width:700px){.versions li{grid-template-columns:1fr}.versions li>p{display:flex;gap:12px;align-items:baseline}.versions h2{font-size:22px}}

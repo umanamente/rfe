@@ -16,7 +16,7 @@ const count = (text: string) => text.replace(/\{(\w+)\}/g, (_, name) => String((
   <main id="main" data-pagefind-body>
     <Disclosure />
     <div class="banner"><div role="img" aria-label="RimFactory Evolved"></div></div>
-    <section class="head"><div><h1>{home.title}</h1><p class="lead">{home.lead}</p><div class="install"><Steam place="home" /><span>Free mod for RimWorld {build.game}{releases.length > 0 && <> · <a href={`${base}/releases/`}>What’s new</a></>} · <a href={`${base}/trailer/`}>Trailer</a></span></div><Download /></div></section>
+    <section class="head"><div><h1>{home.title}</h1><p class="lead">{home.lead}</p><div class="install"><Steam place="home" /><span>Free mod for RimWorld {build.game}{releases.length > 0 && <> · <a href={`${base}/releases/#${releases[0].version}`}>What’s new</a></>} · <a href={`${base}/trailer/`}>Trailer</a></span></div><Download /></div></section>
     <section class="live" aria-label="Live scene">
       <h2>{home.scene.title}</h2>
       <p>{home.scene.text}</p>

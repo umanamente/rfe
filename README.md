@@ -44,6 +44,8 @@ node tools/import/sync.mjs HEAD
 
 The argument refers to the **mod checkout**. An explicit commit ID also works. Omitting the argument refreshes the pinned version. See the [authoring guide](docs/README.md) and [website checks](website/README.md).
 
+The page [Release notes](https://umanamente.github.io/rfe/releases/) lists all versions. A new version appears there by itself with the title and the first paragraph of its notes. Versions without notes in the mod, such as 1.0.0, are described in [content/pages/releases.json](content/pages/releases.json).
+
 ### Prepare the next version of the mod
 
 The live scenes compile the code of the mod with stand-ins for the game in `website/game/Shim`. New code can need new stand-ins, and a new function can need a new text in `content/guide`. Such changes would break the site while it still shows the present version, so they wait in the branch `next`.
