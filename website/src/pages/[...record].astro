@@ -2,7 +2,7 @@
 /** Decisions and the project history, as they stand in the mod, and the articles that only the site has. */
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import build from '../generated/build.json';
-import groups from '../generated/decisions.json';
+import { grouped, recommended } from '../decisions/catalog.js';
 import Site from '../layouts/Site.astro';
 import { finished } from '../seo.js';
 import '../styles/panels.css';
@@ -18,19 +18,44 @@ interface Props { entry: CollectionEntry<'library'> }
 const { entry } = Astro.props;
 const { title, description, source, edit, route } = entry.data;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const all = groups.flatMap(g => g.records.map(r => ({ ...r, group: g.name }))), at = all.findIndex(r => r.route === route), record = all[at];
+const record = recommended.find(r => r.route === route);
+function neighbours(order: typeof recommended) {
+  const at = order.findIndex(r => r.route === route);
+  return [order[at - 1], order[at + 1]];
+}
 const { Content } = await render(entry);
 ---
 <Site {title} {description} section="decisions" date={record && finished(record.date)} image={record?.share ?? undefined}>
   <main id="main" data-pagefind-body>
     <p class="crumb" data-pagefind-ignore><a href={`${base}/decisions/`}>Behind the Scenes</a>{record && <><span>{record.group}</span><span>{record.date} 2026</span></>}</p>
     <article class="text record"><h1>{title}</h1><Content /></article>
-    {record && <nav class="next" aria-label="More stories" data-pagefind-ignore>
-      {[all[at - 1], all[at + 1]].map((r, i) => r ? <a href={`${base}/${r.route}/`}><small>{i ? 'Next' : 'Previous'}</small><b>{r.title}</b></a> : <span />)}
-    </nav>}
+    {record && [recommended, grouped].map(order => (
+      <nav class="next" aria-label="More stories" data-pagefind-ignore data-order={order === grouped ? 'subjects' : 'recommended'} hidden={order === grouped}>
+        {neighbours(order).map((r, i) => r ? (
+          <a href={`${base}/${r.route}/`} data-subject={r.subject}><small>{i ? 'Next' : 'Previous'}</small><b>{r.title}</b></a>
+        ) : <span />)}
+      </nav>
+    ))}
     {(edit || build.repository) && <p class="crumb" data-pagefind-ignore><a href={edit ?? `${build.repository}/blob/${build.revision}/${source}`}>This article in the {edit ? 'site' : 'mod'}’s repository</a></p>}
   </main>
   <script>
+    // Preserve the reader's order and filter through the story links and breadcrumb.
+    const query = new URLSearchParams(location.search);
+    const subject = query.get('subject');
+    const order = query.get('view') === 'subjects' || subject ? 'subjects' : 'recommended';
+    const options = new URLSearchParams();
+    for (const key of ['view', 'subject', 'layout', 'summaries']) {
+      if (query.has(key)) options.set(key, query.get(key)!);
+    }
+    for (const nav of document.querySelectorAll<HTMLElement>('.next[data-order]')) {
+      nav.hidden = nav.dataset.order !== order;
+      if (nav.hidden) continue;
+      document.querySelector<HTMLAnchorElement>('.crumb a')!.search = options.toString();
+      for (const a of nav.querySelectorAll('a')) {
+        if (subject && a.dataset.subject !== subject) a.replaceWith(document.createElement('span'));
+        else a.search = options.toString();
+      }
+    }
     if (document.querySelector('.panel .diagram')) import('../decisions/diagrams.js');
     if (document.querySelector('.panel:not(:has(.diagram))')) import('../decisions/panels.js');
   </script>

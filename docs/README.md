@@ -13,6 +13,8 @@ Write documentation about code, gameplay or an architectural choice in the mod. 
 
 Texts under `Docs/Gamers/` become the help and device pages. `Docs/maintainers/ADR/` becomes `decisions/`, and `History/README.md` becomes `history/`. The other maintainer pages stay in the mod's repository. A new decision needs a row in the index in `ADR/README.md`, otherwise the import stops. Its first picture becomes the cover, and the line `<!-- summary: … -->` below its title becomes the description of the page.
 
+[The reading order](../config/decision-order.json) controls the Behind the Scenes index. Put the final part of an article URL in `recommended` and a section anchor in `subjects`, both without slashes or a hash. The first three recommended articles of each subject appear in its preview. Articles and subjects without a listed position follow in the order of the mod’s index. The website keeps the original ADR numbers.
+
 ## Add an illustration
 
 1. Reuse an existing texture by linking to its relative path in the mod. Put a new illustration in `assets/<medium>/<subject>/` here. Keep new subject folders as specific as the collection needs. Record image credits and identify studies and historical reproductions in the article.

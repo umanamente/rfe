@@ -161,6 +161,24 @@ try {
   await page.goto(origin + 'decisions/');
   await page.locator('.look [data-scheme="dark"]').click();
   await page.screenshot({ path: join(reports, 'decisions-dark.png') });
+  const groups = data('decisions.json');
+  const listed = () => page.locator('#results .tiles a:visible').evaluateAll(links =>
+    links.map(a => a.pathname.split('/').at(-2)).join(','));
+  const slugs = items => items.map(r => r.route.split('/').at(-1)).join(',');
+  expect(await listed() === slugs([...records].sort((a, b) => a.rank - b.rank)), 'Wrong recommended reading order');
+  await page.click('#by-subject');
+  expect(await listed() === slugs(groups.flatMap(g => g.records.slice(0, 3))), 'Wrong subject previews');
+  await page.click('#expand');
+  expect(await listed() === slugs(records), 'Expanding subjects lost articles or changed their order');
+  await page.click('#list');
+  await page.check('#summaries');
+  await page.selectOption('#subject', groups[0].id);
+  expect(await listed() === slugs(groups[0].records), 'A subject filter should show the whole subject');
+  await page.locator('#results .tiles a:visible').first().click();
+  await page.locator('nav.next[data-order="subjects"]').waitFor();
+  await page.locator('.crumb a').first().click();
+  await page.locator('.decision-index .options').waitFor();
+  expect(await listed() === slugs(groups[0].records) && await page.isChecked('#summaries'), 'Returning from a story lost the selection');
   await page.reload();
   expect(await page.evaluate(() => document.body.dataset.scheme) === 'dark', 'A page of the guide does not keep the color scheme');
   await page.goto(origin + 'help/');
