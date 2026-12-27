@@ -98,6 +98,8 @@ namespace RimWorld
         }
     }
     public class Building_TurretGun : Building { public Thing gun; }
+    /// <summary>A post for a gunner. Nobody mans the guns of the scenes.</summary>
+    public class CompMannable : ThingComp { public bool MannedNow => ManningPawn != null; public Pawn ManningPawn => null; }
     public class CompChangeableProjectile : ThingComp
     {
         public ThingDef LoadedShell { get; private set; }
