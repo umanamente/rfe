@@ -37,7 +37,7 @@
       <tr><th>Durability</th><td>{{RFE_WagonPlatform.hp}}</td><td>{{RFE_WagonCourier.hp}}</td><td>{{RFE_WagonCaravan.hp}}</td></tr>
       <tr><th>Construction skill</th><td>{{RFE_WagonPlatform.build}}</td><td>{{RFE_WagonCourier.build}}</td><td>{{RFE_WagonCaravan.build}}</td></tr>
       <tr><th>Work</th><td>{{RFE_WagonPlatform.work}}</td><td>{{RFE_WagonCourier.work}}</td><td>{{RFE_WagonCaravan.work}}</td></tr>
-      <tr><th>Fuel</th><td>Chemfuel, {{RFE_WagonPlatform.fuel}}</td><td>Chemfuel, {{RFE_WagonCourier.fuel}}</td><td>Chemfuel, {{RFE_WagonCaravan.fuel}}</td></tr>
+      <tr><th>Energy</th><td>Chemfuel, {{RFE_WagonPlatform.fuel}}</td><td>Battery, or chemfuel, {{RFE_WagonCourier.fuel}}</td><td>Battery, or chemfuel, {{RFE_WagonCaravan.fuel}}</td></tr>
       <tr><th>Research</th><td>{{RFE_WagonPlatform.research}}</td><td>{{RFE_WagonCourier.research}}</td><td>{{RFE_WagonCaravan.research}}</td></tr>
     </tbody>
   </table></div>
@@ -55,10 +55,12 @@
       <tr><th>Cargo bed</th><td>More slots for material.</td></tr>
       <tr><th>Hydraulic jacks</th><td>Parks and leaves faster.</td></tr>
       <tr><th>Fuel system</th><td>Drives farther with the same fuel.</td></tr>
+      <tr><th>Battery</th><td>Holds more energy and charges from conduits farther away. For couriers and caravans.</td></tr>
       <tr><th>Terrain tyres</th><td>Loses less speed on rough ground. For the construction wagon.</td></tr>
       <tr><th>Receiver and controller</th><td>Faster wireless delivery and more linked storage units.</td></tr>
       <tr><th>Two-way gateway</th><td>Sends extra cargo back to linked storage.</td></tr>
       <tr><th>Network refueling</th><td>Takes chemfuel from linked storage.</td></tr>
+      <tr><th>Power link</th><td>Charges the battery from linked storage, without a conduit nearby.</td></tr>
     </tbody>
   </table></div>
 
@@ -67,12 +69,13 @@
     <li><b>Build it.</b> All wagons share one button in the <b>Industrial</b> menu. The whole wagon must fit on free ground.</li>
     <li><b>Load it.</b> Open <b>Supplies</b>. <b>Auto-fill free slots</b> watches the plans nearby and orders what is missing. You can also pin a material.</li>
     <li><b>Send it.</b> Press <b>Move wagon</b> and choose a place. Couriers and caravans can also use <b>Automatic dispatch</b>. <button class="try" data-do="auto=0">Only my orders</button></li>
+    <li><b>Charge it.</b> Couriers and caravans charge from a powered conduit within {{code.wireReach}} cells, parked or on the way. If the battery is low, they choose a route along the conduits.</li>
     <li><b>Link the storage.</b> For wireless delivery open <b>Links</b>, connect a powered digital or archival storage unit and turn on <b>Wireless delivery</b>. You can keep a reserve in storage. <button class="try" data-do="model=2;auto=1">See wireless delivery</button></li>
   </ol>
 
   <h2>If something goes wrong</h2>
   <dl class="faults">
-    <div><dt>It does not leave</dt><dd>It needs chemfuel. It also waits while a colonist or a drone still uses its cargo.</dd></div>
+    <div><dt>It does not leave</dt><dd>It needs chemfuel, or a charged battery. The wagon window says why it waits. It also waits while a colonist or a drone still uses its cargo.</dd></div>
     <div><dt>It finds no way</dt><dd>The whole wagon must fit through every gap and on the place where it parks. The construction wagon cannot pass doors.</dd></div>
     <div><dt>It cannot turn</dt><dd>Widen the corner or upgrade the steering. <button class="try" data-do="steer=2">Try both axles</button></dd></div>
     <div><dt>It carries the wrong material</dt><dd>Check the pins and the auto-fill in <b>Supplies</b>.</dd></div>

@@ -34,11 +34,12 @@ const chips = { basicChips: 'basic AI chip', cores: 'advanced AI core', qubits: 
 /** Numbers that the mod keeps in its code. The build stops when the code no longer looks like this. */
 const code = {
   storagePower: ['Core/Framework/Utilities/MachineNumbers.cs', /StoragePowerPerStack = (\d+);/],
-  engineSlowest: ['Modules/Logistics/Wagons/Code/Buildings/Wagon.cs', /Speed => Level\(Module\.Engine\) switch \{ 0 => ([\d.]+)f/],
-  engineFastest: ['Modules/Logistics/Wagons/Code/Buildings/Wagon.cs', /Speed => Level\(Module\.Engine\) switch \{.*_ => ([\d.]+)f/],
-  courierSlots: ['Modules/Logistics/Wagons/Code/Buildings/Wagon.cs', /Capacity => Network \? (\d+) \+/],
-  wagonSlots: ['Modules/Logistics/Wagons/Code/Buildings/Wagon.cs', /Capacity => Network.*switch \{ 0 => (\d+)/],
-  wagonMostSlots: ['Modules/Logistics/Wagons/Code/Buildings/Wagon.cs', /Capacity => Network.*_ => (\d+) \}/],
+  engineSlowest: ['Modules/Logistics/Wagons/Code/Supply/WagonEconomy.cs', /Speed\(int level\) => level switch \{ 0 => ([\d.]+)f/],
+  engineFastest: ['Modules/Logistics/Wagons/Code/Supply/WagonEconomy.cs', /Speed\(int level\) => level switch \{.*_ => ([\d.]+)f/],
+  courierSlots: ['Modules/Logistics/Wagons/Code/Supply/WagonEconomy.cs', /Slots\(.*=> network \? (\d+) \+/],
+  wagonSlots: ['Modules/Logistics/Wagons/Code/Supply/WagonEconomy.cs', /Slots\(.*switch \{ 0 => (\d+)/],
+  wagonMostSlots: ['Modules/Logistics/Wagons/Code/Supply/WagonEconomy.cs', /Slots\(.*_ => (\d+) \}/],
+  wireReach: ['Modules/Logistics/Wagons/Code/Supply/WagonEconomy.cs', /WireReach\(int level\) => (\d+) \+/],
   dronePower: ['Modules/Drones/Code/Buildings/Building_DroneStationRefuelable.cs', /"Drone Count\", .*\* (\d+)/],
   memorialChance: ['Modules/Memorials/Code/PRFGameComponent.Memorials.cs', /Rand\.Chance\(([\d.]+)f\)/],
 };
