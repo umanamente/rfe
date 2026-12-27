@@ -1,6 +1,6 @@
 /** Checks the built site in Chrome: links, live scenes, pictures, search, both schemes and the phone layout. */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { choose, place } from '../src/releases/choose.mjs';
 import { launch, serve, software } from './browser.mjs';
 import { config, posix, root, walk } from './lib.mjs';
@@ -12,6 +12,8 @@ const expect = (ok, message) => { if (!ok) failures.push(message); return ok; };
 const data = name => JSON.parse(readFileSync(join(root, 'src/generated', name), 'utf8'));
 const build = data('build.json'), articles = data('guide.json').map(a => a.id), records = data('decisions.json').flatMap(g => g.records), releases = data('releases.json');
 const translated = new Map(releases.flatMap(r => r.texts.map(t => [place(r.version, t.code) + 'index.html', t.code])));
+// Notes of one version can have the same title in two variants of a language, such as es and es-419.
+const variants = (a, b) => [a, b].every(f => translated.has(f)) && dirname(dirname(a)) === dirname(dirname(b)) && translated.get(a).split('-')[0] === translated.get(b).split('-')[0];
 
 // Every internal link and resource must exist below the base path.
 const files = new Set([...walk(dist)].map(f => posix(dist, f)));
@@ -32,7 +34,7 @@ for (const file of files) {
     expect(title && about && text.split('</head>')[0].split('<title>').length === 2 && text.split('name="description"').length === 2, `${file}: needs one title and one description`);
     expect(picture && files.has(picture.slice(`${config.site}${config.base}/`.length)), `${file}: the picture for link previews is missing: ${picture}`);
     expect(canonical && files.has(canonical.slice(`${config.site}${config.base}/`.length) + 'index.html'), `${file}: wrong canonical address ${canonical}`);
-    if (own) for (const words of [title, about]) { expect(!heads.has(words), `${file}: the same title or description as ${heads.get(words)}: ${words}`); heads.set(words, file); }
+    if (own) for (const words of [title, about]) { expect(!heads.has(words) || variants(file, heads.get(words)), `${file}: the same title or description as ${heads.get(words)}: ${words}`); heads.set(words, file); }
     try { JSON.parse(tag(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)); } catch { expect(false, `${file}: the data for search engines cannot be read`); }
   }
   // The button "Source Code" is the only link to the mod while it is private.
