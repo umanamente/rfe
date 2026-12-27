@@ -75,6 +75,11 @@ export function libraryMedia({ promo, mod, output, cache, repositories, base, sh
       const { width, pageHeight, height, hasAlpha } = await sharp(result, { animated: true }).metadata();
       Object.assign(entry, { width, height: pageHeight ?? height, alpha: hasAlpha });
     }
+    // Reserve the chart's space before lazy loading. Otherwise a link to the diagram below it jumps.
+    if (sharp && /\.svg$/i.test(file)) {
+      const { width, height } = await sharp(data).metadata();
+      Object.assign(entry, { width, height });
+    }
     Object.assign(entry, { before: data.length, bytes: result.length });
     writeFileSync(path, result);
   }

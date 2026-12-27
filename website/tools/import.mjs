@@ -14,6 +14,7 @@ import * as guide from './guide.mjs';
 import { checkout, config, posix, root, save, walk } from './lib.mjs';
 import { numbers } from './numbers.mjs';
 import { decisionPanels, figures } from './panels.mjs';
+import { augerMeshes, insertStudy, placements, studyImages, wagonPrices } from './studies.mjs';
 import { releases } from './releases.mjs';
 import { descriptions } from '../../tools/publishing/steam.mjs';
 
@@ -54,9 +55,22 @@ for (const file of files) {
 const saved = await media.finish(), pictures = new Map([...media.outputs.values()].map(e => [e.url, e]));
 for (const [name, file] of panels.frames) save(join(root, 'public/library/frames', name),
   readFileSync(file, 'utf8').replace(/<head>|(?=<title>)/, tag => tag + (config.indexed ? '' : '<meta name="robots" content="noindex, nofollow">')));
-for (const { page, file, shown, head } of pages) save(
-  isLibrary(page) ? join(generated, 'library', page + '.md') : join(content, page + (basename(file) === 'README.md' ? '/index.md' : '.md')),
-  `---\n${Object.entries(head).filter(([, v]) => v).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join('\n')}\n---\n\n${media.present(page.startsWith('decisions/') ? figures(shown, basename(page), url => pictures.get(url)) : shown)}`);
+save(join(generated, 'study-images.json'), JSON.stringify(await studyImages(root, mod, config.base, pictures, sharp)));
+save(join(generated, 'auger-meshes.json'), JSON.stringify(augerMeshes(root, mod)));
+save(join(generated, 'wagon-prices.json'), JSON.stringify(wagonPrices(root, mod)));
+const pending = new Set(Object.keys(placements));
+for (const { page, file, shown, head } of pages) {
+  let body = shown;
+  if (page.startsWith('decisions/')) {
+    const article = basename(page);
+    body = insertStudy(article, figures(shown, article, url => pictures.get(url)));
+    if (pending.delete(article)) panels.count++;
+  }
+  save(
+    isLibrary(page) ? join(generated, 'library', page + '.md') : join(content, page + (basename(file) === 'README.md' ? '/index.md' : '.md')),
+    `---\n${Object.entries(head).filter(([, v]) => v).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join('\n')}\n---\n\n${media.present(body)}`);
+}
+if (pending.size) throw Error('Missing articles for interactive diagrams: ' + [...pending].join(', '));
 
 // The credits and licenses of the mod, for the credits page.
 const credits = parse(readFileSync(join(mod, 'CREDITS.md'), 'utf8')).body;

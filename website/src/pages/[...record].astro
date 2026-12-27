@@ -57,6 +57,12 @@ const { Content } = await render(entry);
       }
     }
     if (document.querySelector('.panel .diagram')) import('../decisions/diagrams.js');
-    if (document.querySelector('.panel:not(:has(.diagram))')) import('../decisions/panels.js');
+    if (document.querySelector('.panel:not([data-study]):not(:has(.diagram))')) import('../decisions/panels.js');
+    const slot = document.querySelector<HTMLElement>('[data-study]');
+    if (slot) {
+      const modules = import.meta.glob<{ default: (root: HTMLElement) => void }>('../decisions/studies/*.js');
+      const load = modules['../decisions/studies/' + slot.dataset.study + '.js'];
+      load().then(({ default: mount }) => mount(slot));
+    }
   </script>
 </Site>
