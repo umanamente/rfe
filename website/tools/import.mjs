@@ -6,6 +6,8 @@ import sharp from 'sharp';
 import { isLibrary, links, parse, route, unlink } from '../../tools/import/documentation/markdown.mjs';
 import { libraryMedia } from '../../tools/import/documentation/media.mjs';
 import { asides } from './asides.mjs';
+import order from '../../config/decision-order.json' with { type: 'json' };
+import { readingOrder } from './decision-order.mjs';
 import { directory } from './directory.mjs';
 import { gameTextures } from './game-code.mjs';
 import * as guide from './guide.mjs';
@@ -68,7 +70,7 @@ save(join(generated, 'licenses.json'), JSON.stringify([join(mod, 'LICENSE'), ...
 const index = pages.find(p => p.page === 'decisions'), records = pages.filter(p => p.page.startsWith('decisions/'));
 mkdirSync(join(root, 'public/library/covers'), { recursive: true });
 const groups = [];
-async function entry(record, decision, date) {
+async function entry(record, decision, date, number = null) {
   const cover = [...record.text.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)(?!\]\(https:\/\/youtu\.be\/)/g)].map(m => pictures.get(m[1])).find(e => e);
   if (cover) await sharp(join(root, 'public/library', cover.target)).resize(640, 360, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 78 })
     .toFile(join(root, 'public/library/covers', basename(record.page) + '.webp'));
@@ -76,7 +78,8 @@ async function entry(record, decision, date) {
   if (cover) await sharp(await sharp(join(root, 'public/library', cover.target)).resize(1200, 630, { fit: 'inside', withoutEnlargement: true }).png().toBuffer())
     .resize(1200, 630, { fit: 'contain', background: '#16302f', kernel: 'lanczos3', withoutEnlargement: false }).flatten({ background: '#16302f' }).jpeg({ quality: 84 })
     .toFile(join(root, 'public/library/covers', basename(record.page) + '.jpg'));
-  return { route: record.page, title: record.head.title, decision: decision === record.head.title ? null : decision, date, cover: Boolean(cover), share: cover ? { path: `library/covers/${basename(record.page)}.jpg`, width: 1200, height: 630 } : null };
+  return { route: record.page, title: record.head.title, number, description: record.head.description,
+    decision: decision === record.head.title ? null : decision, date, cover: Boolean(cover), share: cover ? { path: `library/covers/${basename(record.page)}.jpg`, width: 1200, height: 630 } : null };
 }
 for (const line of index.text.split('\n')) {
   const name = /^### (.+)$/.exec(line)?.[1];
@@ -85,7 +88,7 @@ for (const line of index.text.split('\n')) {
   if (!row) continue;
   const record = records.find(r => row[3] === `${config.base}/${r.page}/`);
   if (!record) throw Error(`The index of decisions names an unknown article: ${row[3]}`);
-  groups.at(-1).records.push(await entry(record, row[2], row[4]));
+  groups.at(-1).records.push(await entry(record, row[2], row[4], row[1]));
 }
 for (const record of records.filter(r => own.has(r.file))) {
   const { section, date, decision } = record.fields, group = groups.find(g => g.name === section);
@@ -95,7 +98,7 @@ for (const record of records.filter(r => own.has(r.file))) {
 const listed = new Set(groups.flatMap(g => g.records.map(r => r.route)));
 const lost = records.filter(r => !listed.has(r.page));
 if (lost.length) throw Error(`Missing in the index of decisions: ${lost.map(r => r.file).join(', ')}`);
-save(join(generated, 'decisions.json'), JSON.stringify(groups, null, 1) + '\n');
+save(join(generated, 'decisions.json'), JSON.stringify(readingOrder(groups, order), null, 1) + '\n');
 const list = directory(demos, pages, new Set(groups.flatMap(g => g.records.filter(r => r.cover).map(r => r.route))));
 
 // The release notes. Their pages show the same texts as Steam, in every language.

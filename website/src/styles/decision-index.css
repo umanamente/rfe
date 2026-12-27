@@ -1,0 +1,78 @@
+/* The two reading orders share the same links. */
+.decision-index{
+ .headline{margin:12px 0 25px}
+ .headline .lead{max-width:76ch;font-size:18px}
+ .headline h1{margin-bottom:10px;font-size:clamp(35px,4.8vw,55px)}
+ .controls,.pair,.meta,.meta label,.extras,.group-head{display:flex;align-items:center;flex-wrap:wrap}
+ .controls,.meta{justify-content:space-between;gap:12px}
+ .controls{padding-top:16px;border-top:1px solid var(--rule)}
+ .pair{gap:2px;border-radius:7px;padding:3px;background:var(--card)}
+ .pair button,select{border-radius:5px;font:500 15px/1.4 var(--font);min-height:38px}
+ .pair button{padding:7px 15px;border:0;background:transparent}
+ .pair button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+ .pair button[aria-pressed=false]:hover{background:var(--rule)}
+ select{color:var(--ink);background:var(--bg);padding:6px 10px;flex:1;max-width:365px;border:1px solid var(--rule);height:43px}
+ .meta{margin:16px 0 18px;font-size:14px}
+ .meta label{gap:6px;cursor:pointer}
+ .meta input{width:16px;height:16px;accent-color:var(--ink)}
+ .extras{gap:10px 20px}
+ .extras button,.more{color:var(--link);font-weight:600;font-size:14px}
+ .extras button{background:none;border:0;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px;padding:4px 0}
+ .group{margin:0 0 32px;border-top:1px solid var(--rule)}
+ .group-head{margin:0 0 16px;gap:8px 12px}
+ .group h2{font-size:clamp(22px,2.1vw,28px);line-height:1.2}
+ .ordinal{font:650 18px/1.2 var(--font);color:var(--accent-ink);font-variant-numeric:tabular-nums}
+ .quantity{font-size:14px;opacity:.76}
+ .more{margin-left:auto;background:transparent;border:1px solid var(--rule);padding:6px 12px;border-radius:6px}
+ .more:hover,.extras button:hover{background:var(--rule)}
+ .more:after{content:'＋';margin-left:9px}
+ .more[aria-expanded=true]:after{content:'−'}
+ .tiles{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:30px}
+ .tiles a{position:relative}
+ .tiles .cover i{font-size:clamp(18px,2vw,30px);padding:12px;overflow-wrap:anywhere}
+ #stories .cover i{padding-top:32px}
+ .pos{position:absolute;top:10px;left:10px;font:600 15px/1 var(--font);background:var(--bg);padding:6px 8px;border-radius:5px;box-shadow:0 1px 4px #0002}
+ .topic{font-size:13px;color:var(--accent-ink);font-weight:600;line-height:1.35;display:block;margin:5px 0 3px}
+ .tiles b{display:block}
+ .tiles span{display:block;max-width:72ch;margin-top:5px}
+ .group .topic,.group .pos,.number,#results:not(.summaries) .blurb,.summaries .caption{display:none}
+ .tail{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:42px}
+ .compact{
+  .tiles{display:block}
+  .tiles a{display:grid;padding:12px 0;grid-template-columns:44px 1fr 92px;align-items:center;gap:11px;border-bottom:1px solid var(--rule)}
+  .cover{display:none}
+  .pos{display:block;position:static;box-shadow:none;background:transparent;padding-left:0;font-size:19px;font-variant-numeric:tabular-nums}
+  .topic{margin-top:0}
+  .tiles b{font-size:17px}
+  .number{display:block;font-weight:500;line-height:1.45;text-align:right;font-size:13px}
+  .group{margin-bottom:20px;border-top:0;background:none;padding:0}
+  .group-head{background:var(--card);padding:12px 14px;margin:0;border-radius:6px}
+  .group h2{font-size:21px}
+ }
+ @media(max-width:979px){
+  #stories{grid-template-columns:repeat(2,minmax(0,1fr))}
+  select{order:3;flex:1 1 100%;max-width:100%}
+  .group .tiles{gap:20px 14px}
+  .group .tiles b{font-size:16px}
+  .group .tiles .cover i{font-size:16px;padding:7px}
+ }
+ @media(max-width:680px){
+  #stories,.group .tiles{grid-template-columns:1fr;row-gap:19px}
+  .pair{flex:1 0 100%}
+  .pair button{flex:1;padding-inline:4px;font-size:14px}
+  .controls{gap:8px}
+  select{order:1}
+  .controls .pair:last-child{order:2}
+  .headline .lead{font-size:16px}
+  .group-head{display:grid;grid-template-columns:auto 1fr auto;gap:9px}
+  .group h2{grid-column:2/-1;font-size:21px}
+  .quantity{grid-column:2}
+  .group{margin-bottom:26px}
+  .more{padding:6px 9px}
+  .extras{width:100%;justify-content:space-between}
+  .meta{gap:5px}
+  .compact .group-head{padding:10px}
+  .compact .tiles a{grid-template-columns:31px 1fr;gap:6px}
+  .compact .number{grid-column:2;text-align:left}
+ }
+}

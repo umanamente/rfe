@@ -261,7 +261,6 @@ body[data-page=factory]{--aspect:2.05}
 /* Decisions */
 .jump{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:16px;font-weight:500}
 .jump a{text-underline-offset:4px;text-decoration-color:var(--accent)}
-.shelf-of-records h2{font-size:clamp(24px,2.4vw,32px);margin:1.6em 0 .6em}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px 20px}
 .tiles a{display:grid;gap:6px;align-content:start;text-decoration:none}
 .tiles .cover{aspect-ratio:16/9;background:var(--mat);border-radius:8px;overflow:hidden}
