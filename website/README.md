@@ -51,6 +51,19 @@ The articles stay plain Markdown in the mod, and GitHub shows them with ordinary
 
 `content/decisions/<article>.html` has the same mark above the HTML of each panel. Pictures there are named `media/<file>`, and `content/manifests/decisions/media.json` tells where each file is. A mark without a panel only names the figure. A panel without its mark stops the build.
 
+### Interactive simulations
+
+A simulation sits beside the example it explains. The original text, figures and tables remain readable with scripts off.
+The link to the controls is the article address followed by `#interactive`.
+
+1. Set the position in `tools/studies.mjs`. Prefer an existing named figure. The import checks that there is one matching block.
+2. In `src/decisions/studies/<article>.js`, export a panel with `study()`. Only the matching article loads it. The shared controls, playback and drawing helpers live in `src/decisions/study.js`.
+3. Run `npm run all`. The browser check opens the controls, changes the scene and resets it. Check a small screen and both themes as well.
+
+The drill viewer gets three archived meshes from `assets/models/decisions/` and the selected mesh from the pinned mod.
+The importer compiles `tools/WagonPrices.cs` with that same revision of `WagonEconomy.cs` to get the purchase prices, upgrade costs and level limits.
+Images come from the existing article library and from the wagon icons of the mod. Regenerate these inputs with `npm run texts`.
+
 ## Letters and terms in the decisions
 
 A quote in an article begins with a line in bold. GitHub shows it as an ordinary quote, and `tools/asides.mjs` gives it another form on the site:

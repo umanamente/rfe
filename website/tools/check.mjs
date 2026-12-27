@@ -105,6 +105,30 @@ try {
         const broken = (await Promise.all(images.map(i => i.decode().then(() => null, () => i.src)))).filter(Boolean);
         return { count: images.length + article.querySelectorAll('video').length, broken };
       });
+      // Each diagram is a separate async chunk. Check the mounted controls, not an empty slot.
+      const study = page.locator('article [data-study]');
+      if (await study.count()) {
+        await study.locator('.stage > :first-child').first().waitFor({ state: 'visible', timeout: 10000 });
+        const result = await study.evaluate(root => {
+          const scene = () => {
+            // A rotating mesh changes the pixels without changing the canvas markup.
+            const canvases = [...root.querySelectorAll('.stage canvas')];
+            return canvases.length ? canvases.map(c => c.toDataURL()).join() : root.querySelector('.stage').innerHTML;
+          };
+          const before = scene();
+          const control = root.querySelector('.controls input')
+            ?? root.querySelector('.controls button[aria-pressed="false"]')
+            ?? root.querySelector('.controls button[aria-pressed]');
+          if (control.type === 'range') {
+            control.value = control.value === control.max ? control.min : control.max;
+            control.dispatchEvent(new Event('input', { bubbles: true }));
+          } else control.click();
+          const changed = scene() !== before;
+          root.querySelector('.reset').click();
+          return { changed, restored: scene() === before };
+        });
+        expect(result.changed && result.restored, record.route + ': simulation or reset has no effect');
+      }
       // Every button, list and slider of the interactive panels must work.
       const { panels, idle } = await page.evaluate(() => {
         const idle = [];
