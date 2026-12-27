@@ -16,12 +16,12 @@ export function checkout(ref = config.mod.revision) {
   if (process.env.MOD_SOURCE) return { revision: 'working-copy', path: resolve(process.env.MOD_SOURCE) };
   const revision = git('rev-parse', '--verify', '--end-of-options', `${ref}^{commit}`).toString().trim();
   const target = join(root, '.cache', 'mod', revision);
-  if (!existsSync(join(target, '.ready'))) {
+  if (!existsSync(join(target, '.complete'))) {
     rmSync(join(root, '.cache', 'mod'), { recursive: true, force: true });
     mkdirSync(target, { recursive: true });
-    const archive = git('archive', '--format=tar', revision, 'Docs', 'Core', 'Modules', 'Compatibility', 'CREDITS.md', 'LICENSE', 'LICENSES');
+    const archive = git('archive', '--format=tar', revision, 'Docs', 'Core', 'Modules', 'Compatibility', 'Build/Release', 'CREDITS.md', 'LICENSE', 'LICENSES');
     execFileSync('tar', ['-x', '-C', target], { input: archive });
-    writeFileSync(join(target, '.ready'), '');
+    writeFileSync(join(target, '.complete'), '');
   }
   return { revision, path: target };
 }

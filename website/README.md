@@ -70,6 +70,10 @@ Almost all articles come from the mod. An article about something else, such as 
 
 Pictures on lines that follow each other, with a caption below, become one figure. Two to five of them stand in a row, as small as the column needs. `figures()` in `tools/panels.mjs` does this, so a new article needs no work here. `src/styles/figures.css` has the sizes. It names the figures that need another layout, such as wide screenshots, by their mark: `[data-figure="dark-ports"]`.
 
+## Release notes for Steam
+
+The page `/steam/notes/` copies the translated notes of the newest version, and the author pastes them into the change notes on Steam. Nothing links to it. `tools/steam_notes.py` makes the texts with the mod's own converter. Steam gives a version its number only after the upload, so the page asks for the link to the form or takes the number from its address: `/steam/notes/#1798332523`.
+
 ## Films on YouTube
 
 A picture that links to `https://youtu.be/<id>` becomes the player of YouTube. GitHub shows the picture, and a click on it opens YouTube.
