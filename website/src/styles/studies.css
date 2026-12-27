@@ -499,8 +499,9 @@
     }
     th,
     td {
-      font-size: 12px;
-      padding: 6px 3px;
+      overflow-wrap: normal;
+      font-size: clamp(10px, 3.15vw, 12px);
+      padding: 6px 2px;
     }
     .prompt,
     .note {
