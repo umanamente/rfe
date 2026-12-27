@@ -24,6 +24,15 @@ public sealed class Wagon(int model) : Building
     internal int Range => Level(Module.Tank) switch { 0 => 30, 1 => 36, 2 => 41, _ => 45 };
     internal float Speed => Level(Module.Engine) switch { 0 => 1.5f, 1 => 1.8f, 2 => 2.1f, _ => 2.3f };
     internal IReadOnlyList<Thing> DisplayCargo(IEnumerable<Thing> contents) => contents.ToList();
+    // The site shows no conduits, so nothing charges the wagon.
+    internal readonly WagonGlow Glow = new();
+    internal IntVec3 WireNearby => IntVec3.Invalid;
+}
+
+/// <summary>Stands in for the light between a conduit and the wagon.</summary>
+internal sealed class WagonGlow
+{
+    internal void Draw(Wagon owner, Map map, IntVec3 position, Vector3 wagon, IntVec3 source) { }
 }
 
 internal static class WagonRoad
@@ -51,6 +60,10 @@ internal sealed class WagonTransit
     }
     internal bool Spawned => true;
     internal bool Continuous => true;
+    internal bool Charging => false;
+    internal IntVec3 Wire => IntVec3.Invalid;
+    internal Map Map => Vehicle.Map;
+    internal IntVec3 Position => Vehicle.Position;
     internal bool Cutting => CuttingCell.IsValid;
     internal bool Done => clock >= schedule.Duration;
     internal double Left => schedule.Duration - clock;
