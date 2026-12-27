@@ -1,0 +1,140 @@
+---
+/**
+ * Texts that the author pastes into Steam by hand, one form for each language. A click copies the text and opens the form.
+ * The browser remembers which texts are done. A text that changed since then is open again.
+ */
+interface Props {
+  /** The key of the saved progress, such as "descriptions". */
+  id: string;
+  /**
+   * The form on Steam. The number of the language goes to its end. When "{stamp}" stands in it, Steam gives this number only after
+   * the upload: the page then asks for the link with it, or takes it from its own address, such as #1798332523.
+   * The text in the slot explains where to find the link.
+   */
+  address: string;
+  /** In the order of the work. `number` is Steam's own number of the language, `note` stands beside the name. */
+  languages: { number: number; code: string; name: string; text: string; note?: string }[];
+}
+const { id, address, languages } = Astro.props;
+---
+<div class="paste" data-id={id} data-address={address}>
+  {address.includes('{stamp}') && <div class="work ask">
+    <label for={`${id}-link`}><b>Link to the form</b></label>
+    <slot />
+    <input id={`${id}-link`} type="text" spellcheck="false" autocomplete="off" placeholder={address.split('{stamp}')[0] + '…'} />
+    <p class="fits" role="status"></p>
+  </div>}
+  <div class="work">
+    <button type="button" class="forward" disabled>Start</button>
+    <p class="said" role="status"></p>
+    <p>On Steam, click into the text, press <kbd>Ctrl</kbd>+<kbd>A</kbd>, <kbd>Ctrl</kbd>+<kbd>V</kbd> and save. Then press this button again.</p>
+  </div>
+  <ul>{languages.map(({ number, code, name, text, note }) => <li data-number={number}>
+    <label><input type="checkbox" /><span><b lang={code}>{name}</b>{note && <small>{note}</small>}</span></label>
+    <button type="button" aria-label={`Copy and open ${name}`}>Copy and open</button>
+    <details><summary>Show the text</summary><pre lang={code}>{text}</pre></details>
+  </li>)}</ul>
+</div>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('.paste')) {
+    const key = 'steam-paste-' + root.dataset.id, link = root.querySelector<HTMLInputElement>('.ask input'), next = root.querySelector<HTMLButtonElement>('.forward')!, said = root.querySelector('.said')!;
+    const rows = [...root.querySelectorAll<HTMLElement>('li')].map(row => {
+      const text = row.querySelector('pre')!.textContent!;
+      let mark = 0;
+      for (const c of text) mark = (Math.imul(mark, 31) + c.codePointAt(0)!) | 0;
+      return { row, text, mark, number: row.dataset.number!, name: row.querySelector('b')!.textContent!, box: row.querySelector('input')!, open: row.querySelector('button')! };
+    });
+    type Row = typeof rows[number];
+    // `done` keeps the mark of the text that was pasted, `now` is the language whose form is open.
+    let state: { done: Record<string, number>; now: string | null; stamp: string } = { done: {}, now: null, stamp: '' };
+    try { state = { ...state, ...JSON.parse(localStorage.getItem(key) ?? '{}') }; } catch {}
+    const [before, after] = root.dataset.address!.split('{stamp}');
+    const stamp = (words: string) => /^\d+$/.exec(words.startsWith(before) ? words.slice(before.length).split(/[/?#]/)[0] : words)?.[0] ?? '';
+    if (link) {
+      state.stamp = stamp(location.hash.slice(1)) || state.stamp;
+      if (state.stamp) link.value = before + state.stamp + '/';
+    }
+    const ready = () => !link || Boolean(state.stamp);
+    const done = (r: Row) => state.done[r.number] === r.mark;
+    const current = () => rows.find(r => r.number === state.now && !done(r));
+    const following = () => rows.find(r => !done(r) && r.number !== state.now);
+    const draw = () => {
+      try { localStorage.setItem(key, JSON.stringify(state)); } catch {}
+      const now = current(), then = following();
+      next.disabled = !ready() || (!now && !then);
+      if (link) root.querySelector('.fits')!.textContent = state.stamp ? 'The link fits.' : link.value ? 'This is not the link to the form.' : '';
+      next.textContent = now ? `${now.name} is saved, ${then ? 'next: ' + then.name : 'and it was the last one'}` : then ? `Copy and open: ${then.name}` : 'All languages are done';
+      for (const r of rows) {
+        r.box.checked = done(r);
+        r.open.disabled = !ready();
+        r.row.classList.toggle('done', done(r));
+        r.row.classList.toggle('now', r === now);
+      }
+    };
+    const copy = (text: string) => {
+      // The new clipboard interface answers later, and then the browser would block the window.
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.style.cssText = 'position:fixed;opacity:0';
+      document.body.append(area);
+      area.select();
+      const ok = document.execCommand('copy');
+      area.remove();
+      return ok;
+    };
+    const go = (r: Row) => {
+      const copied = copy(r.text), width = Math.round(screen.availWidth * .6);
+      // The same name opens every language in the same window.
+      const form = window.open((link ? before + state.stamp + after : before) + r.number, 'steam-form', `popup,width=${width},height=${screen.availHeight - 60},left=${screen.availWidth - width},top=0`);
+      form?.focus();
+      state.now = r.number;
+      delete state.done[r.number];
+      draw();
+      said.textContent = !copied ? 'The browser did not copy the text. Press the button of this language again.' : !form ? 'The browser blocked the window. Allow pop-ups for this page.' : `Copied. Steam should show the language ${r.name}.`;
+    };
+    next.addEventListener('click', () => {
+      const now = current(), then = following();
+      if (now) state.done[now.number] = now.mark;
+      if (then) return go(then);
+      state.now = null;
+      draw();
+      said.textContent = '';
+    });
+    link?.addEventListener('input', () => {
+      state.stamp = stamp(link.value.trim());
+      draw();
+    });
+    for (const r of rows) {
+      r.open.addEventListener('click', () => go(r));
+      r.box.addEventListener('change', () => {
+        if (r.box.checked) state.done[r.number] = r.mark;
+        else delete state.done[r.number];
+        if (state.now === r.number) state.now = null;
+        draw();
+      });
+    }
+    draw();
+  }
+</script>
+<style>
+  .paste { max-width: 820px }
+  .work { padding: 20px; border-radius: 8px; background: var(--card) }
+  .work p { margin: 10px 0 0 }
+  button { min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--ink); font: 600 16px var(--font); cursor: pointer }
+  .forward { width: 100%; min-height: 56px; border: 0; background: var(--on); color: var(--on-ink); font-size: 18px }
+  .ask { margin-bottom: 16px }
+  .ask input { width: 100%; height: auto; margin-top: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: 16px var(--font) }
+  .fits { min-height: 1.6em }
+  button:disabled { opacity: .6; cursor: default }
+  kbd { padding: 1px 6px; border: 1px solid var(--line); border-radius: 4px; font: 15px var(--font) }
+  ul { list-style: none; margin: 20px 0 0; padding: 0 }
+  li { display: grid; grid-template-columns: 1fr auto; gap: 6px 20px; align-items: center; padding: 12px; border-bottom: 1px solid var(--rule) }
+  li.now { background: var(--band) }
+  li.done b { opacity: .65 }
+  li label { display: flex; align-items: center; gap: 14px; min-width: 0; cursor: pointer }
+  li input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--accent) }
+  small { display: block; font-size: 15px }
+  details { grid-column: 1 / -1; min-width: 0; padding-left: 36px }
+  summary { width: fit-content; cursor: pointer; font-size: 15px }
+  pre { max-height: 420px; margin: 10px 0 0; padding: 14px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--card); border-radius: 8px; font-size: 14px }
+</style>

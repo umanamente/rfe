@@ -24,7 +24,7 @@ for (const file of files) {
   if (!file.endsWith('.html')) continue;
   const text = html(file);
   expect(text.includes(`<html lang="${translated.get(file) ?? config.locales.root.lang}"`), file + ': incorrect document language');
-  expect((config.indexed && file !== 'steam/index.html') !== /name="robots" content="noindex/.test(text), file + ': the robots tag does not match config/site.json');
+  expect((config.indexed && !file.startsWith('steam/')) !== /name="robots" content="noindex/.test(text), file + ': the robots tag does not match config/site.json');
   // Search engines and link previews need these on every page.
   if (!file.startsWith('library/') && file !== '404.html') {
     const tag = pattern => pattern.exec(text)?.[1], title = tag(/<title>([^<]+)<\/title>/), about = tag(/<meta name="description" content="([^"]+)"/), picture = tag(/<meta property="og:image" content="([^"]+)"/);

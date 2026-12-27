@@ -14,7 +14,7 @@ The program fills in `{{site}}`, `{{repository}}`, `{{folder}}`, the list `{{lan
 
 ## Copy to Steam
 
-The [page with all descriptions](https://umanamente.github.io/rfe/steam/) has a button **Copy** for every language. Search engines and the site's own search do not list it. On Steam, open the item, choose **Edit title & description**, select the same language and paste the text.
+The [page with all descriptions](https://umanamente.github.io/rfe/steam/) copies the text of a language and opens the right form on Steam. Paste the text there and save. The page remembers in the browser which texts you have pasted, and a changed text is marked as new again. Search engines and the site's own search do not list it.
 
 Without the site, this writes the same texts to `generated/steam/`:
 

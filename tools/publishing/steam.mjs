@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(fileURLToPath(import.meta.url), '../../..'), source = join(root, 'publications/steam-workshop');
 const json = file => JSON.parse(readFileSync(join(root, file), 'utf8'));
 const config = json('config/site.json'), plates = json('publications/steam-workshop/plates/texts.json');
-const names = { english: { code: 'en', name: 'English' }, ...json('content/localization/releases.json') };
+const names = { english: { number: 0, code: 'en', name: 'English' }, ...json('content/localization/releases.json') };
 
 /** Folders of the pictures by Steam's own language codes, in the order of the list of languages in the description. */
 export const folders = json('publications/steam-workshop/languages.json');
@@ -48,7 +48,7 @@ export function fill(template, texts, language) {
   return lines.join('\n').replace(/\n{3,}/g, '\n\n');
 }
 
-/** The finished descriptions: language, name, code, text and size. */
+/** The finished descriptions: language, its number on Steam, name, code, text and size. */
 export function descriptions() {
   const template = readFileSync(join(source, 'descriptions/template.bbcode'), 'utf8').replaceAll('\r\n', '\n');
   return Object.keys(folders).map(language => {

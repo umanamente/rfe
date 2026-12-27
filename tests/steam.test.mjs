@@ -15,6 +15,12 @@ test('a line without its text is left out, and a forgotten text stops the build'
   assert.throws(() => fill(template, { a: '1', b: '2', c: '3', d: '4', e: '5' }, 'german'), /does not use: e/);
 });
 
+test('every language opens its own form on Steam', () => {
+  const numbers = descriptions().map(d => d.number);
+  assert.ok(numbers.every(Number.isInteger));
+  assert.equal(new Set(numbers).size, numbers.length);
+});
+
 test('Steam counts bytes, and line breaks twice', () => assert.equal(size('ж\na'), 5));
 
 test('the descriptions have the same languages as the plates', () => {
