@@ -481,3 +481,5 @@ for(const panel of document.querySelectorAll('.compare-view11')){
   draw()
  }
 })()
+
+if (document.querySelector('.processor-demo')) import('./processors.js');

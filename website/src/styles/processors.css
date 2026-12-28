@@ -1,0 +1,381 @@
+/* The same blue and green identify the simulation and the drawn position on both maps. */
+.record .panel .processor-demo.study {
+  scroll-margin-top: 90px;
+  font-variant-numeric: tabular-nums;
+  &[hidden] {
+    display: none;
+  }
+  .eyeline,
+  .flight-pane small,
+  .measure-cap {
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    font-size: 12px;
+    font-weight: 650;
+  }
+  .eyeline {
+    color: #976321;
+    margin-bottom: 8px;
+  }
+  h3 {
+    font-size: clamp(20px, 2.3vw, 25px);
+    line-height: 1.22;
+  }
+  .intro-lab {
+    margin: 8px 0 16px;
+    color: #466563;
+  }
+  .scene svg.study-plot { width:100%; margin-inline:auto; }
+  .scene {
+    padding: 12px 0 0;
+  }
+  .outcome {
+    margin: 15px 0 0;
+    line-height: 1.55;
+  }
+  .switch-row,
+  .lab-track,
+  .lab-tools,
+  .clock-end,
+  .measure > div:first-child {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .lab-track {
+    margin: 15px 0 12px;
+    flex-wrap: nowrap;
+    gap: 12px;
+  }
+  .lab-track input {
+    flex: 1 1 90px;
+    min-width: 45px;
+    width: auto;
+    cursor: pointer;
+  }
+  .lab-track .play {
+    min-width: 77px;
+  }
+  .lab-track output {
+    min-width: 84px;
+    font-weight: 600;
+    text-align: right;
+  }
+  .switch-row button {
+    padding: 7px 12px;
+  }
+  .lab-tools {
+    border-top: 1px solid #dce5de;
+    margin-top: 14px;
+    padding-top: 9px;
+    align-items: baseline;
+    flex-wrap: nowrap;
+  }
+  > details {
+    margin-top: 8px;
+  }
+  .raw-values {
+    overflow: auto;
+    max-width: 100%;
+    padding: 8px 0 0;
+  }
+  .raw-values table {
+    min-width: 430px;
+    white-space: normal;
+    text-wrap: balance;
+  }
+  .raw-values tr,
+  .raw-values td,
+  .raw-values th {
+    color: var(--ink);
+    background: none;
+    text-align: left;
+    border-color: var(--line);
+  }
+  .raw-values tr:nth-child(even) {
+    background: #f6f8f6;
+  }
+  .flights {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 10px 0;
+  }
+  .flight-pane {
+    padding: 11px 13px;
+    border: 1px solid;
+    border-radius: 8px;
+  }
+  .flight-pane.b {
+    background: #edf7fb;
+    border-color: #a2cad7;
+    color: #136c88;
+  }
+  .flight-pane.g {
+    background: #edf8ee;
+    border-color: #a8cfba;
+    color: #16694f;
+  }
+  .flights strong {
+    display: block;
+    color: var(--ink);
+    margin-top: 4px;
+    font-size: clamp(15px, 2vw, 19px);
+  }
+  .flights {
+    margin-top: 2px;
+  }
+  .flight-pane svg.study-plot {
+    margin: 5px auto 0;
+    max-width: 335px;
+  }
+  .section-labels {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 12px 0 4px;
+    font-size: 14px;
+    font-weight: 650;
+    text-align: center;
+  }
+  .steel-track {
+    position: relative;
+    aspect-ratio: var(--sections) / 1;
+    background: #91999c url('../../../assets/artwork/decisions/transit-ground.png') left / auto 100%;
+    border-radius: 4px;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .belt-surface {
+    position: absolute;
+    inset: 0;
+    background: url('../../../assets/artwork/decisions/transit-mk3.png') left / auto 100% repeat-x;
+    background-position-x: calc(100% * var(--phase) / (var(--sections) - 1));
+  }
+  .steel-track > i {
+    position: absolute;
+    inset-block: 3%;
+    border-left: 1px dashed #ffffff9c;
+  }
+  .load {
+    position: absolute;
+    height: 100%;
+    aspect-ratio: 1;
+    left: calc(100% * var(--at) / var(--sections));
+    transform: translateX(-50%);
+    background: url('../../game/Art/Items/Steel.svg') center / 94% auto no-repeat;
+    filter: drop-shadow(0 2px 2px #0008);
+  }
+  .load span {
+    position: absolute;
+    width: 16%;
+    aspect-ratio: 1.4;
+    background: white;
+    top: 6%;
+    left: 42%;
+    clip-path: polygon(0 0,100% 0,50% 100%);
+  }
+  .belt-note {
+    margin-top: 8px;
+    text-align: center;
+    font-size: 14px;
+  }
+  .time-grid .steel-track {
+    max-width: 290px;
+    margin: 2px auto 12px;
+  }
+  .frame-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0;
+    font-size: 14px;
+  }
+  .frame-buttons button {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+  }
+  .time-band .current {
+    background: var(--tone);
+  }
+  .map-shot {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 5px;
+  }
+  .map-shot + .measure-cap {
+    margin-block: 10px;
+  }
+  .progress-line,
+  .measure-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+  }
+  .progress-line {
+    margin: 14px 0;
+  }
+  .progress-line b {
+    min-width: 42px;
+    text-align: right;
+  }
+  :is(.progress-line, .measure-row) > div {
+    border-radius: 4px;
+    background: #e1eae6;
+    overflow: hidden;
+  }
+  :is(.progress-line, .measure-row) i {
+    display: block;
+    height: 10px;
+    background: var(--tone, #157b9b);
+    border-radius: 4px;
+  }
+  .time-grid {
+    background: #f6f8f6;
+    border: 1px solid #d3e2dc;
+    border-radius: 9px;
+    padding: 14px 16px;
+  }
+  .clock-end,
+  .measure > div:first-child {
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .time-grid strong {
+    display: block;
+    margin: 12px 0 6px;
+  }
+  .time-band {
+    display: flex;
+    gap: 3px;
+    position: relative;
+  }
+  .time-band i {
+    flex: 1;
+    height: 26px;
+    background: var(--wash);
+    border-left: 3px solid var(--tone);
+    border-radius: 2px;
+  }
+  .times-sum {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #405e5c;
+    margin: 18px 0;
+    font-size: 14px;
+  }
+  .times-sum b {
+    font: 700 32px/1.3 var(--title);
+    color: #17634f;
+  }
+  .measure-cap {
+    color: #496562;
+    margin: 7px 0 10px;
+  }
+  .measure {
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+  }
+  .measure strong {
+    color: var(--ink);
+    font-size: 16px;
+  }
+  .measure-row {
+    grid-template-columns: 60px 1fr 56px;
+    margin-top: 7px;
+  }
+  .measure-row i {
+    height: 14px;
+  }
+  .measure-row b {
+    text-align: right;
+  }
+  @media (max-width: 590px) {
+    .eyeline,
+    .flight-pane small {
+      font-size: 10px;
+      letter-spacing: 0.035em;
+    }
+    .intro-lab,
+    .outcome {
+      font-size: 14px;
+    }
+    .scene {
+      padding-top: 7px;
+    }
+    .switch-row {
+      gap: 5px;
+    }
+    .switch-row button,
+    .lab-track button {
+      padding: 6px 9px;
+      min-height: 38px;
+      font-size: 13px;
+    }
+    .lab-track {
+      font-size: 13px;
+      gap: 7px;
+    }
+    .lab-track .play {
+      min-width: 64px;
+    }
+    .lab-track output {
+      min-width: 70px;
+    }
+    .flight-pane {
+      padding: 9px 5px 3px;
+    }
+    .section-labels, .belt-note {
+      font-size: 12px;
+    }
+    .belt-note {
+      margin: 5px 0;
+    }
+    .flights {
+      gap: 6px;
+    }
+    .flight-pane svg.study-plot {
+      width: 100%;
+    }
+    .flights strong {
+      font-size: 13px;
+    }
+    .time-grid {
+      padding: 12px;
+    }
+    .time-band {
+      gap: 1px;
+    }
+    .time-band i {
+      border-left-width: 2px;
+    }
+    .measure-row {
+      gap: 6px;
+    }
+    .measure strong {
+      font-size: 14px;
+    }
+    .measure > div:first-child {
+      gap: 3px;
+    }
+    .measure > div:first-child span {
+      font-size: 12px;
+    }
+  }
+  @media (max-width: 365px) {
+    .flights {
+      grid-template-columns: 1fr;
+    }
+    .flight-pane svg.study-plot {
+      max-width: 215px;
+    }
+  }
+}
