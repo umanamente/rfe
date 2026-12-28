@@ -50,7 +50,7 @@ export async function studyImages(root, mod, base, pictures, sharp) {
   const images = {};
   for (const entry of pictures.values()) {
     const name = basename(entry.file, '.png');
-    if (['Printer', 'Pegasus', 'SlaughterIcon', 'SlaughterScorched', 'BoltIcon'].includes(name))
+    if (['Printer', 'Pegasus', 'SlaughterIcon', 'SlaughterScorched', 'BoltIcon', 'gpu14-100', 'gpu14-1000', 'gpu14-5000'].includes(name))
       images[name] = entry.url;
   }
   for (const name of ['Platform', 'Courier', 'Caravan']) {
@@ -62,8 +62,8 @@ export async function studyImages(root, mod, base, pictures, sharp) {
       .toFile(join(root, 'public', to));
     images[name] = base + '/' + to;
   }
-  if (Object.keys(images).length !== 8)
-    throw Error('Missing illustration for the printer or slaughterhouse diagram');
+  if (Object.keys(images).length !== 11)
+    throw Error('Missing illustration for a decision diagram');
   return images;
 }
 
