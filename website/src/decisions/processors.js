@@ -347,26 +347,44 @@ function timings(rows) {
     'timings',
     '04',
     'What changed on the test map?',
-    'Choose a map to see it in the game. Shorter bars are better for drawing time. For pictures per second, a longer bar is better. Compare bars within each pair.',
+    'Choose a test map. The CPU and GPU bars use the same millisecond scale on every map.',
     buttons(
       'Visible sections',
       rows.map((r, i) => [i, fmt(r.belts) + ' belts']),
     ) + '<div class="scene"></div>',
     'A millisecond (ms) is a thousandth of a second. We timed the CPU work of drawing the map and its moving objects, and the GPU work of drawing the whole picture. We measured 300 pictures twice at each size. The two processors can work at the same time.',
   );
-  const pair = (label, unit, values, places) => {
-    const scale = Math.max(...values);
-    return `<div class="measure"><div><strong>${label}</strong><span>${unit}</span></div>
-      ${values.map((v, i) => `<div class="measure-row ${i ? 'g' : 'n'}"><span>${i ? 'Revised' : 'Earlier'}</span><div><i style="width:${(v / scale) * 100}%"></i></div><b>${v.toFixed(places)}</b></div>`).join('')}</div>`;
-  };
+  // Keep both axes fixed across map changes. CPU and GPU share one millisecond axis.
+  const timeMax = Math.ceil(Math.max(...rows.flatMap(({ cpu, gpu }) => [...cpu, ...gpu])));
+  const fpsMax = Math.ceil(Math.max(...rows.flatMap(({ fps }) => fps)) / 50) * 50;
+  function chart(title, caption, max, step, places, series) {
+    const ticks = seq(max / step + 1, (i) => `<span style="left:${100 * i * step / max}%">${i * step}</span>`);
+    const groups = series.map(([label, statistic, values]) => `
+      <div class="measure-group">
+        <div class="measure-label"><strong>${label}</strong><small>${statistic}</small></div>
+        ${values.map((v, i) => `<div class="measure-row ${i ? 'g' : 'n'}">
+          <span>${i ? 'Revised' : 'Earlier'}</span>
+          <div><i style="width:${100 * v / max}%"></i></div>
+          <b>${v.toFixed(places)}</b>
+        </div>`).join('')}
+      </div>`).join('');
+    return `<div class="measure" style="--division:${100 * step / max}%">
+      <div><strong>${title}</strong><span>${caption}</span></div>
+      <div class="measure-axis" aria-hidden="true"><div>${ticks}</div></div>${groups}
+    </div>`;
+  }
   function render(i) {
     const { belts, loads, cpu, gpu, fps } = rows[i];
     root.querySelector('.scene').innerHTML =
       `<img class="map-shot" src="${pictures['gpu14-' + belts]}" alt="RimWorld test map with ${fmt(belts)} conveyor sections in loops" loading="lazy">
        <div class="measure-cap">${fmt(belts)} sections · ${fmt(loads)} loads in view</div>` +
-      pair('CPU drawing', 'Typical time in ms', cpu, 3) +
-      pair('GPU time', 'Average time in ms', gpu, 3) +
-      pair('Frame rate', 'Frames per second', fps, 1);
+      chart('Drawing time per frame', 'Milliseconds (ms) · lower is better', timeMax, 1, 3, [
+        ['CPU', 'Median', cpu],
+        ['GPU', 'Average', gpu],
+      ]) +
+      chart('Frame rate', 'Frames per second · higher is better', fpsMax, 50, 1, [
+        ['FPS', 'Average', fps],
+      ]);
     const delta = fps[1] - fps[0];
     root.querySelector('.outcome').textContent =
       `The measured CPU work fell by ${(cpu[0] - cpu[1]).toFixed(3)} ms per frame. Average GPU time rose by ${(gpu[1] - gpu[0]).toFixed(3)} ms. ` +

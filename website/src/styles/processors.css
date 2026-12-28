@@ -281,6 +281,10 @@
     margin: 7px 0 10px;
   }
   .measure {
+    --series: 78px;
+    --build: 60px;
+    --result: 56px;
+    --gap: 12px;
     padding: 14px 0;
     border-top: 1px solid var(--line);
   }
@@ -288,12 +292,52 @@
     color: var(--ink);
     font-size: 16px;
   }
+  .measure-axis,
+  .measure-group {
+    display: grid;
+    grid-template-columns: var(--series) minmax(0, 1fr);
+    column-gap: var(--gap);
+  }
+  .measure-axis > div {
+    grid-column: 2;
+    margin: 8px calc(var(--result) + var(--gap)) 0 calc(var(--build) + var(--gap));
+    position: relative;
+    height: 20px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .measure-axis span {
+    position: absolute;
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+  .measure-group {
+    align-items: center;
+    row-gap: 5px;
+    padding: 5px 0;
+  }
+  .measure-group + .measure-group {
+    margin-top: 6px;
+  }
+  .measure-label {
+    grid-row: span 2;
+  }
+  .measure-label small {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+  }
   .measure-row {
-    grid-template-columns: 60px 1fr 56px;
-    margin-top: 7px;
+    grid-template-columns: var(--build) minmax(0, 1fr) var(--result);
+    gap: var(--gap);
+  }
+  .measure-row > div {
+    background-image: repeating-linear-gradient(to right, transparent 0 calc(var(--division) - 1px), #a8bfb7 calc(var(--division) - 1px) var(--division));
+    border-radius: 2px;
   }
   .measure-row i {
-    height: 14px;
+    height: 15px;
+    border-radius: 0 2px 2px 0;
   }
   .measure-row b {
     text-align: right;
@@ -357,8 +401,17 @@
     .time-band i {
       border-left-width: 2px;
     }
+    .measure {
+      --series: 48px;
+      --build: 46px;
+      --result: 41px;
+      --gap: 6px;
+    }
     .measure-row {
-      gap: 6px;
+      font-size: 12px;
+    }
+    .measure-axis > div, .measure-label small {
+      font-size: 10px;
     }
     .measure strong {
       font-size: 14px;
