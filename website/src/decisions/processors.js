@@ -348,10 +348,14 @@ function timings(rows) {
     '04',
     'What changed on the test map?',
     'Choose a test map. The CPU and GPU bars use the same millisecond scale on every map.',
-    buttons(
-      'Visible sections',
-      rows.map((r, i) => [i, fmt(r.belts) + ' belts']),
-    ) + '<div class="scene"></div>',
+    `<div class="scene">
+      <img class="map-shot" width="1600" height="1024" loading="lazy" alt="">
+      <div class="map-controls">
+        ${buttons('Visible sections', rows.map((r, i) => [i, fmt(r.belts) + ' belts']))}
+        <div class="measure-cap" aria-live="polite"></div>
+      </div>
+      <div class="measure-plots"></div>
+    </div>`,
     'A millisecond (ms) is a thousandth of a second. We timed the CPU work of drawing the map and its moving objects, and the GPU work of drawing the whole picture. We measured 300 pictures twice at each size. The two processors can work at the same time.',
   );
   // Keep both axes fixed across map changes. CPU and GPU share one millisecond axis.
@@ -375,9 +379,11 @@ function timings(rows) {
   }
   function render(i) {
     const { belts, loads, cpu, gpu, fps } = rows[i];
-    root.querySelector('.scene').innerHTML =
-      `<img class="map-shot" src="${pictures['gpu14-' + belts]}" alt="RimWorld test map with ${fmt(belts)} conveyor sections in loops" loading="lazy">
-       <div class="measure-cap">${fmt(belts)} sections · ${fmt(loads)} loads in view</div>` +
+    const map = root.querySelector('.map-shot');
+    map.alt = `RimWorld test map with ${fmt(belts)} conveyor sections in loops`;
+    map.src = pictures['gpu14-' + belts];
+    root.querySelector('.measure-cap').textContent = `${fmt(belts)} sections · ${fmt(loads)} loads in view`;
+    root.querySelector('.measure-plots').innerHTML =
       chart('Drawing time per frame', 'Milliseconds (ms) · lower is better', timeMax, 1, 3, [
         ['CPU', 'Median', cpu],
         ['GPU', 'Average', gpu],

@@ -207,8 +207,13 @@
     display: block;
     border-radius: 5px;
   }
-  .map-shot + .measure-cap {
-    margin-block: 10px;
+  .map-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-block: 14px;
   }
   .progress-line,
   .measure-row {
@@ -278,7 +283,6 @@
   }
   .measure-cap {
     color: #496562;
-    margin: 7px 0 10px;
   }
   .measure {
     --series: 78px;
@@ -357,6 +361,15 @@
     }
     .switch-row {
       gap: 5px;
+    }
+    .map-controls .switch-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      width: 100%;
+    }
+    .map-controls .switch-row button {
+      padding-inline: 2px;
+      font-size: clamp(11px, 3.45vw, 13px);
     }
     .switch-row button,
     .lab-track button {
