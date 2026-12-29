@@ -1,5 +1,5 @@
 {
-  "": { "title": "RimFactory Evolved: factory automation mod for RimWorld {game}", "description": "RimFactory Evolved is a RimWorld {game} mod with conveyors, machines, digital storage and drones. It continues Project RimFactory Revived and loads its saves." },
+  "": { "title": "RimFactory Evolved: improved RimFactory mod for RimWorld {game}", "description": "RimFactory Evolved is a RimWorld {game} mod with conveyors, machines, digital storage and drones. It continues Project RimFactory Revived and loads its saves." },
   "guide": { "title": "Live demos of RimWorld factory machines", "description": "Try every building of the RimFactory Evolved mod for RimWorld in your browser. Each article has a live scene that you can change." },
   "guide/belts": { "title": "Conveyor belts in RimWorld: live demo" },
   "devices": { "title": "All factory devices for RimWorld", "description": "Cost, power, size and research of every device that RimFactory Evolved adds to RimWorld, with search and categories." },
