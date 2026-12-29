@@ -26,7 +26,7 @@ Follow the [repository setup](../README.md#build-a-local-preview), then run `npm
 | `../content/pages/` | Texts of the front page |
 | `../tools/import/` | Synchronization with the mod, Markdown routes and pictures for the web |
 | `tools/` | Import, numbers, live scenes and checks |
-| `game/` | The live scenes: scenes, artwork and the replacement for the game's classes. `sources.json` lists the mod files |
+| `scenes/` | The live scenes and their artwork. The machines and the replacement for the game's classes come from the library of the [Pack Studio](https://github.com/umanamente/rfe-pack-studio) |
 | `src/decisions/` and `src/styles/panels.css` | Behavior and look of the interactive panels |
 | `src/live/` and `src/guide/` | Scene engine and controls in the browser |
 | `src/layouts/`, `src/pages/`, `src/components/` | Pages. Starlight builds only help and devices |

@@ -3,7 +3,7 @@ import pictures from '../generated/study-images.json';
 import floor from '../../../assets/artwork/decisions/transit-ground.png';
 import drone from '../../../assets/artwork/decisions/transit-drone.png';
 import station from '../../../assets/artwork/decisions/transit-station.png';
-import wall from '../../game/Art/Scenery/Wall.svg';
+import wall from 'rfe-pack-studio/art/Scenery/Wall.svg';
 import { beltPosition, paths, returnFlight, measurements } from './positions.mjs';
 import '../styles/processors.css';
 

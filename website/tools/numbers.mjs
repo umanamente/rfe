@@ -1,7 +1,7 @@
 /** Numbers of the guide, read from the mod. An article writes {{PRF_Sprinkler_I.power}} and the build puts "250 W" there. */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { catalog } from './game-code.mjs';
+import { catalog } from 'rfe-pack-studio/game-code';
 
 const thousands = n => String(+(+n).toFixed(3)).replace(/^-?\d+/, i => i.replace(/\B(?=(\d{3})+$)/g, ','));
 const words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];

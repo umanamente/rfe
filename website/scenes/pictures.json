@@ -1,0 +1,33 @@
+{
+  "surprises": {
+    "RFE/Memorial/Printer": "veiled",
+    "RFE/Memorial/InfinityBelt": "veiled",
+    "RFE/Memorial/Handover": "veiled",
+    "RFE/Memorial/SharedPlan": "veiled"
+  },
+  "portraits": {
+    "assemblers": [
+      "PRF_TypeOneAssembler_I",
+      "PRF_TypeTwoAssembler_I",
+      "PRF_TypeTwoAssembler_II",
+      "PRF_TypeTwoAssembler_III",
+      "PRF_RecipeDatabase"
+    ],
+    "kitchen": [
+      "PRF_SelfCookerI",
+      "PRF_SelfCookerII",
+      "PRF_SelfCookerIII"
+    ],
+    "brewery": [
+      "PRF_MeatGrinder",
+      "PRF_SelfPrepper",
+      "PRF_FermentingBarrel"
+    ],
+    "batteries": [
+      "PRF_4k_Battery",
+      "PRF_16k_Battery",
+      "PRF_64k_Battery",
+      "PRF_256k_Battery"
+    ]
+  }
+}
