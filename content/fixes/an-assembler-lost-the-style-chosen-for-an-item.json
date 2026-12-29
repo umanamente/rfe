@@ -1,0 +1,10 @@
+{
+  "status": "found",
+  "since": "1.0.0",
+  "area": "production",
+  "title": "An assembler lost the style chosen for an item",
+  "searchTitle": "Project RimFactory: An assembler lost the style chosen for an item",
+  "description": "An item made by an assembler came out without the style that was chosen for it. Fixed in RimFactory Evolved 1.0.0. Same save.",
+  "problem": "An item made by an assembler came out without the style that was chosen for it.",
+  "fix": "The chosen style is kept. We found this while looking into a report about random styles, which we could not reproduce."
+}

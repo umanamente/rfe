@@ -9,5 +9,7 @@
   "credits": { "description": "The people, projects and licenses behind RimFactory Evolved, a RimWorld mod based on Project RimFactory and Project RimFactory Revived." },
   "releases": { "title": "Release notes of all versions", "description": "All versions of RimFactory Evolved for RimWorld, with a short description and the full release notes of each one." },
   "trailer": { "title": "Trailer of the factory mod for RimWorld" },
-  "help/faq": { "description": "Short answers about RimFactory Evolved for RimWorld: Revived and Lite, saves, DLC, other mods and common questions." }
+  "help/faq": { "description": "Short answers about RimFactory Evolved for RimWorld: Revived and Lite, saves, DLC, other mods and common questions." },
+  "revived": { "title": "RimFactory Evolved and Project RimFactory Revived: what changed", "description": "What RimFactory Evolved changed since Project RimFactory Revived 3.0.0: fixed problems from the tracker, new functions, and tick times measured for both mods. Same save." },
+  "fixes": { "title": "Fixed problems of Project RimFactory Revived", "description": "Every problem and request of Project RimFactory Revived 3.0.0 that RimFactory Evolved fixed or built, each with the cause and the fix." }
 }

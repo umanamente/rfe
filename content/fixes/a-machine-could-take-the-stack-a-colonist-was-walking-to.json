@@ -1,0 +1,16 @@
+{
+  "status": "found",
+  "since": "1.0.0",
+  "area": "belts",
+  "title": "A machine could take the stack a colonist was walking to",
+  "searchTitle": "Project RimFactory: A machine could take the stack a colonist was walking to",
+  "description": "A smart hopper or a belt took a stack while a colonist was already on the way to pick it up. Fixed in RimFactory Evolved 1.0.0. Same save.",
+  "problem": "A smart hopper or a belt took a stack while a colonist was already on the way to pick it up.",
+  "fix": "A stack with a claim on it stays where it is. A hand sign above it shows why.",
+  "links": [
+    {
+      "text": "Behind the scenes",
+      "page": "decisions/the-pickup-hand/"
+    }
+  ]
+}

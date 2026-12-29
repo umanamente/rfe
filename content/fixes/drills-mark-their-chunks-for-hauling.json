@@ -1,0 +1,20 @@
+{
+  "issue": 215,
+  "status": "added",
+  "since": "1.1.0",
+  "area": "mining",
+  "reported": "2020-10-24",
+  "trackerState": "open",
+  "trackerTitle": "(Request) Add Gizmo on Miners to automatically set \"Haul\"  for Chunks",
+  "title": "Drills mark their chunks for hauling",
+  "searchTitle": "Project RimFactory: Drills mark their chunks for hauling",
+  "description": "Chunks piled up around a drill until somebody marked them by hand. Built in RimFactory Evolved 1.1.0. Same save.",
+  "problem": "Chunks piled up around a drill until somebody marked them by hand.",
+  "fix": "The auger drill, pulse drill Mk.I and plasma drill have a Haul chunks button. While it is on, every new chunk is marked for hauling. It is off by default.",
+  "media": [
+    {
+      "file": "drill-haul-chunks.webp",
+      "text": "The Haul chunks button of an auger drill, with marked chunks next to the drill"
+    }
+  ]
+}

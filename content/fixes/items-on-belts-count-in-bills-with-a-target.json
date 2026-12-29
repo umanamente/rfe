@@ -1,0 +1,14 @@
+{
+  "issue": 729,
+  "status": "added",
+  "since": "1.1.0",
+  "area": "belts",
+  "reported": "2023-07-30",
+  "trackerState": "open",
+  "trackerTitle": "Should Items on Belts be counted for \"do until X\"?",
+  "title": "Items on belts count in bills with a target",
+  "searchTitle": "Project RimFactory: Items on belts count in bills with a target",
+  "description": "A bill set to \"Do until you have X\" did not see items that were still travelling, so machines made too many. Built in RimFactory Evolved 1.1.0. Same save.",
+  "problem": "A bill set to \"Do until you have X\" did not see items that were still travelling, so machines made too many.",
+  "fix": "Items on belts count in these bills and in the resource list. Bills that count a single storage area still ignore belts. One switch in the mod settings turns this off."
+}

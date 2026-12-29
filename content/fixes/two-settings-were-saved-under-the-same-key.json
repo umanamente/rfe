@@ -1,0 +1,16 @@
+{
+  "status": "found",
+  "since": "1.0.0",
+  "area": "settings",
+  "title": "Two settings were saved under the same key",
+  "searchTitle": "Project RimFactory: Two settings were saved under the same key",
+  "description": "Two different settings could produce one key. Switching between the full factory and Lite could then restore a wrong value. Fixed in RimFactory Evolved 1.0.0. Same save.",
+  "problem": "Two different settings could produce one key. Switching between the full factory and Lite could then restore a wrong value.",
+  "fix": "The code that remembers the original values was replaced. Every setting now has its own key.",
+  "links": [
+    {
+      "text": "Behind the scenes",
+      "page": "decisions/keeping-definition-defaults/"
+    }
+  ]
+}

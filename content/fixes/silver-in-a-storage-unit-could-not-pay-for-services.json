@@ -1,0 +1,10 @@
+{
+  "status": "found",
+  "since": "1.1.0",
+  "area": "storage",
+  "title": "Silver in a storage unit could not pay for services",
+  "searchTitle": "Project RimFactory: Silver in a storage unit could not pay for services",
+  "description": "The game counted this silver, but took payments only from the cells of trade beacons. Fixed in RimFactory Evolved 1.1.0. Same save.",
+  "problem": "The game counted this silver, but took payments only from the cells of trade beacons.",
+  "fix": "Payments are taken from powered digital and archival storage units first. The rest comes from the beacons as before."
+}

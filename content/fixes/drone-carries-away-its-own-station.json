@@ -1,0 +1,36 @@
+{
+  "issue": 903,
+  "status": "fixed",
+  "since": "1.0.0",
+  "area": "drones",
+  "reported": "2025-11-17",
+  "trackerState": "open",
+  "trackerTitle": "Drones can Un/Reinstall Patch Not working correctly",
+  "title": "A drone reinstalls its own station and disappears with it",
+  "searchTitle": "Project RimFactory: drone reinstalls its own drone station and disappears",
+  "description": "In Project RimFactory Revived a drone can take the job of reinstalling its own drone station, pack it and vanish with it. In RimFactory Evolved another drone or a colonist moves the station. Same save.",
+  "seen": [
+    "You order a drone station to be reinstalled in another place.",
+    "One of its own drones takes the job, packs the station and disappears together with it.",
+    "Uninstalling and deconstructing a station were already blocked for its drones. Reinstalling was not."
+  ],
+  "why": "A patch stopped drones from uninstalling or deconstructing their own station, but the order to reinstall is a different job and was not covered.",
+  "list": {
+    "title": "A drone could carry away its own station",
+    "problem": "The existing patch blocked uninstalling and deconstructing the station, but not reinstalling it. The drone packed its station and vanished with it.",
+    "fix": "A drone no longer takes the job of moving its own station. Another drone or a colonist does it.",
+    "links": [
+      {
+        "text": "Behind the scenes",
+        "page": "decisions/moving-drone-stations/"
+      }
+    ]
+  },
+  "fix": "A drone no longer takes the job of moving its own station. Another drone or a colonist does it. A station can also be moved while its drones are out, and they keep what they carry.",
+  "links": [
+    {
+      "text": "Moving a station while its drones are working",
+      "page": "decisions/moving-drone-stations/"
+    }
+  ]
+}

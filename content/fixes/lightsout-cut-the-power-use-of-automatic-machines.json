@@ -1,0 +1,14 @@
+{
+  "issue": 954,
+  "status": "fixed",
+  "since": "1.0.0",
+  "area": "mods",
+  "reported": "2026-11-23",
+  "trackerState": "open",
+  "trackerTitle": "LightsOut Compatibility",
+  "title": "LightsOut cut the power use of automatic machines",
+  "searchTitle": "Project RimFactory: LightsOut cut the power use of automatic machines",
+  "description": "LightsOut saw assemblers and the plasma drill as workbenches with nobody at them and lowered their power use. Fixed in RimFactory Evolved 1.0.0. Same save.",
+  "problem": "LightsOut saw assemblers and the plasma drill as workbenches with nobody at them and lowered their power use.",
+  "fix": "LightsOut now ignores these machines, so they use their normal power."
+}

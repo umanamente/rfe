@@ -1,0 +1,10 @@
+{
+  "status": "found",
+  "since": "1.1.0",
+  "area": "production",
+  "title": "Bills with a target counted products inside an assembler twice",
+  "searchTitle": "Project RimFactory: Bills with a target counted products inside an assembler twice",
+  "description": "The resource counter already included the products waiting inside an assembler, and the bill added them again. The machine stopped earlier than the bill asked for. Fixed in RimFactory Evolved 1.1.0. Same save.",
+  "problem": "The resource counter already included the products waiting inside an assembler, and the bill added them again. The machine stopped earlier than the bill asked for.",
+  "fix": "Each product is counted once. The count also checks quality, hit points, material and the tainted mark, also for archived items."
+}

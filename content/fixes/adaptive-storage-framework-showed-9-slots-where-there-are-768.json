@@ -1,0 +1,14 @@
+{
+  "issue": 846,
+  "status": "fixed",
+  "since": "1.0.0",
+  "area": "mods",
+  "reported": "2025-05-12",
+  "trackerState": "open",
+  "trackerTitle": "Adaptive Storage Framework",
+  "title": "Adaptive Storage Framework showed 9 slots where there are 768",
+  "searchTitle": "Project RimFactory: Adaptive Storage Framework showed 9 slots where there are 768",
+  "description": "The framework counted storage slots by cells. Fixed in RimFactory Evolved 1.0.0. Same save.",
+  "problem": "The framework counted storage slots by cells.",
+  "fix": "It now gets the real capacity of storage units and crates."
+}

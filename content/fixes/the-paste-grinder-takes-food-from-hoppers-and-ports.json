@@ -1,0 +1,20 @@
+{
+  "issue": 709,
+  "status": "added",
+  "since": "1.1.0",
+  "area": "mods",
+  "reported": "2023-05-22",
+  "trackerState": "open",
+  "trackerTitle": "Add support for Vanilla Nutrient Paste Expanded",
+  "title": "The paste grinder takes food from hoppers and ports",
+  "searchTitle": "Project RimFactory: The paste grinder takes food from hoppers and ports",
+  "description": "The grinder of Vanilla Nutrient Paste Expanded did not see smart hoppers or I/O ports. Built in RimFactory Evolved 1.1.0. Same save.",
+  "problem": "The grinder of Vanilla Nutrient Paste Expanded did not see smart hoppers or I/O ports.",
+  "fix": "The grinder takes food from a smart hopper, an I/O port or a fridge I/O port placed next to it. The ports must be in output mode.",
+  "media": [
+    {
+      "file": "paste-grinder-inputs.webp",
+      "text": "A nutrient paste grinder fed by a smart hopper and an I/O port"
+    }
+  ]
+}

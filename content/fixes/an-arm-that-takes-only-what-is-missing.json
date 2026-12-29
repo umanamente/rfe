@@ -1,0 +1,26 @@
+{
+  "issue": 740,
+  "status": "added",
+  "since": "1.1.0",
+  "area": "belts",
+  "reported": "2023-10-11",
+  "trackerState": "open",
+  "trackerTitle": "Pullers allow partial Item grab",
+  "title": "An arm that takes only what is missing",
+  "searchTitle": "Project RimFactory: An arm that takes only what is missing",
+  "description": "A puller always moved the whole stack. Built in RimFactory Evolved 1.1.0. Same save.",
+  "problem": "A puller always moved the whole stack.",
+  "fix": "Choose Keep stocked in Arm settings. The arm takes only what is missing at the output and leaves the rest on the belt. Batches moves an exact number at a time.",
+  "media": [
+    {
+      "file": "arm-keep-stocked.webp",
+      "text": "The Arm settings window with Keep stocked selected"
+    }
+  ],
+  "links": [
+    {
+      "text": "Live demo",
+      "page": "guide/pullers/"
+    }
+  ]
+}

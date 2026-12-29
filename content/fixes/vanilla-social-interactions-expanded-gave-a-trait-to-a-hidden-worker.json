@@ -1,0 +1,14 @@
+{
+  "issue": 578,
+  "status": "fixed",
+  "since": "1.0.0",
+  "area": "mods",
+  "reported": "2022-05-03",
+  "trackerState": "open",
+  "trackerTitle": "\"Incompatibility\" with VE:Social - Static Pawn gets new trait",
+  "title": "Vanilla Social Interactions Expanded gave a trait to a hidden worker",
+  "searchTitle": "Project RimFactory: Vanilla Social Interactions Expanded gave a trait to a hidden worker",
+  "description": "The other mod treated the hidden worker pawn of the machines as a normal colonist. Fixed in RimFactory Evolved 1.0.0. Same save.",
+  "problem": "The other mod treated the hidden worker pawn of the machines as a normal colonist.",
+  "fix": "The hidden pawn is skipped when traits are given."
+}

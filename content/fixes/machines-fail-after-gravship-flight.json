@@ -1,0 +1,24 @@
+{
+  "issue": 931,
+  "status": "fixed",
+  "since": "1.0.0",
+  "area": "production",
+  "reported": "2026-05-12",
+  "trackerState": "open",
+  "trackerTitle": "(unconfirmed) `mapIndexOrState` may not be updated in some cases when using the gravship",
+  "title": "Machines log errors and recipes fail after a gravship flight",
+  "searchTitle": "Project RimFactory: machines stop working after a gravship flight (Odyssey)",
+  "description": "After a gravship flight in RimWorld Odyssey, Project RimFactory Revived machines such as grinders and recyclers can log errors and fail their recipes. RimFactory Evolved updates them when a map is removed. Same save.",
+  "seen": [
+    "You fly a gravship with factory machines on board and land on a new map.",
+    "After the old map is removed, machines such as grinders and recyclers write errors to the log and their recipes fail.",
+    "Looking at another world tile and coming back can start the errors again."
+  ],
+  "why": "Each machine has a hidden worker that does the recipe. When the game removes an old map it renumbers the maps. The machine got its new number, but the hidden worker kept the old one and looked for a map that no longer existed.",
+  "list": {
+    "title": "Recipes failed after a gravship flight",
+    "problem": "The hidden worker inside a machine kept its old map index when an earlier map was removed after the flight.",
+    "fix": "The map index of the worker is updated whenever a map is removed."
+  },
+  "fix": "The map number of the hidden worker is updated together with the machine whenever a map is removed."
+}

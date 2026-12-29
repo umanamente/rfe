@@ -1,0 +1,14 @@
+{
+  "issue": 914,
+  "status": "fixed",
+  "since": "1.0.0",
+  "area": "storage",
+  "reported": "2026-03-14",
+  "trackerState": "open",
+  "trackerTitle": "DSU `itemCounts` Decrement appears broken",
+  "title": "The storage counter showed an old amount",
+  "searchTitle": "Project RimFactory: The storage counter showed an old amount",
+  "description": "When a machine took part of a stack, the digital storage unit was not told about it and kept the old number. Fixed in RimFactory Evolved 1.0.0. Same save.",
+  "problem": "When a machine took part of a stack, the digital storage unit was not told about it and kept the old number.",
+  "fix": "The unit subtracts the amount as soon as it is taken, for S.A.L. and for assemblers."
+}

@@ -1,0 +1,14 @@
+{
+  "issue": 486,
+  "status": "fixed",
+  "since": "1.0.0",
+  "area": "belts",
+  "reported": "2021-08-12",
+  "trackerState": "open",
+  "trackerTitle": "Item Puller dropping items on ground (Bug report)",
+  "title": "The item puller dropped stacks on the ground",
+  "searchTitle": "Project RimFactory: The item puller dropped stacks on the ground",
+  "description": "Items on a belt are not on the floor, so the cell under a full belt looked empty and the puller dropped the stack there. Fixed in RimFactory Evolved 1.0.0. Same save.",
+  "problem": "Items on a belt are not on the floor, so the cell under a full belt looked empty and the puller dropped the stack there.",
+  "fix": "The arm checks the belt first and holds the stack until there is room."
+}

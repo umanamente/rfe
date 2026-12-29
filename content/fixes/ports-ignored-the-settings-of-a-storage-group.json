@@ -1,0 +1,14 @@
+{
+  "issue": 898,
+  "status": "fixed",
+  "since": "1.0.0",
+  "area": "storage",
+  "reported": "2025-10-29",
+  "trackerState": "open",
+  "trackerTitle": "IO Ports Incorrect handling of Storage Group Settings",
+  "title": "Ports ignored the settings of a storage group",
+  "searchTitle": "Project RimFactory: Ports ignored the settings of a storage group",
+  "description": "The ports read the own settings of the storage unit, even when it was in a storage group. Fixed in RimFactory Evolved 1.0.0. Same save.",
+  "problem": "The ports read the own settings of the storage unit, even when it was in a storage group.",
+  "fix": "Ports and storage units use the settings that are in effect, including the filter and priority of the group."
+}

@@ -1,0 +1,14 @@
+{
+  "issue": 956,
+  "status": "fixed",
+  "since": "1.0.0",
+  "area": "drones",
+  "reported": "2026-12-07",
+  "trackerState": "open",
+  "trackerTitle": "drones no longer Strip bodys",
+  "title": "Drones stopped stripping bodies",
+  "searchTitle": "Project RimFactory: Drones stopped stripping bodies",
+  "description": "The game treats drones as mechs, and mechs are not allowed to strip bodies. Fixed in RimFactory Evolved 1.0.0. Same save.",
+  "problem": "The game treats drones as mechs, and mechs are not allowed to strip bodies.",
+  "fix": "Drones have an exception for this job. The rules for other mechs stay the same."
+}

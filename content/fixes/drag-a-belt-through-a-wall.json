@@ -1,0 +1,30 @@
+{
+  "issue": 183,
+  "status": "added",
+  "since": "1.1.0",
+  "area": "belts",
+  "reported": "2020-09-22",
+  "trackerState": "open",
+  "trackerTitle": "It would be really nice if you could drag conveyors past walls and they would convert themselves to wall conveyors",
+  "title": "Drag a belt through a wall",
+  "searchTitle": "Project RimFactory: Drag a belt through a wall",
+  "description": "A belt line stopped at every wall, machine and crossing belt. Each wall belt and tunnel had to be placed by hand. Built in RimFactory Evolved 1.1.0. Same save.",
+  "problem": "A belt line stopped at every wall, machine and crossing belt. Each wall belt and tunnel had to be placed by hand.",
+  "fix": "Drag through a wall, and that section becomes a wall belt. Under a machine or another belt the game plans a tunnel with its entrance and exit. Natural rock still has to be mined first.",
+  "media": [
+    {
+      "file": "belt-through-walls.webp",
+      "text": "Dragging a belt through a wall, under another belt and under a workbench, and the plan after that"
+    }
+  ],
+  "links": [
+    {
+      "text": "Live demo",
+      "page": "guide/belts/"
+    },
+    {
+      "text": "Behind the scenes",
+      "page": "decisions/drawing-belts/"
+    }
+  ]
+}

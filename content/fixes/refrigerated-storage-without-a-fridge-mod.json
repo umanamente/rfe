@@ -1,0 +1,20 @@
+{
+  "issue": 895,
+  "status": "added",
+  "since": "1.1.0",
+  "area": "storage",
+  "reported": "2025-10-02",
+  "trackerState": "open",
+  "trackerTitle": "(Request) Add Support for Adaptive Storage type Fridges",
+  "title": "Refrigerated storage without a fridge mod",
+  "searchTitle": "Project RimFactory: Refrigerated storage without a fridge mod",
+  "description": "The refrigerated storage unit and the fridge port appeared only with a fridge mod installed. Built in RimFactory Evolved 1.1.0. Same save.",
+  "problem": "The refrigerated storage unit and the fridge port appeared only with a fridge mod installed.",
+  "fix": "Both are always in the build menu and cool their items themselves. With RimFridge or Simple Utilities: Fridge they use the cooling of that mod.",
+  "media": [
+    {
+      "file": "build-menu-storage.webp",
+      "text": "The storage group in the build menu without any fridge mod"
+    }
+  ]
+}

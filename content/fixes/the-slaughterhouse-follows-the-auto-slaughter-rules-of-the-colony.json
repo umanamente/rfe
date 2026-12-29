@@ -1,0 +1,26 @@
+{
+  "issue": 464,
+  "status": "added",
+  "since": "1.1.0",
+  "area": "production",
+  "reported": "2021-07-06",
+  "trackerState": "open",
+  "trackerTitle": "(Request)(1.3) Make the Slaughter House work with the new auto-slaughter settings",
+  "title": "The slaughterhouse follows the auto-slaughter rules of the colony",
+  "searchTitle": "Project RimFactory: The slaughterhouse follows the auto-slaughter rules of the colony",
+  "description": "The slaughterhouse had its own limits and did not know about the limits set for the colony. Built in RimFactory Evolved 1.1.0. Same save.",
+  "problem": "The slaughterhouse had its own limits and did not know about the limits set for the colony.",
+  "fix": "The Slaughter tab has a switch: the limits of the colony, or the own rules of the machine. It also shows how many animals you have. The colony limits do not protect trained animals, and the tab says so.",
+  "media": [
+    {
+      "file": "slaughter-colony-rules.webp",
+      "text": "The Slaughter tab with the auto-slaughter rules of the colony"
+    }
+  ],
+  "links": [
+    {
+      "text": "Live demo",
+      "page": "guide/slaughter/"
+    }
+  ]
+}
