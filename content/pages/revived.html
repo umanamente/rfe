@@ -1,0 +1,175 @@
+<nav class="shelf" aria-label="Sections" data-main>
+  <a href="#tracker">From the tracker</a><a href="#speed">Performance</a><a href="#artwork">Animation and artwork</a><a href="#features">Quality of life</a><a href="#numbers">In numbers</a><a href="#switching">Switching</a>
+</nav>
+<main data-main id="main">
+<section class="head"><div><h1>What changed since Revived</h1><p class="lead">This page lists what is different now. Your save stays the same: replace Revived with Evolved in the mod list and continue the colony.</p></div></section>
+
+<article class="letter" id="author" aria-label="A letter from the maintainer">
+  <header>From the maintainer</header>
+  <h2>It began with a crash.</h2>
+  <div class="words">
+    <p>Hauling to the last slot of a digital storage unit broke my colony, and I could not go on playing. I fixed it and sent the fix to Revived as a pull request. I sent three more: tests, repaired translations and a large optimization of farming drones, because the colony with its four huge fields ran slowly and progress was painful.</p>
+    <p>The maintainers declined the pull requests. By then I had read the tracker and seen reports that had been open for years, with no sign that anyone would fix them. I decided that players deserve more, and continued the work as RimFactory Evolved.</p>
+    <p>For this page we measured a copy of that colony again. Under Revived it crashed. Under Evolved it did not, and it had far fewer long ticks. <a href="#speed">Measurements of both mods are below.</a></p>
+  </div>
+  <p class="sign"><b>Umanamente</b><span>maintainer of RimFactory Evolved</span></p>
+</article>
+</div>
+
+<section class="part" id="tracker">
+  <h2>The reported problems that cost players the most</h2>
+    <p>Six of the forty reports from the Revived tracker that are closed in Evolved. In each of them a colony lost items, lost a machine or stopped working. Open a row for the cause and the fix.</p>
+  <div class="ledger" id="top"></div>
+  <div class="more">
+    <a class="go" href="#all-reports">See all 40 reports</a>
+    <span>26 fixed bugs, 11 requests built, 3 checked or partly done. With search, filters and sorting.</span>
+  </div>
+  <h3 class="sub-h">Also fixed: problems nobody had reported</h3>
+  <p class="sub-p">While we tested those reports, the game showed us other faults that had no issue on the tracker.</p>
+  <div class="ledger" id="findlist"></div>
+  <details class="morefinds"><summary>Show six more</summary><div class="ledger" id="findlist2"></div></details>
+</section>
+
+<section class="part" id="speed">
+  <h2>Speed came first</h2>
+    <p>The project started from a slow map, so performance was the first job. Belts are now drawn by a shader on the graphics card, long searches run in portions, and an archive no longer checks every stack all the time.</p>
+    <div class="mech first">
+    <div><b>Searches in portions</b><span>A long search for a stack or a crop continues on the next tick. It does not hold this one. <a href="{base}/decisions/sending-out-farm-drones/">When a farm station should send out a drone</a></span></div>
+    <div><b>Idle archives stay idle</b><span>An archive visits only the items that are due, such as food that can rot. Before, the game checked all 10,000 stacks all the time. <a href="{base}/decisions/ten-thousand-idle-stacks/">Ten thousand stacks that nobody touches</a></span></div>
+    <div><b>Drones share the field</b><span>Drones of one station share one search and take the nearest cells first. <a href="{base}/decisions/five-drones-one-field/">Sharing field searches between drones</a></span></div>
+    <div><b>Belts drawn by the graphics card</b><span>A belt sends data when its cargo changes, not on every frame. <a href="{base}/decisions/drawing-five-thousand-belts/">Drawing 5,000 conveyor sections</a></span></div>
+    <div><b>Work spread over ticks</b><span>Machines built together do not all update in the same tick.</span></div>
+    <div><b>Patches only when needed</b><span>A patch for a building costs nothing until that building is on the map.</span></div>
+  </div>
+  <h3 class="sub-h">Evolved and Revived in the same six scenes</h3>
+  <p class="sub-p">We built six test scenes that both mods can run and measured the time of every game tick. A shorter bar is a faster tick. We publish a number only with the conditions that produced it, and we show the scene where we cannot claim a gain.</p>
+  <div class="card cmp">
+    <h3>Time of one game tick</h3>
+    <p class="sub">Microseconds per tick, three measured passes for each mod after a full warm-up pass, six ticks per frame as at speed 3. Each scene has its own scale.</p>
+    <span class="pick" id="seg-cmp" role="group" aria-label="Which value to show">
+      <button data-v="3" aria-pressed="true">Mean</button><button data-v="0" aria-pressed="false">Median</button><button data-v="1" aria-pressed="false">95th percentile</button><button data-v="2" aria-pressed="false">99th percentile</button>
+    </span>
+    <div class="cmp-grid" id="cmp"></div>
+    <div class="legend"><span><i class="rv"></i>Revived 3.0.0</span><span><i class="ev"></i>Evolved 1.1.0</span></div>
+    <details class="tbl"><summary>All values as a table</summary><div class="tbl-wrap"><table class="two" id="ctable"></table></div></details>
+    <p class="cap">25 December 2026. RimWorld 1.7.5041 without DLC or other mods, Intel Core Ultra 9 275HX, GeForce RTX 5090 Laptop. Evolved built from the v1.1.0 tag, Revived from a clean copy of 3.0.0.</p>
+  </div>
+  <div class="pair">
+    <div class="card">
+      <h3>A closer look at belts, Evolved alone</h3>
+      <p class="sub">Closed loops of basic belts, a third of the cells loaded with steel. Microseconds per game tick or per frame, 3,600 frames for each bar.</p>
+      <div>
+        <span class="pick" id="seg-state" role="group" aria-label="State of the belts">
+          <button data-v="moving" aria-pressed="true">Moving</button><button data-v="blocked" aria-pressed="false">Blocked</button><button data-v="nopower" aria-pressed="false">No power</button>
+        </span>
+        <span class="pick" id="seg-metric" role="group" aria-label="What is measured">
+          <button data-v="tick" aria-pressed="true">Tick</button><button data-v="frame" aria-pressed="false">Whole frame</button>
+        </span>
+      </div>
+      <div class="bars" id="bars"></div>
+      <div class="legend"><span><i class="m"></i>median</span><span><i class="w"></i>up to the 95th percentile</span><span id="budget"></span></div>
+      <details class="tbl"><summary>All values as a table</summary><div class="tbl-wrap"><table class="two" id="ptable"></table></div></details>
+      <p class="cap">28 December 2026, development build after 1.3.0. It includes a change for belts without power that ships with the next release. RimWorld 1.7.5041 with Core and Harmony only, Intel Core Ultra 9 275HX, GeForce RTX 5090 Laptop, 1920×1080, no frame limit. <a href="https://github.com/umanamente/rimfactory-evolved/blob/main/Docs/maintainers/Performance/Conveyors.md">Method and raw values</a></p>
+    </div>
+    <div class="card">
+      <h3>How to read these numbers</h3>
+      <p class="sub">What the measurement shows, and where it stops.</p>
+      <div class="caveats">
+        <div><b>The work was equal</b><span>Belts moved the same number of cells, cookers made the same number of meals, harvests matched within 1%.</span></div>
+        <div><b>Drones: faster searches, slower sowing on an empty field</b><span>In the test scene with 20 drones the passes of the two mods overlap. On a completely empty field the drones of Evolved 1.1.0 sowed 13% fewer cells, because they waited while a station rechecked the field. Version 1.3.0 has no such wait: in our test the drones then sowed 424 cells against 437 under Revived. Where empty cells are scattered, they sowed 14 to 25% more.</span></div>
+        <div><b>The first minutes are different</b><span>Before the game has warmed up, the two mods were about equal, and in short trials Evolved was slower with the archive and with drones.</span></div>
+        <div><b>Six test scenes and one colony</b><span>The scenes have no colonists and no other mods. The colony is one save on one computer. Neither predicts the speed of your colony.</span></div>
+        <div><b>Graphics card time is not measured</b><span>The numbers cover the simulation. We do not claim that the shaders made the game faster.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="artwork">
+  <h2>The shaders gave us motion</h2>
+    <p>Once the graphics card drew the belts, it could also move the cargo between ticks, so we animated the factory. The artwork of Revived was our reference, and the buildings in Evolved are drawn anew.</p>
+  <div class="notes">
+    <div class="card"><video src="{base}/revived/media/belt-speed.mp4" poster="{base}/revived/media/belt-speed.jpg" muted loop playsinline autoplay data-loop aria-label="Three belt speeds with different markings carrying stone and wood"></video>
+      <h3>Belts you can read</h3>
+        <p>Each of the three speeds has its own marking. Cargo moves evenly from cell to cell and turns in a curve. The graphics card draws the motion, so the picture stays smooth at triple speed. <a href="{base}/decisions/two-ticks-at-every-joint/">Two ticks at every joint</a></p>
+      </div>
+    <div class="card"><video src="{base}/revived/media/d-plasma.mp4" poster="{base}/revived/media/d-plasma.jpg" muted loop playsinline autoplay data-loop aria-label="A plasma drill lights the ground around it"></video>
+        <h3>Machines that show their state</h3>
+        <p>Warning lights, a screen on each S.A.L., furnaces that glow while they are hot, a drill that lights the ground around it, hatches that open before a drone lands.</p>
+      </div>
+  </div>
+</section>
+
+<section class="part" id="features">
+  <h2>Fewer clicks for the same factory</h2>
+    <p>Draw a belt in one stroke, copy settings between machines, see at a glance what a storage unit holds. Pick a part of the factory. Every clip is recorded in the game.</p>
+  <div class="case stage">
+    <div class="screen" id="stage"></div>
+    <div class="tabs" role="tablist" aria-label="Parts of the factory" id="tabs"></div>
+    <div class="running"><span>Recorded in the game</span></div>
+  </div>
+  <div class="card stage-text" id="stage-text" role="tabpanel"></div>
+</section>
+
+<section class="part" id="numbers">
+  <h2>The size of the change</h2>
+  <div class="pair">
+    <div class="card">
+      <h3>Languages</h3>
+      <p class="sub">Translated texts in three languages that Revived already had. The upper bar is Evolved, the lower one is Revived 3.0.0.</p>
+      <div class="lang" id="lang"></div>
+      <div class="langs" id="langs"></div>
+    </div>
+    <div class="card">
+      <h3>Code and documents</h3>
+      <div class="facts">
+        <div><b class="num">927</b><span>of the 1,119 inherited files changed, replaced or removed</span></div>
+        <div><b class="num">58,070</b><span>lines of C# without tests. Revived 3.0.0 had 25,249.</span></div>
+        <div><b class="num">254</b><span>files of test code, 36,098 lines. Revived 3.0.0 had none.</span></div>
+        <div><b class="num">1,204</b><span>automated tests that run without the game: 1,085 unit tests and 119 performance tests. Another 42 scenarios are played inside RimWorld.</span></div>
+        <div><b class="num">90</b><span>articles in <a href="{base}/decisions/">Behind the Scenes</a>, each about one decision</span></div>
+        <div><b class="num">1</b><span>website where the machines run the code of the mod <a href="{base}/guide/">in your browser</a></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="switching">
+  <h2>Switching takes one restart</h2>
+  <p>Evolved reads saves made with Revived. If both mods are active, a dialog offers to turn Revived off and keeps a backup of your mod list.</p>
+  <ol class="steps">
+    <li>Subscribe to RimFactory Evolved and to Harmony.</li>
+    <li>Turn off Project RimFactory Revived and Lite.</li>
+    <li>Load your save. Test on a copy first.</li>
+  </ol>
+  <div class="links"><a href="{base}/help/installation/">Installation guide</a><a href="{base}/help/compatibility/">Add-ons that require Revived</a></div>
+</section>
+
+<div class="thanks">
+  <h2>Thanks to the people before us</h2>
+  <p>Project RimFactory was created by spdskatr. Project RimFactory Revived was developed by zymex22, Sn1p3rr3c0n and many contributors, and most reports on this page were written by them. Their tracker told us where to look. Evolved exists because that work was there to build on.</p>
+  <p>The original maintainers have no responsibility for this edition. <a href="{base}/credits/">Credits</a></p>
+</div>
+
+</main>
+
+<main id="view-all" hidden>
+<section id="all-reports">
+  <p class="crumb"><a href="#tracker">← Back to What changed since Revived</a></p>
+  <div class="head"><div><h1>All reports from the Revived tracker</h1><p class="lead">Each row is a report from the Revived tracker. Open a row to read what went wrong and what Evolved does now. We list a bug as fixed only if we saw it fail before the change and pass after it.</p></div></div>
+  <div class="filters">
+    <div class="frow" id="f-status"><span>Result</span></div>
+    <div class="frow" id="f-area"><span>Area</span></div>
+    <div class="frow" id="f-ver"><span>Version</span></div>
+    <div class="frow"><span>Find</span>
+      <label for="q" style="position:absolute;left:-9999px">Search the list</label>
+      <input id="q" type="search" placeholder="Search: drill, storage group, Quality Builder…" autocomplete="off">
+      <label for="sort">Sort</label>
+      <select id="sort"><option value="result">By result</option><option value="new">Newest issue first</option><option value="old">Oldest issue first</option><option value="ver">By version</option><option value="area">By area</option></select>
+    </div>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="ledger" id="ledger"></div>
+  <div class="more" id="reset" hidden><button class="go" type="button" id="reset-btn" style="border:0;font-family:inherit;cursor:pointer">Show all 40 reports</button><span id="reset-note"></span></div>
+</section>
+</main>

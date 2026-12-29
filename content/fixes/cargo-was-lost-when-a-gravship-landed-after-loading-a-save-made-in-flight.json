@@ -1,0 +1,22 @@
+{
+  "status": "found",
+  "since": "1.1.0",
+  "area": "storage",
+  "title": "Cargo was lost when a gravship landed after loading a save made in flight",
+  "searchTitle": "Project RimFactory: Cargo was lost when a gravship landed after loading a save made in flight",
+  "description": "After you saved in flight, loaded the game and landed, the landing stopped with an error before the storage units were placed. Fixed in RimFactory Evolved 1.1.0. Same save.",
+  "problem": "After you saved in flight, loaded the game and landed, the landing stopped with an error before the storage units were placed. In our test flight 200 of 200 stacks were lost.",
+  "fix": "The outputs of the machines are now prepared before the ship turns them. The landing finishes and the storage units keep their cargo.",
+  "media": [
+    {
+      "file": "ship-flight-test.webp",
+      "text": "The gravship test: launch, landing on a second map, save and load in flight, landing at home"
+    }
+  ],
+  "links": [
+    {
+      "text": "Behind the scenes",
+      "page": "decisions/when-the-store-flies-away/"
+    }
+  ]
+}

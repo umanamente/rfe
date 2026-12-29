@@ -1,0 +1,16 @@
+{
+  "status": "found",
+  "since": "1.0.0",
+  "area": "storage",
+  "title": "A hauling drone started a chain of jobs inside a full storage unit",
+  "searchTitle": "Project RimFactory: A hauling drone started a chain of jobs inside a full storage unit",
+  "description": "With 768 stacks in 768 slots the game kept offering to merge two incomplete stacks, and the drone carried items from one stack to another inside the unit. Fixed in RimFactory Evolved 1.0.0. Same save.",
+  "problem": "With 768 stacks in 768 slots the game kept offering to merge two incomplete stacks, and the drone carried items from one stack to another inside the unit.",
+  "fix": "The storage unit merges its own incomplete stacks. Colonists and drones no longer get such jobs.",
+  "links": [
+    {
+      "text": "Behind the scenes",
+      "page": "decisions/merging-inside-storage/"
+    }
+  ]
+}

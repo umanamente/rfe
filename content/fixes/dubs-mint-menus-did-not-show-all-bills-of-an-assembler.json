@@ -1,0 +1,14 @@
+{
+  "issue": 939,
+  "status": "fixed",
+  "since": "1.0.0",
+  "area": "mods",
+  "reported": "2026-09-14",
+  "trackerState": "open",
+  "trackerTitle": "Fix Dubs Mint Menus for Assemblers",
+  "title": "Dubs Mint Menus did not show all bills of an assembler",
+  "searchTitle": "Project RimFactory: Dubs Mint Menus did not show all bills of an assembler",
+  "description": "Dubs Mint Menus read the recipe list of the building type, but each assembler has its own list. Fixed in RimFactory Evolved 1.0.0. Same save.",
+  "problem": "Dubs Mint Menus read the recipe list of the building type, but each assembler has its own list.",
+  "fix": "It now gets the list from the selected assembler."
+}

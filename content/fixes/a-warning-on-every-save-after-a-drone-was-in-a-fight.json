@@ -1,0 +1,14 @@
+{
+  "issue": 453,
+  "status": "fixed",
+  "since": "1.0.0",
+  "area": "drones",
+  "reported": "2021-06-09",
+  "trackerState": "open",
+  "trackerTitle": "If drones get a Battlelog Enty a Warning is logged during saving / loading",
+  "title": "A warning on every save after a drone was in a fight",
+  "searchTitle": "Project RimFactory: A warning on every save after a drone was in a fight",
+  "description": "A drone is removed when it returns to its station, but its battle log entries still pointed to it. Fixed in RimFactory Evolved 1.0.0. Same save.",
+  "problem": "A drone is removed when it returns to its station, but its battle log entries still pointed to it.",
+  "fix": "Those entries are removed together with the drone."
+}

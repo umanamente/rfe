@@ -1,0 +1,16 @@
+---
+import config from '../../../config/site.json';
+import page from '../../../content/pages/revived.html?raw';
+import Site from '../layouts/Site.astro';
+import { lists } from '../fixes.js';
+import '../styles/revived.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const html = page.replaceAll('{base}', base).replaceAll('{steam}', config.mod.steam);
+const data = JSON.stringify(lists()).replaceAll('<', '\\u003c');
+---
+<Site title="What changed since Revived" page="revived">
+  <Fragment set:html={html} />
+  <script type="application/json" id="fix-data" is:inline set:html={data} />
+  <script>import '../revived/page.js';</script>
+</Site>

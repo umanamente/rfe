@@ -1,0 +1,14 @@
+{
+  "issue": 953,
+  "status": "fixed",
+  "since": "1.0.0",
+  "area": "production",
+  "reported": "2026-11-16",
+  "trackerState": "open",
+  "trackerTitle": "Recipe Database Registration bug",
+  "title": "An assembler built before the recipe database never connected to it",
+  "searchTitle": "Project RimFactory: An assembler built before the recipe database never connected to it",
+  "description": "When the database was built second, the assembler read it once but never subscribed, so recipes learned later did not arrive. Fixed in RimFactory Evolved 1.0.0. Same save.",
+  "problem": "When the database was built second, the assembler read it once but never subscribed, so recipes learned later did not arrive.",
+  "fix": "The assembler subscribes in either build order. No reload is needed."
+}

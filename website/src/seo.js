@@ -6,7 +6,7 @@ const home = `${config.site}${config.base}/`;
 const { name } = config;
 export const film = { id: 'GdILytK4Ta0', title: 'RimFactory Evolved: Automate Your Colony', description: 'A colony in RimWorld becomes a working factory with the conveyors, machines, digital storage and drones of RimFactory Evolved.', date: '2026-12-24T03:15:00Z' };
 /** Only these pages stand above others. */
-const parents = { guide: 'Live Demos', devices: 'Device catalog', help: 'Player guide', 'help/tutorials': 'Tutorials', 'help/blueprints': 'Blueprints', decisions: 'Behind the Scenes', releases: 'Release notes' };
+const parents = { guide: 'Live Demos', devices: 'Device catalog', help: 'Player guide', 'help/tutorials': 'Tutorials', 'help/blueprints': 'Blueprints', decisions: 'Behind the Scenes', releases: 'Release notes', fixes: 'Fixed problems' };
 const fill = text => text?.replaceAll('{game}', config.mod.game);
 const capital = text => text[0].toUpperCase() + text.slice(1);
 
@@ -40,9 +40,10 @@ const mod = () => thing('SoftwareApplication', {
 
 /**
  * All tags of one page. `image` is a path below the base with its size, `date` marks an article, `canonical` is another page
- * with the same text, and `languages` lists the translations as [code, page].
+ * with the same text, and `languages` lists the translations as [code, page]. `search` is a title for search results in the words of somebody
+ * who looks for a problem, when the heading of the page is not enough.
  */
-export function tags({ page, title, description, image, date, lang = 'en', canonical = page, languages = [] }) {
+export function tags({ page, title, description, image, date, lang = 'en', canonical = page, languages = [], search: wanted }) {
   const about = fill(texts[page]?.description) ?? description, address = p => home + (p ? p + '/' : ''), url = address(canonical);
   const picture = image ?? { path: 'branding/share.jpg', width: 1200, height: 630 }, src = home + picture.path;
   const meta = (key, value) => ({ tag: 'meta', attrs: { [/^og:|^article:/.test(key) ? 'property' : 'name']: key, content: String(value) } });
@@ -55,7 +56,7 @@ export function tags({ page, title, description, image, date, lang = 'en', canon
   }
   if (date) graph.push(thing('Article', { headline: title, description: about, image: src, datePublished: date, inLanguage: lang, author, mainEntityOfPage: url, about: { '@id': home + '#mod' } }));
   if (page === 'trailer') graph.push(thing('VideoObject', { name: film.title, description: film.description, thumbnailUrl: src, uploadDate: film.date, embedUrl: `https://www.youtube.com/embed/${film.id}` }));
-  const search = searchTitle(page, title);
+  const search = wanted ? `${wanted} · ${name}` : searchTitle(page, title);
   return [
     { tag: 'title', attrs: {}, content: search },
     ...(about ? [meta('description', about), meta('og:description', about)] : []),

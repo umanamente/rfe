@@ -1,0 +1,14 @@
+{
+  "issue": 916,
+  "status": "fixed",
+  "since": "1.0.0",
+  "area": "mods",
+  "reported": "2026-03-20",
+  "trackerState": "open",
+  "trackerTitle": "Red Errors On Startup With Loading Progress Enabled",
+  "title": "Red errors at startup with Loading Progress",
+  "searchTitle": "Project RimFactory: Red errors at startup with Loading Progress",
+  "description": "The mod added its settings patches at the last moment, so Loading Progress did not know about them and logged errors. Fixed in RimFactory Evolved 1.0.0. Same save.",
+  "problem": "The mod added its settings patches at the last moment, so Loading Progress did not know about them and logged errors.",
+  "fix": "The patches are registered before Loading Progress starts measuring."
+}

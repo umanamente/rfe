@@ -1,0 +1,24 @@
+{
+  "issue": 710,
+  "status": "added",
+  "since": "1.0.0",
+  "area": "ui",
+  "reported": "2023-05-23",
+  "trackerState": "open",
+  "trackerTitle": "(Documentation) - Wiki",
+  "title": "A guide for players",
+  "searchTitle": "Project RimFactory: A guide for players",
+  "description": "The wiki was out of date and there was no guide for a first factory. Built in RimFactory Evolved 1.0.0. Same save.",
+  "problem": "The wiki was out of date and there was no guide for a first factory.",
+  "fix": "The website has a player guide, a page for each device with its settings and common problems, and live demos that run in the browser.",
+  "links": [
+    {
+      "text": "Player guide",
+      "page": "help/"
+    },
+    {
+      "text": "Live demos",
+      "page": "guide/"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "issue": 178,
+  "status": "added",
+  "since": "1.0.0",
+  "area": "storage",
+  "reported": "2020-09-19",
+  "trackerState": "open",
+  "trackerTitle": "Add a Search by Category function for the DSU Item Tab (QOL-Request)",
+  "title": "Categories in the Items tab of a storage unit",
+  "searchTitle": "Project RimFactory: Categories in the Items tab of a storage unit",
+  "description": "A storage unit with hundreds of stacks showed one long list. Built in RimFactory Evolved 1.0.0. Same save.",
+  "problem": "A storage unit with hundreds of stacks showed one long list.",
+  "fix": "The Items tab has categories: Materials, Food, Products, Medical, Gear and Other. Each has subcategories, and search works together with them.",
+  "media": [
+    {
+      "file": "items-tab.webp",
+      "text": "The Items tab of a digital storage unit with the Gear category open"
+    }
+  ],
+  "links": [
+    {
+      "text": "Behind the scenes",
+      "page": "decisions/inventory-by-item/"
+    }
+  ]
+}

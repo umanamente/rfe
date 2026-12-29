@@ -1,0 +1,60 @@
+---
+import config from '../../../../config/site.json';
+import Site from '../../layouts/Site.astro';
+import { areas, checked, day, film, fix, related, slugs, tracker } from '../../fixes.js';
+import '../../styles/revived.css';
+
+export const getStaticPaths = () => slugs.map(slug => ({ params: { fix: slug } }));
+const slug = Astro.params.fix, f = fix(slug), base = import.meta.env.BASE_URL.replace(/\/$/, ''), v = f.since, wish = f.status === 'added';
+const stamp = { fixed: 'Fixed in', found: 'Fixed in', added: 'Added in', partly: 'Partly done in', checked: 'Checked in' }[f.status] + ` RimFactory Evolved ${v}`;
+const lead = {
+  fixed: `This problem of Project RimFactory Revived 3.0.0 is fixed in RimFactory Evolved since version ${v}.`,
+  found: `We found this problem during our own tests. Nobody had reported it. It is fixed in RimFactory Evolved since version ${v}.`,
+  added: `This request from the Project RimFactory Revived tracker is built in RimFactory Evolved since version ${v}.`,
+  partly: `This report from the Project RimFactory Revived tracker is partly done in RimFactory Evolved ${v}.`,
+  checked: `We checked this report from the Project RimFactory Revived tracker in RimFactory Evolved ${v}.`,
+}[f.status] + ' Evolved continues the same mod and reads the same save.';
+const does = { added: 'What RimFactory Evolved adds', checked: 'What we found', partly: 'What RimFactory Evolved does, and what it does not' }[f.status] ?? 'What RimFactory Evolved does';
+const media = `${base}/revived/media/`;
+---
+<Site title={f.title} description={f.description} search={f.searchTitle} page="fix" date={checked}>
+  <main id="main" class="problem" data-pagefind-body>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href={`${base}/revived/`}>What changed since Revived</a><span aria-hidden="true">›</span><a href={`${base}/fixes/`}>All fixes</a></nav>
+    <section class="head"><div>
+      <p class="kicker">Project RimFactory · {areas[f.area]} · <span class={`stamp s-${f.status === 'found' ? 'fixed' : f.status}`}>{stamp}</span></p>
+      <h1>{f.title}</h1>
+      <p class="lead">{lead}</p>
+    </div></section>
+    <section class="part">
+      {f.seen
+        ? <><h2>What you see in the game</h2><ul class="seen">{f.seen.map(line => <li>{line}</li>)}</ul><h2>Why it happens</h2><p>{f.why}</p></>
+        : <><h2>{wish ? 'The request' : 'The problem'}</h2><p>{f.problem}</p></>}
+      <h2>{does}</h2>
+      <p>{f.fix}</p>
+      {f.media?.map(({ file, text }) => <figure class="shot">{film(file)
+        ? <video src={`${media}${file}.mp4`} poster={`${media}${file}.jpg`} muted loop playsinline controls preload="none" aria-label={text}></video>
+        : <img loading="lazy" src={media + file} alt={text} />}</figure>)}
+      {f.links && <div class="links">{f.links.map(({ text, page }) => <a href={`${base}/${page}`}>{text}</a>)}</div>}
+      <h2>{wish ? 'How to get it' : 'How to get the fix'}</h2>
+      <ol class="steps">
+        <li>Subscribe to <a href={config.mod.steam}>RimFactory Evolved on Steam</a> and to Harmony.</li>
+        <li>Turn off Project RimFactory Revived and Lite in the mod list.</li>
+        <li>Load your save. Test on a copy first.</li>
+      </ol>
+      <div class="links"><a href={`${base}/help/installation/`}>Installation guide</a><a href={`${base}/help/compatibility/`}>Add-ons that require Revived</a></div>
+      {f.issue && <>
+        <h2>The original report</h2>
+        <p>Reported on {day(f.reported)} as “{f.trackerTitle}”. {f.trackerState === 'open' ? 'It was still open' : 'It was closed in the Revived tracker'} when we checked on {day(checked)}.{f.status === 'fixed' && ' We list a problem as fixed only if we saw it fail before the change and pass after it.'}</p>
+        <div class="links"><a href={tracker + f.issue}>Report #{f.issue} in the Revived tracker</a>{f.steam && <a href={f.steam}>Discussion on Steam</a>}</div>
+      </>}
+    </section>
+    <section class="part">
+      <h2>More from the list of changes</h2>
+      <ul class="seen">{related(slug).map(other => <li><a href={`${base}/fixes/${other}/`}>{fix(other).title}</a></li>)}</ul>
+      <div class="links"><a href={`${base}/fixes/`}>All fixes and requests</a></div>
+    </section>
+    <div class="thanks">
+      <p>Project RimFactory was created by spdskatr. Project RimFactory Revived was developed by zymex22, Sn1p3rr3c0n and many contributors, and most reports in their tracker were written or confirmed by them. The original maintainers have no responsibility for this edition. <a href={`${base}/credits/`}>Credits</a></p>
+    </div>
+  </main>
+</Site>

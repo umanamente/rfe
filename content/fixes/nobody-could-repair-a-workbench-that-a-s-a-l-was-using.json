@@ -1,0 +1,20 @@
+{
+  "issue": 890,
+  "status": "fixed",
+  "since": "1.0.0",
+  "area": "production",
+  "reported": "2025-08-31",
+  "trackerState": "open",
+  "trackerTitle": "Allow SAL to release Reservation if the target is broken down",
+  "title": "Nobody could repair a workbench that a S.A.L. was using",
+  "searchTitle": "Project RimFactory: Nobody could repair a workbench that a S.A.L. was using",
+  "description": "The S.A.L. kept its workbench reserved even when it was broken. Fixed in RimFactory Evolved 1.0.0. Same save.",
+  "problem": "The S.A.L. kept its workbench reserved even when it was broken.",
+  "fix": "It releases a broken workbench and continues the same bill after the repair. A colonist still does the repair.",
+  "links": [
+    {
+      "text": "Behind the scenes",
+      "page": "decisions/workbench-repairs/"
+    }
+  ]
+}

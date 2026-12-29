@@ -1,0 +1,14 @@
+{
+  "issue": 907,
+  "status": "fixed",
+  "since": "1.0.0",
+  "area": "drones",
+  "reported": "2025-12-22",
+  "trackerState": "open",
+  "trackerTitle": "(Bug report) `canBeDoneByMechs` impacted for mechs where it should only impact drones",
+  "title": "A rule for drones changed the work of other mechs",
+  "searchTitle": "Project RimFactory: A rule for drones changed the work of other mechs",
+  "description": "The patch for drones let every other mech skip a check of the game. Fixed in RimFactory Evolved 1.0.0. Same save.",
+  "problem": "The patch for drones let every other mech skip a check of the game.",
+  "fix": "We rewrote the patch so it affects drones only. Fabricors follow the rules of the game again."
+}

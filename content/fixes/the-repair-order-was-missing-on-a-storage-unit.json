@@ -1,0 +1,14 @@
+{
+  "issue": 606,
+  "status": "fixed",
+  "since": "1.0.0",
+  "area": "storage",
+  "reported": "2022-07-23",
+  "trackerState": "open",
+  "trackerTitle": "`Patch_FloatMenuMakerMap_ChoicesAtFor` prevents prioritizing repairs on a storage unit",
+  "title": "The repair order was missing on a storage unit",
+  "searchTitle": "Project RimFactory: The repair order was missing on a storage unit",
+  "description": "To hide a long list of items, the mod blocked the whole right-click menu, including the repair order. Fixed in RimFactory Evolved 1.0.0. Same save.",
+  "problem": "To hide a long list of items, the mod blocked the whole right-click menu, including the repair order.",
+  "fix": "Only the stored items are hidden. Repair and other orders for the building stay in the menu."
+}

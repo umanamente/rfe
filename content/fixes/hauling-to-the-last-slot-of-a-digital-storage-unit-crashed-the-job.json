@@ -1,0 +1,10 @@
+{
+  "status": "found",
+  "since": "1.0.0",
+  "area": "storage",
+  "title": "Hauling to the last slot of a digital storage unit crashed the job",
+  "searchTitle": "Project RimFactory: Hauling to the last slot of a digital storage unit crashed the job",
+  "description": "When a colonist hauled to the last free slot of a digital storage unit, the job ended in an error and the colony could not go on. Fixed in RimFactory Evolved 1.0.0. Same save.",
+  "problem": "When a colonist hauled to the last free slot of a digital storage unit, the job ended in an error and the colony could not go on.",
+  "fix": "The crash is gone. It was the first fix proposed to Revived, and the reason this project began."
+}

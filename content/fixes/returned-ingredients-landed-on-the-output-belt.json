@@ -1,0 +1,14 @@
+{
+  "issue": 728,
+  "status": "fixed",
+  "since": "1.0.0",
+  "area": "production",
+  "reported": "2023-07-30",
+  "trackerState": "open",
+  "trackerTitle": "Handling of SAL Work \"Interruption\" resource Refund",
+  "title": "Returned ingredients landed on the output belt",
+  "searchTitle": "Project RimFactory: Returned ingredients landed on the output belt",
+  "description": "When a bill was interrupted, the ingredients went to the nearest free cell, which could be an output belt. Fixed in RimFactory Evolved 1.0.0. Same save.",
+  "problem": "When a bill was interrupted, the ingredients went to the nearest free cell, which could be an output belt.",
+  "fix": "Refunds skip cells with surface belts. If there is no room, the ingredients wait for a free cell."
+}

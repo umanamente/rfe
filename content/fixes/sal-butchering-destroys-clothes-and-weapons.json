@@ -1,0 +1,24 @@
+{
+  "issue": 715,
+  "status": "fixed",
+  "since": "1.0.0",
+  "area": "production",
+  "reported": "2023-06-20",
+  "trackerState": "open",
+  "trackerTitle": "SAL Won't drop pawn equipment when butchering it",
+  "title": "S.A.L. destroys clothes and weapons when it butchers a body",
+  "searchTitle": "Project RimFactory: S.A.L. destroys clothes and weapons when butchering",
+  "description": "In Project RimFactory Revived a S.A.L. or an assembler that butchers a body destroys the apparel, weapon and inventory of the pawn. RimFactory Evolved puts them out with the meat. Same save.",
+  "seen": [
+    "A S.A.L. placed on a butcher table butchers a human or animal body and gives meat and leather. The clothes, the weapon and everything the pawn carried are gone.",
+    "A colonist who does the same bill by hand strips the body first, so the gear stays on the floor. With the machine it disappears.",
+    "An assembler with a butchering recipe keeps the clothes but loses the weapon."
+  ],
+  "why": "In the game the stripping is a step of the colonist's job, not of the recipe. The S.A.L. runs the recipe without that step, so the gear was destroyed together with the body.",
+  "list": {
+    "title": "Butchering destroyed the clothes and weapons of the body",
+    "problem": "The S.A.L. skipped the step where the body is stripped, so the gear was destroyed with it. Assemblers lost the weapon.",
+    "fix": "Both machines collect apparel, weapons and inventory and put them out with the meat and leather."
+  },
+  "fix": "Both machines now collect apparel, weapons and inventory before they butcher, and put them out with the meat and leather."
+}

@@ -1,0 +1,10 @@
+{
+  "status": "found",
+  "since": "1.1.0",
+  "area": "drones",
+  "title": "A drone stopped for good after a mod that gave it a job was removed",
+  "searchTitle": "Project RimFactory: A drone stopped for good after a mod that gave it a job was removed",
+  "description": "Without that mod the save could restore neither the job nor the code that runs it. The drone stood still and kept writing errors to the log. Fixed in RimFactory Evolved 1.1.0. Same save.",
+  "problem": "Without that mod the save could restore neither the job nor the code that runs it. The drone stood still and kept writing errors to the log.",
+  "fix": "The drone drops the lost job, keeps its cargo and looks for work on its next tick."
+}

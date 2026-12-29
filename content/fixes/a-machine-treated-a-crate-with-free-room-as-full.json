@@ -1,0 +1,14 @@
+{
+  "issue": 460,
+  "status": "fixed",
+  "since": "1.0.0",
+  "area": "storage",
+  "reported": "2021-06-30",
+  "trackerState": "open",
+  "trackerTitle": "PRFTryPlaceThing inconsistent place-ability for Building_Crate when `Can output to Entire stockpile` is set to false",
+  "title": "A machine treated a crate with free room as full",
+  "searchTitle": "Project RimFactory: A machine treated a crate with free room as full",
+  "description": "A crate keeps everything in one cell. The machine saw that cell as occupied. Fixed in RimFactory Evolved 1.0.0. Same save.",
+  "problem": "A crate keeps everything in one cell. The machine saw that cell as occupied.",
+  "fix": "The machine checks the whole crate or storage unit. If there is room and the filter allows the item, any of its cells works."
+}

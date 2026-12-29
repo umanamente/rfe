@@ -1,0 +1,43 @@
+{
+  "issue": 815,
+  "status": "fixed",
+  "since": "1.1.0",
+  "area": "storage",
+  "reported": "2024-09-13",
+  "trackerState": "open",
+  "trackerTitle": "CanReach Patch No longer appears to work",
+  "title": "Bills and meals cannot use a walled-off storage unit through an advanced I/O port",
+  "searchTitle": "Project RimFactory: CanReach patch does not work, colonists cannot use a walled-off DSU through an I/O port",
+  "description": "In Project RimFactory Revived the Advanced IO CanReach patch no longer lets bills and meals use a digital storage unit (DSU) behind walls through an advanced I/O port. RimFactory Evolved 1.1.0 restores it. Same save.",
+  "seen": [
+    "A digital storage unit (DSU) stands in a closed room and an advanced I/O port outside is linked to it.",
+    "With \"Toggle the Advanced IO CanReach Patch\" turned on, a bill still says that ingredients are missing.",
+    "A hungry colonist is sent to the port that is nearest in a straight line, even when it is behind a wall, and stays hungry."
+  ],
+  "why": "The ingredient search of the game never looks into a closed storage unit. The food search chose the closest port in a straight line and did not ask whether the colonist could walk to it.",
+  "list": {
+    "title": "Bills and meals could not use a walled-off storage unit through a port",
+    "problem": "The ingredient search of the game never looks into a closed unit. Meals went to the nearest port in a straight line, even behind a wall, and the colonist stayed hungry.",
+    "fix": "With the CanReach setting on, bills find ingredients through an advanced I/O port within reach. Meals go to a port the colonist can walk to.",
+    "links": [
+      {
+        "text": "Behind the scenes",
+        "page": "decisions/the-meal-behind-the-wall/"
+      }
+    ]
+  },
+  "fix": "With the setting on, bills find their ingredients through an advanced I/O port within reach, and the colonist waits for each one at the port. Meals go to a port of the same storage unit that the colonist can walk to. The setting is off by default.",
+  "media": [
+    {
+      "file": "port-choice.webp",
+      "text": "The meal used to go to the nearest port behind a wall. Now it goes to a port the colonist can walk to"
+    }
+  ],
+  "links": [
+    {
+      "text": "The meal behind the wall",
+      "page": "decisions/the-meal-behind-the-wall/"
+    }
+  ],
+  "steam": "https://steamcommunity.com/workshop/filedetails/discussion/2033979700/7004881118891674319/"
+}

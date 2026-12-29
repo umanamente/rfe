@@ -1,0 +1,14 @@
+{
+  "issue": 955,
+  "status": "fixed",
+  "since": "1.0.0",
+  "area": "mods",
+  "reported": "2026-11-23",
+  "trackerState": "open",
+  "trackerTitle": "VanillaCookingExpanded-Sushi Renamed Defs",
+  "title": "Sushi recipes of Vanilla Cooking Expanded were missing",
+  "searchTitle": "Project RimFactory: Sushi recipes of Vanilla Cooking Expanded were missing",
+  "description": "The patch still used the old recipe names. Fixed in RimFactory Evolved 1.0.0. Same save.",
+  "problem": "The patch still used the old recipe names.",
+  "fix": "The names are updated, and the sushi recipes work in the cooking machines again."
+}

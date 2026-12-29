@@ -1,0 +1,14 @@
+{
+  "issue": 257,
+  "status": "fixed",
+  "since": "1.0.0",
+  "area": "production",
+  "reported": "2020-11-24",
+  "trackerState": "open",
+  "trackerTitle": "Assemblers (and probably AutoMachineTools) show Inspect Line even when minified",
+  "title": "Packed machines still showed work status",
+  "searchTitle": "Project RimFactory: Packed machines still showed work status",
+  "description": "The machine did not check whether it was packed. Fixed in RimFactory Evolved 1.0.0. Same save.",
+  "problem": "The machine did not check whether it was packed.",
+  "fix": "Work status lines are hidden while the machine is minified."
+}

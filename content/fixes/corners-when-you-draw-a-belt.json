@@ -1,0 +1,26 @@
+{
+  "issue": 179,
+  "status": "partly",
+  "since": "1.0.0",
+  "area": "belts",
+  "reported": "2020-09-19",
+  "trackerState": "open",
+  "trackerTitle": "Building conveyors via click-drag handles corners poorly",
+  "title": "Corners when you draw a belt",
+  "searchTitle": "Project RimFactory: Corners when you draw a belt",
+  "description": "Dragging a line of belts did not turn the corner pieces. Partly done in RimFactory Evolved 1.0.0.",
+  "problem": "Dragging a line of belts did not turn the corner pieces.",
+  "fix": "Drawing is reworked. Hold the mouse button and drag: corners form by themselves, and going back along the line shortens it. A belt that already exists does not turn when you draw over it. Select it and use its arrows.",
+  "media": [
+    {
+      "file": "draw-belt",
+      "text": "Drawing a conveyor with the mouse"
+    }
+  ],
+  "links": [
+    {
+      "text": "Try it in the browser",
+      "page": "guide/belts/"
+    }
+  ]
+}

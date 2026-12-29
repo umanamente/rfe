@@ -1,0 +1,10 @@
+{
+  "status": "found",
+  "since": "1.1.0",
+  "area": "storage",
+  "title": "Output ports did not hand out packed buildings",
+  "searchTitle": "Project RimFactory: Output ports did not hand out packed buildings",
+  "description": "The filter of the port was compared with the package, which no filter lists. A packed building stayed in the storage unit. Fixed in RimFactory Evolved 1.1.0. Same save.",
+  "problem": "The filter of the port was compared with the package, which no filter lists. A packed building stayed in the storage unit.",
+  "fix": "The port now checks the building inside the package."
+}

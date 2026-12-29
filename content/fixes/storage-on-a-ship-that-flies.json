@@ -1,0 +1,26 @@
+{
+  "issue": 776,
+  "status": "checked",
+  "since": "1.1.0",
+  "area": "storage",
+  "reported": "2024-04-09",
+  "trackerState": "open",
+  "trackerTitle": "(Request) Check for SOS2 Move Ship DSU & ASU Patch",
+  "title": "Storage on a ship that flies",
+  "searchTitle": "Project RimFactory: Storage on a ship that flies",
+  "description": "The request was to check that storage units keep their items when a Save Our Ship 2 ship moves. Checked in RimFactory Evolved 1.1.0.",
+  "problem": "The request was to check that storage units keep their items when a Save Our Ship 2 ship moves.",
+  "fix": "After a flight to orbit and back with Save Our Ship 2, nothing was lost. We also flew an Odyssey gravship with 500 stacks in an archival unit and 200 in a digital one. That test found a loss when you save in flight, load and land. It is fixed.",
+  "media": [
+    {
+      "file": "ship-flight-test.webp",
+      "text": "The gravship test: launch, landing on a second map, save and load in flight, landing at home"
+    }
+  ],
+  "links": [
+    {
+      "text": "Behind the scenes",
+      "page": "decisions/when-the-store-flies-away/"
+    }
+  ]
+}

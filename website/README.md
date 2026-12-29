@@ -97,6 +97,10 @@ A picture that links to `https://youtu.be/<id>` becomes the player of YouTube. G
 
 The preview of an article is the picture of its scene or its cover. All other pages use `public/branding/share.jpg`. After publishing, `tools/publishing/indexnow.mjs` tells Bing, Yandex and others about changed pages. `indexNow` in `config/site.json` is the public key for this, and `public/<key>.txt` must have the same name.
 
+## Changes since Revived
+
+The page `/revived/` and the pages below `/fixes/` come from `content/fixes/`, one file for each fixed problem or built request. `content/pages/fixes.json` holds their order in the lists and the six entries at the top. A file with `seen` and `why` gets the long form of the page. `list` holds shorter words for the row in the lists. The text of the page itself is `content/pages/revived.html`, its lists and charts are drawn by `src/revived/page.js`, and the pictures are in `public/revived/media/`. The state of the reports in the tracker of Revived was read on the day named in `src/fixes.js`.
+
 ## Links to Steam
 
 `src/components/Steam.astro` draws the button on the front page, in the header and in the band at the end of every page. The address is `mod.steam` in `config/site.json`. The check fails when a page has no such link.

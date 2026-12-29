@@ -1,0 +1,14 @@
+{
+  "issue": 935,
+  "status": "fixed",
+  "since": "1.0.0",
+  "area": "mining",
+  "reported": "2026-07-13",
+  "trackerState": "open",
+  "trackerTitle": "Auger Drills don't consume Fuel",
+  "title": "The auger drill ran without using fuel",
+  "searchTitle": "Project RimFactory: The auger drill ran without using fuel",
+  "description": "The drill is set to use fuel only while it works, but nothing reported that it was working, so the tank stayed full. Fixed in RimFactory Evolved 1.0.0. Same save.",
+  "problem": "The drill is set to use fuel only while it works, but nothing reported that it was working, so the tank stayed full.",
+  "fix": "Fuel is used for the time the drill works, and an empty drill stops."
+}

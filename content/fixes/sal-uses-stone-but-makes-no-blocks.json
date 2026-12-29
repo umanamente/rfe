@@ -1,0 +1,23 @@
+{
+  "issue": 938,
+  "status": "fixed",
+  "since": "1.0.0",
+  "area": "production",
+  "reported": "2026-08-23",
+  "trackerState": "open",
+  "trackerTitle": "SAL Produce no output with \"make any stone blocks\"",
+  "title": "S.A.L. uses the stone chunks but makes no blocks",
+  "searchTitle": "Project RimFactory: S.A.L. makes no stone blocks with Make any stone blocks",
+  "description": "In Project RimFactory Revived a S.A.L. on a stonecutter's table with the bill Make any stone blocks uses the chunks and gives nothing. RimFactory Evolved makes the blocks. Same save.",
+  "seen": [
+    "A S.A.L. works at a stonecutter's table with the bill \"Make any stone blocks\".",
+    "The stone chunks are used and the bill counts as done, but no blocks come out."
+  ],
+  "why": "The generic stone block recipe names no product of its own: the game decides the product from the chunk. The S.A.L. did not know this kind of recipe, but still used the ingredients and counted the bill.",
+  "list": {
+    "title": "S.A.L. used the stone and gave no blocks",
+    "problem": "The S.A.L. could not make products for the generic stone block recipe, but still used the stone and counted the bill as done.",
+    "fix": "It makes the blocks. It also skips bills with special products it does not support, so nothing is lost."
+  },
+  "fix": "The S.A.L. makes the blocks that match the chunk. It also skips bills with special products that it does not support, so ingredients are no longer lost."
+}

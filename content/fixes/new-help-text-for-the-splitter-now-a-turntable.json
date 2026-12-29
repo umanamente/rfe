@@ -1,0 +1,30 @@
+{
+  "issue": 881,
+  "status": "added",
+  "since": "1.0.0",
+  "area": "belts",
+  "reported": "2025-08-18",
+  "trackerState": "closed",
+  "trackerTitle": "Improve Splitter help Text",
+  "title": "New help text for the splitter, now a turntable",
+  "searchTitle": "Project RimFactory: New help text for the splitter, now a turntable",
+  "description": "The help text described an older window. Built in RimFactory Evolved 1.0.0. Same save.",
+  "problem": "The help text described an older window.",
+  "fix": "The splitter is now a turntable with a Route window for directions, priorities and item filters. The help text is rewritten for it.",
+  "media": [
+    {
+      "file": "turntable-help.webp",
+      "text": "The new help text of the conveyor turntable"
+    },
+    {
+      "file": "turntable-route.webp",
+      "text": "The Route window with directions, priorities and the item filter"
+    }
+  ],
+  "links": [
+    {
+      "text": "Behind the scenes",
+      "page": "decisions/one-turntable/"
+    }
+  ]
+}

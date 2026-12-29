@@ -1,0 +1,24 @@
+{
+  "issue": 925,
+  "status": "fixed",
+  "since": "1.0.0",
+  "area": "belts",
+  "reported": "2026-04-11",
+  "trackerState": "open",
+  "trackerTitle": "Likely Race Condition in Belt Logic with MapTickManager",
+  "title": "Items get stuck on a conveyor belt after an assembler takes one from it",
+  "searchTitle": "Project RimFactory: items stuck on a conveyor belt next to an assembler",
+  "description": "In Project RimFactory Revived a conveyor belt can stop with an item on it after an assembler takes an item straight from the belt. RimFactory Evolved gets the belt ready for the next item. Same save.",
+  "seen": [
+    "A belt is fed by an I/O pusher and an assembler takes its ingredients straight from that belt.",
+    "Now and then the belt stops and the next item stays on it and does not move.",
+    "It happens only when the assembler takes the item at one exact moment, so it looks random."
+  ],
+  "why": "When another building took the item from the belt, the belt stopped its work for that item and did not check whether the next one had already arrived.",
+  "list": {
+    "title": "Cargo got stuck on a belt after an assembler took an item from it",
+    "problem": "When an assembler took the item straight from a belt, the belt reset and did not check for the next item.",
+    "fix": "The belt gets ready for the next item right away."
+  },
+  "fix": "After an item is taken, the belt gets ready for the next one right away."
+}

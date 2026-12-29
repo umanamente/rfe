@@ -1,0 +1,14 @@
+{
+  "issue": 647,
+  "status": "fixed",
+  "since": "1.0.0",
+  "area": "mods",
+  "reported": "2022-11-09",
+  "trackerState": "open",
+  "trackerTitle": "Level 20 Drones won't work if Quality Builder is set",
+  "title": "Level 20 drones would not build with Quality Builder",
+  "searchTitle": "Project RimFactory: Level 20 drones would not build with Quality Builder",
+  "description": "Quality Builder was detected by its exact name. The current version has a different name, so support stayed off and drones counted as skill 0. Fixed in RimFactory Evolved 1.0.0. Same save.",
+  "problem": "Quality Builder was detected by its exact name. The current version has a different name, so support stayed off and drones counted as skill 0.",
+  "fix": "It is detected by its package ID and sees the real skill of the drone."
+}

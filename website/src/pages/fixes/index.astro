@@ -1,0 +1,22 @@
+---
+import Site from '../../layouts/Site.astro';
+import { areas, fix, slugs } from '../../fixes.js';
+import '../../styles/revived.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const word = { fixed: 'Fixed', found: 'Fixed', added: 'Added', partly: 'Partly', checked: 'Checked' };
+const groups = Object.entries(areas).map(([area, name]) => [name, slugs.filter(s => fix(s).area === area).sort((a, b) => fix(a).title.localeCompare(fix(b).title))]).filter(([, list]) => list.length);
+---
+<Site title="Fixed problems and built requests" page="fix">
+  <main id="main" class="problem" data-pagefind-body>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href={`${base}/revived/`}>What changed since Revived</a></nav>
+    <section class="head"><div>
+      <h1>Fixed problems and built requests</h1>
+      <p class="lead">{slugs.length} problems and requests of Project RimFactory Revived 3.0.0, each with its own page: what went wrong, why, and what RimFactory Evolved does now. <a href={`${base}/revived/#all-reports`}>Search and filter the reports</a></p>
+    </div></section>
+    {groups.map(([name, list]) => <section class="part">
+      <h2>{name}</h2>
+      <ul class="seen">{list.map(s => <li><a href={`${base}/fixes/${s}/`}>{fix(s).title}</a> <span class={`stamp s-${fix(s).status === 'found' ? 'fixed' : fix(s).status}`}>{word[fix(s).status]} in {fix(s).since}</span></li>)}</ul>
+    </section>)}
+  </main>
+</Site>

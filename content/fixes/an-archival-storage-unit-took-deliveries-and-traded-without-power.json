@@ -1,0 +1,10 @@
+{
+  "status": "found",
+  "since": "1.1.0",
+  "area": "storage",
+  "title": "An archival storage unit took deliveries and traded without power",
+  "searchTitle": "Project RimFactory: An archival storage unit took deliveries and traded without power",
+  "description": "An archive without power still accepted deliveries and still sold its contents to traders. Fixed in RimFactory Evolved 1.1.0. Same save.",
+  "problem": "An archive without power still accepted deliveries and still sold its contents to traders.",
+  "fix": "Both now need power. Deliveries also need room and colonist access, and several colonists can deliver at once."
+}

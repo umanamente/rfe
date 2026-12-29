@@ -1,0 +1,22 @@
+{
+  "status": "found",
+  "since": "1.1.0",
+  "area": "storage",
+  "title": "Ports lost their storage unit when it moved to another map",
+  "searchTitle": "Project RimFactory: Ports lost their storage unit when it moved to another map",
+  "description": "When a storage unit left for another map, for example on a gravship, its ports lost their link and did not get it back. Fixed in RimFactory Evolved 1.1.0. Same save.",
+  "problem": "When a storage unit left for another map, for example on a gravship, its ports lost their link and did not get it back.",
+  "fix": "A link now sleeps while the unit is away and wakes when it returns. The port window says that the storage unit is too far away. A link ends only when the unit is destroyed or its map is gone.",
+  "media": [
+    {
+      "file": "far-port.webp",
+      "text": "The port window with a yellow line under the name of the store: The storage unit is too far away"
+    }
+  ],
+  "links": [
+    {
+      "text": "Behind the scenes",
+      "page": "decisions/when-the-store-flies-away/"
+    }
+  ]
+}

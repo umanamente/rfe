@@ -1,0 +1,14 @@
+{
+  "issue": 928,
+  "status": "partly",
+  "since": "1.0.0",
+  "area": "ui",
+  "reported": "2026-05-11",
+  "trackerState": "closed",
+  "trackerTitle": "The Disable Grouping feature misses quite a few newer buildings",
+  "title": "The setting that turns off menu groups missed some buildings",
+  "searchTitle": "Project RimFactory: The setting that turns off menu groups missed some buildings",
+  "description": "With the setting on, some buildings still sat in drop-down groups of the build menu. Partly done in RimFactory Evolved 1.0.0.",
+  "problem": "With the setting on, some buildings still sat in drop-down groups of the build menu.",
+  "fix": "Four groups on which the setting did not work are fixed. Buildings added later are not covered."
+}

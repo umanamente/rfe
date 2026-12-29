@@ -1,0 +1,20 @@
+{
+  "issue": 441,
+  "status": "added",
+  "since": "1.1.0",
+  "area": "belts",
+  "reported": "2021-04-25",
+  "trackerState": "open",
+  "trackerTitle": "Efficiency request",
+  "title": "A belt that collects a batch before it sends it on",
+  "searchTitle": "Project RimFactory: A belt that collects a batch before it sends it on",
+  "description": "Belts carried items one by one, and a line of single items was slow to unload. Built in RimFactory Evolved 1.1.0. Same save.",
+  "problem": "Belts carried items one by one, and a line of single items was slow to unload.",
+  "fix": "Press Batch on a belt and choose how much it collects: a number you set, or a full stack. An incomplete stack leaves after 10 seconds without new items, so nothing gets stuck.",
+  "media": [
+    {
+      "file": "belt-batch.webp",
+      "text": "The Batch window of a belt that collects 20 items"
+    }
+  ]
+}
