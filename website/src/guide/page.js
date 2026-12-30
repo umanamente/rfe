@@ -85,7 +85,7 @@ function choices(problem = '') {
   packs().forEach(b => { b.hidden = !here.includes(b); b.setAttribute('aria-pressed', b.dataset.pack === look); });
   $('.packs').hidden = here.length < 2;
   const chosen = here.find(b => b.dataset.pack && b.dataset.pack === look), credit = $('#credit');
-  credit.textContent = problem || (chosen ? `Texture pack by ${chosen.dataset.author}. ` : '');
+  credit.textContent = problem || (chosen ? `By ${chosen.dataset.author}. ` : 'Changes only the look');
   if (chosen && !problem) credit.append(Object.assign(document.createElement('a'), { href: chosen.dataset.pageOf, textContent: 'See the pack' }));
 }
 /** Puts the chosen pack on the machines. A pack is loaded only when somebody chooses it. */
@@ -177,7 +177,7 @@ body.addEventListener('click', e => {
   else if (b.dataset.do) {
     b.dataset.do.split(';').forEach(x => set(...x.split('=')));
     if (!time) setTime(1);
-    const box = $('.case').getBoundingClientRect();
+    const box = $('.screen').getBoundingClientRect();
     if (box.top < 0 || box.top > innerHeight * .6) $('.live').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
   }
   else if (b.id === 'repair') live?.set('repair', 1);
