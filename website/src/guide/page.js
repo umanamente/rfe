@@ -73,6 +73,33 @@ function show(s) {
   if ($('#repair')) $('#repair').hidden = !s.broken;
 }
 
+// The look of the machines stays when the reader opens another demo. This tab remembers it.
+const PACK = 'rfe-pack', offered = b => !b.dataset.pack || b.dataset.demos.split(' ').includes(body.dataset.page);
+let look = '', worn = '';
+try { look = sessionStorage.getItem(PACK) ?? ''; } catch {}
+const packs = () => all('[data-pack]');
+/** Marks the chosen pack and hides those that change nothing in this demo. */
+function choices(problem = '') {
+  const here = packs().filter(offered);
+  if (!packs().some(b => b.dataset.pack === look)) look = '';
+  packs().forEach(b => { b.hidden = !here.includes(b); b.setAttribute('aria-pressed', b.dataset.pack === look); });
+  $('.packs').hidden = here.length < 2;
+  const chosen = here.find(b => b.dataset.pack && b.dataset.pack === look), credit = $('#credit');
+  credit.textContent = problem || (chosen ? `Texture pack by ${chosen.dataset.author}. ` : '');
+  if (chosen && !problem) credit.append(Object.assign(document.createElement('a'), { href: chosen.dataset.pageOf, textContent: 'See the pack' }));
+}
+/** Puts the chosen pack on the machines. A pack is loaded only when somebody chooses it. */
+async function dress() {
+  if (!live || worn === look) return;
+  const wanted = look;
+  $('.packs').setAttribute('aria-busy', 'true');
+  try { await live.pack(wanted && `packs/${wanted}.pack`); worn = wanted; } catch (error) {
+    console.warn(error);
+    if (look === wanted) { look = worn; choices('The pack did not load. Try again.'); }
+  }
+  $('.packs').removeAttribute('aria-busy');
+}
+
 async function start() {
   const page = body.dataset.page, p = pages[page];
   if (!p || start.page === page && !start.again) return;
@@ -82,6 +109,7 @@ async function start() {
   wait.hidden = false;
   try {
     live ??= await (await import(/* @vite-ignore */ `${base}/live/scene.js`)).open($('#scene'), { base: new URL(`${base}/live/`, location), onState: (s, scene) => { if (scene === pages[body.dataset.page].scene) show(s); } /* the scene before can still report */ });
+    await dress();
     await live.change(p);
     if (page !== body.dataset.page) return; // already on the way to another article
     Object.entries(p.defaults).forEach(([k, v]) => set(k, v));
@@ -98,6 +126,7 @@ function mark() {
   all('[data-open]').forEach(a => a.classList.toggle('here', a.dataset.open === body.dataset.page));
   const row = $('.shelf'), here = $('.shelf .here');
   if (here) row.scrollLeft = here.offsetLeft - row.offsetLeft - 60;
+  choices();
 }
 let busy = Promise.resolve();
 // Every article is a page of its own. Moving between them swaps the text and keeps the running scene engine.
@@ -135,6 +164,12 @@ body.addEventListener('click', e => {
   const b = e.target.closest('button, a[data-open]');
   if (!b) return;
   if (b.dataset.open && inGuide) { if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; e.preventDefault(); go(b.dataset.open); }
+  else if (b.dataset.pack !== undefined) {
+    look = b.dataset.pack;
+    try { sessionStorage.setItem(PACK, look); } catch {}
+    choices();
+    busy = busy.then(dress);
+  }
   else if (b.dataset.speed) setTime(+b.dataset.speed);
   else if (b.dataset.v) set(b.parentElement.dataset.name, b.dataset.v);
   else if (b.dataset.pen) set(b.dataset.pen, b.dataset.kind);

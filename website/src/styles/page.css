@@ -46,6 +46,13 @@ body:is([data-page=pullers],[data-page=harvest]) canvas{cursor:pointer}
 :is(.seg,.time)>button:first-of-type{border-radius:var(--r) 0 0 var(--r)}
 :is(.seg,.time)>button:last-of-type{border-radius:0 var(--r) var(--r) 0}
 .desk [aria-pressed=true]{background:var(--on);color:var(--on-ink);border-color:var(--on)}
+.packs{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px;border-top:1px solid var(--line);padding-top:14px}
+.packs[hidden]{display:none}
+.packs>span{margin-right:6px}
+.packs button{border:1px solid var(--line);border-radius:var(--r);background:var(--key);padding:0 14px;font-size:15px;font-weight:500;color:var(--key-ink)}
+.packs[aria-busy] [aria-pressed=true]{opacity:.6;cursor:progress}
+.packs p{margin:0 0 0 8px}
+.packs a{color:inherit}
 .adds{gap:5px}
 .adds span{font-size:15px;margin-right:4px}
 .adds button{padding:3px;border-radius:var(--r);width:48px;height:44px;display:grid;place-items:center}
@@ -164,6 +171,7 @@ main{max-width:1180px;margin:auto;padding:12px var(--gap) 60px}
  main{padding-inline:12px}.case{padding:10px}.desk{padding:14px 4px 6px}
  
 }
+ @media(max-width:700px){.packs>span{flex:0 0 100%}.packs p{margin:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 @media(max-width:700px){

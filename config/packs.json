@@ -1,0 +1,11 @@
+[
+  {
+    "id": "classic",
+    "name": "Classic Look",
+    "author": "umanamente",
+    "page": "https://github.com/umanamente/rfe-classic-look",
+    "repository": "https://github.com/umanamente/rfe-classic-look",
+    "revision": "a0a05e38cfac165bfa295f21ae3c40eabb11e504",
+    "license": "MIT"
+  }
+]

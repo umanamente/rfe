@@ -36,6 +36,16 @@ Follow the [repository setup](../README.md#build-a-local-preview), then run `npm
 
 An article has four parts: `<header>`, `<controls>`, `<hint>` and `<article>`. A link to another article is `<a href="#belts">`.
 
+## Texture packs in the demos
+
+The row "Machine look" below a scene shows the machines in a texture pack. [packs.json](../config/packs.json) lists the approved packs. Each one has a fixed revision, so a later change of its author is not shown before we approve it too.
+
+1. Look at a pack: `npm run packs -- try <folder or address>`, then `npm run dev`. The pack stands in the demos as a trial, and the command prints the mistakes that the mod finds. Build the scenes once before that with `npm run live`.
+2. Approve it: `npm run packs -- add <address> <license>`. The same command later takes the newest revision of the pack.
+3. Build the scenes again with `npm run live` and commit `config/packs.json`.
+
+The site publishes the files of the pack, so the pack needs a license that allows it, or the permission of its author, and a license file. The credits page shows this license. A demo offers only the packs that change something in it. A browser loads a pack when somebody chooses it.
+
 The articles take their numbers from the mod. `{{PRF_Sprinkler_I.power}}` becomes "250 W". `tools/numbers.mjs` holds the fields, the formats such as `|word` and `|percent`, and the places in the C# code with numbers of their own. The build stops and names the article when a field is missing. `node tools/guide.mjs --list` shows the numbers written by hand. They describe the scenes, the base game or other mods.
 
 The close views of the drills use the mod's vector artwork in twice the size. `tools/drills.py` needs `pip install resvg-py==0.5.0`.

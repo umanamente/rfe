@@ -5,8 +5,9 @@ import { basename, join } from 'node:path';
 import { build } from 'rfe-pack-studio/live';
 import { catalog, gameTextures } from 'rfe-pack-studio/game-code';
 import sharp from 'sharp';
-import { checkout, posix, root, walk } from './lib.mjs';
-import { portraits } from './portraits.mjs';
+import { checkout, posix, root, save, walk } from './lib.mjs';
+import { packs } from './packs.mjs';
+import { messages, portraits } from './portraits.mjs';
 import { pages as scenes } from '../src/guide/scenes.js';
 
 const { path: mod } = checkout(), output = join(root, 'public/live'), art = join(root, 'scenes/art');
@@ -54,6 +55,10 @@ for (const name of shown) {
   await picture.webp({ quality: 90, alphaQuality: 95 }).toFile(join(output, 'devices', name + '.webp'));
 }
 mkdirSync(join(output, 'scenes'), { recursive: true });
-const { factory, ...articles } = scenes;
-await portraits(output, settings.portraits, articles);
-console.log(`Built the live scenes: ${made.shaders} shaders, ${made.textures} textures, ${shown.size} pictures of devices.`);
+const looks = await packs(mod), { factory, ...articles } = scenes;
+const [machines, said] = await Promise.all([portraits(output, settings.portraits, scenes, Object.keys(articles)), messages(output, looks.map(p => p.id))]);
+// A demo offers only the packs that change something in it.
+for (const [id, { machines: more = [] }] of Object.entries(scenes)) machines[id].push(...more);
+save(join(output, 'packs/demos.json'), JSON.stringify(machines, null, 1) + '\n');
+for (const [id, text] of Object.entries(said)) if (text) console.warn(`The mod says about the pack ${id}:\n${text}`);
+console.log(`Built the live scenes: ${made.shaders} shaders, ${made.textures} textures, ${shown.size} pictures of devices, ${looks.length} packs.`);

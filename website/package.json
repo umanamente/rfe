@@ -15,6 +15,7 @@
     "all": "npm run prepare-mod && npm test && npm run build && npm run check && npm run manifest",
     "manifest": "node tools/manifest.mjs",
     "live": "node tools/build-live.mjs",
+    "packs": "node tools/packs.mjs",
     "texts": "node ../tools/import/sync.mjs --texts"
   },
   "dependencies": {
