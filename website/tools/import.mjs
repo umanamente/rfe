@@ -123,6 +123,8 @@ save(join(generated, 'releases.json'), JSON.stringify(notes.map(({ version, date
 
 // The descriptions for the Steam page of the mod, to copy from /steam/.
 save(join(generated, 'steam.json'), JSON.stringify(descriptions(), null, 1) + '\n');
+// The same for the page of the pack Classic Look, to copy from /steam/classic/.
+save(join(generated, 'steam-classic.json'), JSON.stringify(descriptions('classic'), null, 1) + '\n');
 
 // The translated notes of the newest version, to paste on Steam from /steam/notes/.
 const pasted = JSON.parse(execFileSync('python3', [join(root, 'tools/steam_notes.py'), mod, join(root, '../content/releases')], { encoding: 'utf8' }));

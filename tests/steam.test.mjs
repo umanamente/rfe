@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
-import { descriptions, fill, folders, limit, size } from '../tools/publishing/steam.mjs';
+import { descriptions, fill, folders, limit, pages, size } from '../tools/publishing/steam.mjs';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const config = JSON.parse(read('config/site.json')), site = `${config.site}${config.base}/`;
@@ -15,8 +15,8 @@ test('a line without its text is left out, and a forgotten text stops the build'
   assert.throws(() => fill(template, { a: '1', b: '2', c: '3', d: '4', e: '5' }, 'german'), /does not use: e/);
 });
 
-test('every language opens its own form on Steam', () => {
-  const numbers = descriptions().map(d => d.number);
+for (const page of Object.keys(pages)) test(`every language of the page "${page}" opens its own form on Steam`, () => {
+  const numbers = descriptions(page).map(d => d.number);
   assert.ok(numbers.every(Number.isInteger));
   assert.equal(new Set(numbers).size, numbers.length);
 });
@@ -30,7 +30,18 @@ test('the descriptions have the same languages as the plates', () => {
   assert.deepEqual(files.map(f => f.slice(0, -5)).sort(), languages);
 });
 
-for (const { language, text, size: bytes } of descriptions()) test(`the ${language} description fits, and its links and tags are whole`, () => {
+test('the page of Classic Look has a title and headings that fit in every language', () => {
+  const folder = 'publications/steam-workshop/classic/', files = readdirSync(new URL('../' + folder, import.meta.url)).filter(f => f.endsWith('.json'));
+  assert.deepEqual(files.map(f => f.slice(0, -5)).sort(), Object.keys(pages.classic).sort());
+  const keys = Object.keys(JSON.parse(read(folder + 'english.json')));
+  for (const file of files) {
+    const texts = JSON.parse(read(folder + file));
+    assert.deepEqual(Object.keys(texts), keys, file);
+    assert.equal(texts.title, 'RimFactory Evolved: Classic Look', file);
+  }
+});
+
+for (const page of Object.keys(pages)) for (const { language, text, size: bytes } of descriptions(page)) test(`the ${language} text of the page "${page}" fits, and its links and tags are whole`, () => {
   assert.ok(bytes < limit, `${bytes} bytes, Steam takes less than ${limit}`);
   assert.doesNotMatch(text, /\{\{|\}\}|\r/);
   for (const [, picture] of text.matchAll(/\[img\](.*?)\[\/img\]/g)) {

@@ -1,0 +1,18 @@
+---
+/** The descriptions for the Steam page of the pack Classic Look. For the author only, so nothing links here. */
+import Paste from '../../components/Paste.astro';
+import descriptions from '../../generated/steam-classic.json';
+import Site from '../../layouts/Site.astro';
+
+const item = 3866131066;
+const languages = descriptions.map(({ language, size, ...d }) => ({ ...d, note: `${language} · ${size} of 8000 bytes` }));
+---
+<Site title="Steam descriptions of Classic Look" description="The text of the Steam page of the pack Classic Look in every language, ready to paste." internal>
+  <main id="main">
+    <section class="head"><div>
+      <h1>Steam descriptions of Classic Look</h1>
+      <p class="lead">This page copies the text of <a href={`https://steamcommunity.com/sharedfiles/filedetails/?id=${item}`}>the pack’s page on Steam</a> and opens the form for the same language. You paste and save. The title is the same in every language: RimFactory Evolved: Classic Look.</p>
+    </div></section>
+    <Paste id="classic" address={`https://steamcommunity.com/sharedfiles/itemedittext/?id=${item}&language=`} {languages} />
+  </main>
+</Site>
