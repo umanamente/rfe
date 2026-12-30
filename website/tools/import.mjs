@@ -9,7 +9,7 @@ import { asides } from './asides.mjs';
 import order from '../../config/decision-order.json' with { type: 'json' };
 import { readingOrder } from './decision-order.mjs';
 import { directory } from './directory.mjs';
-import { gameTextures } from './game-code.mjs';
+import { gameTextures } from 'rfe-pack-studio/game-code';
 import * as guide from './guide.mjs';
 import { checkout, config, posix, root, save, walk } from './lib.mjs';
 import { numbers } from './numbers.mjs';

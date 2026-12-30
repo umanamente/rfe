@@ -26,7 +26,7 @@ Follow the [repository setup](../README.md#build-a-local-preview), then run `npm
 | `../content/pages/` | Texts of the front page |
 | `../tools/import/` | Synchronization with the mod, Markdown routes and pictures for the web |
 | `tools/` | Import, numbers, live scenes and checks |
-| `game/` | The live scenes: scenes, artwork and the replacement for the game's classes. `sources.json` lists the mod files |
+| `scenes/` | The live scenes and their artwork. The machines and the replacement for the game's classes come from the library of the [Pack Studio](https://github.com/umanamente/rfe-pack-studio) |
 | `src/decisions/` and `src/styles/panels.css` | Behavior and look of the interactive panels |
 | `src/live/` and `src/guide/` | Scene engine and controls in the browser |
 | `src/layouts/`, `src/pages/`, `src/components/` | Pages. Starlight builds only help and devices |
@@ -35,6 +35,16 @@ Follow the [repository setup](../README.md#build-a-local-preview), then run `npm
 ## Articles and numbers
 
 An article has four parts: `<header>`, `<controls>`, `<hint>` and `<article>`. A link to another article is `<a href="#belts">`.
+
+## Texture packs in the demos
+
+The tabs above a scene show the machines in a texture pack. Each tab has the icon of the pack, `About/ModIcon.png`. [packs.json](../config/packs.json) lists the approved packs. Each one has a fixed revision, so a later change of its author is not shown before we approve it too.
+
+1. Look at a pack: `npm run packs -- try <folder or address>`, then `npm run dev`. The pack stands in the demos as a trial, and the command prints the mistakes that the mod finds. Build the scenes once before that with `npm run live`.
+2. Approve it: `npm run packs -- add <address> <license>`. The same command later takes the newest revision of the pack.
+3. Build the scenes again with `npm run live` and commit `config/packs.json`.
+
+The site publishes the files of the pack, so the pack needs a license that allows it, or the permission of its author, a license file and an icon. The credits page shows this license. A demo offers only the packs that change something in it. A browser loads a pack when somebody chooses it.
 
 The articles take their numbers from the mod. `{{PRF_Sprinkler_I.power}}` becomes "250 W". `tools/numbers.mjs` holds the fields, the formats such as `|word` and `|percent`, and the places in the C# code with numbers of their own. The build stops and names the article when a field is missing. `node tools/guide.mjs --list` shows the numbers written by hand. They describe the scenes, the base game or other mods.
 

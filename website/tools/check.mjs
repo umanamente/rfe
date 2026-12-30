@@ -87,6 +87,25 @@ try {
       expect(await page.locator('.head h1').count() === 1 && await page.locator('[data-part="article"] h2').count() > 0, `${id}: the article is empty`);
       const broken = await page.locator('main img').evaluateAll(async images => (await Promise.all(images.map(i => i.decode().then(() => null, () => i.src)))).filter(Boolean));
       expect(!broken.length, `${id}: missing pictures ${broken}`);
+      // Every pack must load and show its own pictures in the demos that offer it.
+      const shown = await page.locator('.packs button').evaluateAll(buttons => buttons.filter(b => b.checkVisibility()).map(b => b.dataset.pack));
+      if (shown.length) {
+        const settled = () => page.waitForFunction(() => !document.querySelector('.packs').hasAttribute('aria-busy'), null, { timeout: 60000 });
+        await page.locator('[data-speed="0"]').click();
+        const canvas = page.locator('#scene'), before = await canvas.screenshot();
+        for (const pack of [...shown.filter(Boolean), '']) {
+          await page.locator(`.packs [data-pack="${pack}"]`).click();
+          await settled();
+          expect(await page.locator(`.packs [data-pack="${pack}"]`).getAttribute('aria-pressed') === 'true', `${id}: the pack ${pack} did not load`);
+          if (!pack) continue;
+          // The new picture reaches the page a moment after the scene has drawn it.
+          let changed = false;
+          for (let i = 0; i < 20 && !changed; i++) { changed = !before.equals(await canvas.screenshot()); if (!changed) await page.waitForTimeout(250); }
+          expect(changed, `${id}: the pack ${pack} changes nothing`);
+        }
+        await page.locator('[data-speed="1"]').click();
+        report.packs = (report.packs ?? 0) + shown.length - 1;
+      }
       if (['belts', 'drills', 'slaughter'].includes(id)) await page.waitForTimeout(1500); // goods arrive a moment after the scene
       if (['belts', 'drills', 'slaughter'].includes(id)) await page.screenshot({ path: join(reports, `guide-${id}.png`) });
     }

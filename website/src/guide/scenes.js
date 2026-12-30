@@ -4,7 +4,8 @@
 const machines = /^(Industry|SAL3|PRFUi|Misc|Things|Transit|Site\/(Items|Effects|Scenery))(?!.*(Icon|Packed|Preview|ArtistII|Miner|Prime|OverclockedII|Drill|Furnace|MiningShaft|smelter|DeepQuarry))/;
 /**
  * The scene of every article: its place on the map, the ticks it runs before it shows, the pictures it loads and the first
- * state of its controls. `cover` is the part that the catalog shows. */
+ * state of its controls. `cover` is the part that the catalog shows. `machines` adds folders of a pack that the
+ * scene can use, although the build does not see them in its picture. */
 export const pages = {
   // The front page.
   factory: { scene: 'factory', view: { x: 14, z: 6.9, width: 27.6, height: 13.4, focus: 14 }, warm: 2400, preload: /^(Industry(?!\/(?:DeepQuarry_mkIII|[Aa]qua|ArtPrinter|Fueling))|SAL3|Storage|Drones|Transit|Common|Things|Misc|Site\/(Items|Effects|Scenery))/,
@@ -64,7 +65,8 @@ export const pages = {
   breakers: { scene: 'breakers', view: { x: 11, z: 6, width: 21.6, height: 11.8, focus: 10 }, warm: 60, preload: /^(Common|Industry|Site\/(Effects|Scenery|People))/,
     looks: [, { x: 7.6, z: 5.6, width: 6, height: 4.4 }, { x: 18.6, z: 5.6, width: 6, height: 4.4 }],
     defaults: { level: 45, help: 1, faults: 1, look: 0 } },
-  wagons: { scene: 'wagons', view: { x: 14.9, z: 8, width: 29, height: 15.6, focus: 9 }, cover: { x: 8, z: 8, width: 13 }, warm: 60, preload: /^(Common|Storage|Wagons|Site\/(Effects|Scenery|People|Items\/(Steel|Wood|Blocks)))/,
+  // A wagon is a model, so its pictures are not in the scene before a pack brings them.
+  wagons: { scene: 'wagons', machines: ['Platform', 'Courier', 'Caravan'], view: { x: 14.9, z: 8, width: 29, height: 15.6, focus: 9 }, cover: { x: 8, z: 8, width: 13 }, warm: 60, preload: /^(Common|Storage|Wagons|Site\/(Effects|Scenery|People|Items\/(Steel|Wood|Blocks)))/,
     looks: [, { x: 8, z: 7, width: 9, height: 5.4, follow: true }],
     defaults: { model: 1, steer: 0, engine: 0, bay: 0, cutter: 0, auto: 1, look: 0 } },
   recycler: { scene: 'recycler', view: { x: 12, z: 6.9, width: 22, height: 12.2, focus: 8 }, cover: { x: 9.4, z: 6, width: 11 }, warm: 900, preload: /^(Industry\/(Machines|smart|part|Metal|Recycle|Refinery|Parts)|Common|Transit|Site\/(Items\/(Weapon|Apparel|Stone|Steel|Cloth)|Effects|Scenery))/,

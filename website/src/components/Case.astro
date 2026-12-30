@@ -1,7 +1,15 @@
 ---
 /** The panel of a live scene. The controls of the scene go into its slot, and a small screen below says what runs here. */
+import { packs } from '../packs.js';
+
+// Every demo offers the packs that change something in it. page.js shows the right ones when the reader opens another demo.
+const list = [{ id: '', name: 'Evolved', icon: 'devices/PRF_TypeTwoAssembler_I.webp' }, ...packs];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
+<div class="packs" role="group" aria-label="Texture pack" data-pagefind-ignore hidden>
+  <div class="title"><img src={`${base}/live/packs/palette.webp`} alt="" /><div><b>Texture pack</b><p id="credit" aria-live="polite"></p></div></div>
+  <div class="tabs">{list.map(p => <button data-pack={p.id} data-demos={p.demos?.join(' ')} data-author={p.author} data-page-of={p.page} aria-pressed={String(!p.id)}><img src={`${base}/live/${p.icon}`} alt="" />{p.name}{p.trial && ' (trial)'}</button>)}</div>
+</div>
 <div class="case" data-pagefind-ignore>
   <div class="screen">
     <canvas id="scene" tabindex="0"></canvas>

@@ -2,12 +2,17 @@
 import { Content } from '../../../CREDITS.md';
 import { Content as ModCredits } from '../generated/credits.md';
 import licenses from '../generated/licenses.json';
+import { packs } from '../packs.js';
 import Site from '../layouts/Site.astro';
 ---
 <Site title="Credits"><main id="main"><article class="text record">
   <Content />
   <h2>Credits of the mod</h2>
   <ModCredits />
+  {packs.length > 0 && <>
+    <h2>Texture packs in the live demos</h2>
+    {packs.map(p => <><p><a href={p.page}>{p.name}</a> by {p.author}, {p.license}</p><details class="license"><summary>License of {p.name}</summary><pre>{p.text}</pre></details></>)}
+  </>}
   <h2>Licenses</h2>
   {licenses.map(({ name, text }) => <details class="license"><summary>{name}</summary><pre>{text}</pre></details>)}
 </article></main></Site>

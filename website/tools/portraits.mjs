@@ -7,7 +7,8 @@ import { launch, software } from './browser.mjs';
 
 const types = { '.js': 'text/javascript', '.json': 'application/json', '.wasm': 'application/wasm', '.webp': 'image/webp' };
 
-export async function portraits(folder, scenes, pages) {
+/** Serves the folder of the scenes to a browser without a window. `work` gets a function that opens an empty page there. */
+async function visit(folder, work) {
   const server = createServer((request, response) => {
     const path = new URL(request.url, 'http://x').pathname, file = join(folder, path);
     if (path === '/') return response.writeHead(200, { 'content-type': 'text/html' }).end('<!doctype html><canvas>');
@@ -17,8 +18,28 @@ export async function portraits(folder, scenes, pages) {
   await new Promise(done => server.listen(0, '127.0.0.1', done));
   const browser = await launch(software);
   try {
-    const page = await browser.newPage();
-    await page.goto(`http://127.0.0.1:${server.address().port}/`);
+    return await work(async () => {
+      const page = await browser.newPage();
+      await page.goto(`http://127.0.0.1:${server.address().port}/`);
+      return page;
+    });
+  } finally {
+    await browser.close();
+    server.close();
+  }
+}
+
+/** What the mod says about packs that lie ready for the scenes, by their names. */
+export const messages = (folder, packs) => visit(folder, async open => (await open()).evaluate(async packs => {
+  const { stage } = await import('/stage.js'), live = await stage(document.querySelector('canvas'), { base: new URL('/', location), width: 64, height: 64 }), said = {};
+  for (const id of packs) said[id] = await live.pack(`packs/${id}.pack`);
+  return said;
+}, packs));
+
+/** `covers` names the scenes that get a picture. Returns the machines of every scene that a pack can change. */
+export async function portraits(folder, scenes, pages, covers) {
+  return visit(folder, async open => {
+    const page = await open();
     const found = await page.evaluate(async scenes => {
       const { stage } = await import('/stage.js'), all = {};
       const live = await stage(document.querySelector('canvas'), { base: new URL('/', location), width: 640, height: 640, transparent: true });
@@ -29,8 +50,7 @@ export async function portraits(folder, scenes, pages) {
       return all;
     }, scenes);
     // The C# runtime of a page draws on one canvas, so the opaque pictures take a page of their own.
-    const other = await browser.newPage();
-    await other.goto(page.url());
+    const other = await open();
     const views = await other.evaluate(async pages => {
       const { stage } = await import('/stage.js'), all = {};
       const live = await stage(document.querySelector('canvas'), { base: new URL('/', location), width: 960, height: 540 });
@@ -38,18 +58,17 @@ export async function portraits(folder, scenes, pages) {
         await live.change({ scene, view, warm: 0 });
         for (const [name, value] of Object.entries(defaults)) live.set(name, value);
         live.skip(cover.warm ?? Math.max(warm, 600));
-        all[id] = await live.picture({ x: view.focus ?? view.x, z: view.z, width: 15, ...cover });
+        all[id] = { machines: live.machines(), url: await live.picture({ x: view.focus ?? view.x, z: view.z, width: 15, ...cover }) };
       }
       return all;
     }, pages);
-    for (const [id, url] of Object.entries(views)) {
+    for (const id of covers) {
+      const { url } = views[id];
       const view = Buffer.from(url.split(',')[1], 'base64');
       await sharp(view).resize(640, 360).webp({ quality: 82 }).toFile(join(folder, 'scenes', id + '.webp'));
       await sharp(view).flatten().jpeg({ quality: 84 }).toFile(join(folder, 'scenes', id + '.jpg')); // for link previews, which do not all read WebP
     }
     for (const [name, url] of Object.entries(found)) await sharp(Buffer.from(url.split(',')[1], 'base64')).resize(320, 320).webp({ quality: 90, alphaQuality: 95 }).toFile(join(folder, 'devices', name + '.webp'));
-  } finally {
-    await browser.close();
-    server.close();
-  }
+    return Object.fromEntries(Object.entries(views).map(([id, { machines }]) => [id, machines]));
+  });
 }
