@@ -147,7 +147,8 @@ internal sealed class SteleScene() : Scene(21, 12)
         }
         string sheet = "Site/Scenery/Sheet" + name["RFE".Length..];
         // A light wind moves the cloth, and a guest who comes close sees gold light under it.
-        float y = Veil.AltitudeFor() + .004f, wind = .008f * MathF.Sin(Now * .03f + i * 1.7f), w = 1.875f * (1 + wind), h = 1.875f * (1 - wind * .5f);
+        // The mod draws the top of a work a second time just below the items, so the sheet lies there too, under the dust.
+        float y = AltitudeLayer.Item.AltitudeFor(-1) + .004f, wind = .008f * MathF.Sin(Now * .03f + i * 1.7f), w = 1.875f * (1 + wind), h = 1.875f * (1 - wind * .5f);
         Frame.Sprite("Site/Effects/Glow", x, z - .4f, AltitudeLayer.Building.AltitudeFor() + .01f, 2.6f, 1.7f, 0, new(1, .82f, .36f), open * (.6f + .3f * flame));
         // A solid copy below keeps the shadows and the work itself under the sheet.
         Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new(x, y, z), Quaternion.identity, new(w, 1, h)), MaterialPool.MatFrom(sheet, ShaderDatabase.Cutout), 0);
