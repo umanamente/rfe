@@ -14,8 +14,8 @@
   ],
   "mod": {
     "path": "../../RimFactoryEvolved",
-    "revision": "bf25b28173fca3508c96d400d5cc24fe584eb284",
-    "version": "1.3.0",
+    "revision": "128a5ee69b7301bc187e6afc983ee9bdce7df6fb",
+    "version": "1.4.0",
     "game": "1.7",
     "repository": "https://github.com/umanamente/rimfactory-evolved",
     "public": true,
