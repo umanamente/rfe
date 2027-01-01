@@ -2,6 +2,12 @@
 
 One static site made of three parts: the guide with live scenes, the illustrated decisions, and the help and device pages. Pages ask search engines not to index them while `indexed` in [site.json](../config/site.json) is `false`.
 
+## Tested mods
+
+The [compatibility page](https://umanamente.github.io/rfe/help/compatibility/#tested-mods) reads `Docs/Gamers/Compatibility/mods.json` from the mod revision selected for the site. Add runs in that repository. The importer replaces the GitHub table with searchable entries and keeps the rest of the guide. The first catalog is pinned separately for releases that predate the file. The release copy takes precedence as soon as one exists.
+
+The latest check determines the filters. Previous checks remain in the details. A game or Evolved version change, or an observed newer Workshop manifest, flags the result for review. The site does not query Steam.
+
 ## Build
 
 Follow the [repository setup](../README.md#build-a-local-preview), then run `npm run all` here. It does these steps, which also work one at a time:

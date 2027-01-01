@@ -8,6 +8,7 @@ import { libraryMedia } from '../../tools/import/documentation/media.mjs';
 import { asides } from './asides.mjs';
 import order from '../../config/decision-order.json' with { type: 'json' };
 import { readingOrder } from './decision-order.mjs';
+import { compatibility, withoutTable } from './compatibility.mjs';
 import { directory } from './directory.mjs';
 import { gameTextures } from 'rfe-pack-studio/game-code';
 import * as guide from './guide.mjs';
@@ -34,6 +35,7 @@ const media = libraryMedia({ promo: dirname(root), mod, output: join(root, 'publ
 const open = config.mod.public;
 const files = new Set([...walk(join(mod, 'Docs'))].map(f => posix(mod, f)));
 const url = kind => `${config.mod.repository}/${kind}/${revision}`;
+save(join(generated, 'tested-mods.json'), JSON.stringify(await compatibility(mod), null, 1) + '\n');
 const devices = JSON.parse(readFileSync(join(mod, 'Docs/Gamers/Devices/devices.json'), 'utf8'));
 const panels = decisionPanels(dirname(root), config.base);
 const described = new Map(), pages = [];
@@ -45,7 +47,7 @@ for (const file of files) {
   const page = route(file);
   if (!page || page === 'devices') continue;
   const { fields, title, summary, body } = parse(readFileSync(own.has(file) ? join(root, '..', own.get(file)) : join(mod, file), 'utf8'));
-  const linked = links(body, file, files, '@@', media.resolve, config.base);
+  const linked = links(page === 'help/compatibility' ? withoutTable(body) : body, file, files, '@@', media.resolve, config.base);
   const text = open ? linked.replace(/@@\/(blob|tree)/g, (_, kind) => url(kind)) : unlink(unlink(linked, '@@'), config.mod.repository);
   const intro = summary ?? /^[A-Z“"][^\n]+$/m.exec(text)?.[0].replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*`]/g, '');
   if (fields.defName) described.set(fields.defName, { ...fields, page, description: intro });

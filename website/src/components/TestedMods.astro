@@ -1,0 +1,169 @@
+---
+import mods from '../generated/tested-mods.json';
+import build from '../generated/build.json';
+import { result, statuses } from '../compatibility.mjs';
+
+const rows = mods.map(mod => result(mod, build));
+const categories = [...new Set(rows.map(row => row.category).filter(Boolean))].sort();
+const versions = [...new Set(rows.map(row => row.game).filter(Boolean))].sort().reverse();
+const title = (text: string) => text[0].toUpperCase() + text.slice(1);
+---
+<section class="tested not-content" id="tested-mods" aria-labelledby="tested-title">
+  <h2 id="tested-title">Tested mods</h2>
+  <p>Choose a mod to see what worked, what failed and which versions we tested.
+    Leave Project RimFactory Revived disabled.</p>
+  <mod-catalog>
+    <form hidden data-pagefind-ignore>
+      <label>Find a mod<input type="search" name="q" placeholder="Name or ID" /></label>
+      <label>Result<select name="status">
+        <option value="">All results</option>
+        {Object.entries(statuses).filter(([key]) => rows.some(row => row.status === key))
+          .map(([key, label]) => <option value={key}>{label}</option>)}
+      </select></label>
+      <label>Category<select name="category">
+        <option value="">All categories</option>
+        {categories.map(c => <option value={c}>{title(c)}</option>)}
+      </select></label>
+      <label>RimWorld<select name="game">
+        <option value="">All</option>
+        {versions.map(v => <option>{v}</option>)}
+      </select></label>
+      <div class="counter"><output aria-live="polite">{rows.length} mods</output><button type="reset">Reset filters</button></div>
+    </form>
+    <div class="grid head" aria-hidden="true" data-pagefind-ignore>
+      <span>Workshop mod</span><span>Latest result</span><span>Mod version</span><span>Evolved</span><span>Tested (UTC)</span>
+    </div>
+    {rows.map(m => (
+      <details class="row" id={'mod-' + m.workshopId} data-text={m.search} data-status={m.status}
+        data-category={m.category} data-game={m.game}>
+        <summary class="grid">
+          <span class="name">{m.name}</span>
+          <span><span class="status"><i></i>{statuses[m.status]}</span>
+            {m.latest?.featureIncluded && <small>Feature included</small>}
+            {m.warning && <small>{m.warning}</small>}
+          </span>
+          <span><b>Version </b>{m.latest ? m.latest.modVersion ?? 'Unlisted' : '—'}</span>
+          <span><b>Evolved </b>{m.latest?.rfeVersion ?? '—'}</span>
+          <span><b>Tested </b>{m.latest ? <time datetime={m.latest.testedAt}>{m.latest.testedAt}</time> : '—'}</span>
+        </summary>
+        <div class="entry">
+          <div class="links"><a href={m.steamUrl}>Steam Workshop ↗</a>
+            {m.sourceUrl && <a href={m.sourceUrl}>Source code ↗</a>}
+            <code>{m.packageId}</code>
+          </div>
+          {m.description && <p>{m.description}</p>}
+          <p class="meta">{[m.category && title(m.category), m.relationship && title(m.relationship), m.author].filter(Boolean).join(' · ')}</p>
+          {[...m.tests].reverse().map((test, index) => (
+            <section class="run">
+              {index > 0 && <h3>{test.testedAt} · {statuses[test.status]}{test.featureIncluded && " · Feature included"}</h3>}
+              {test.limitations?.length > 0 && <div class="limits">{test.limitations.map(note => <p>{note}</p>)}</div>}
+              {test.patch && <p><strong>Patch needed. </strong>{test.patch.description}
+                {test.patch.url && <a href={test.patch.url}> Get patch ↗</a>}</p>}
+              {test.issueUrl && <a href={test.issueUrl}>Issue tracker ↗</a>}
+              <h4>What we checked</h4>
+              <ul>{test.testedFeatures.map(feature => <li>{feature}</li>)}</ul>
+              <dl>
+                <dt>Builds</dt><dd>RimWorld {test.rimWorldVersion} · Evolved {test.rfeVersion} · {test.modVersion ? 'Mod ' + test.modVersion : 'Mod version unlisted'}</dd>
+                <dt>Steam manifest</dt><dd>{test.workshopManifestId}</dd>
+                <dt>Test</dt><dd>{title(test.testMethod)} · {test.dlcs.length ? test.dlcs.join(', ') : 'Core without DLC'}</dd>
+                {test.loadOrder && <><dt>Loaded</dt><dd>{test.loadOrder === 'after_rfe' ? 'After' : 'Before'} Evolved</dd></>}
+                {test.dependencies?.length > 0 && <><dt>Also enabled</dt><dd>{test.dependencies.map((dep, i) =>
+                  <>{i > 0 && ', '}{dep.steamUrl ? <a href={dep.steamUrl}>{dep.name}</a> : dep.name} {dep.version}</>)}</dd></>}
+              </dl>
+              {test.notes && <p>{test.notes}</p>}
+            </section>
+          ))}
+        </div>
+      </details>
+    ))}
+    <p hidden data-empty>No mods match these filters. Try another name or reset the filters.</p>
+  </mod-catalog>
+  <p class="note">Results apply to the features and builds listed. If a mod has no version number, use the Steam manifest in its details to identify the tested build.</p>
+</section>
+<script>
+  class ModCatalog extends HTMLElement {
+    connectedCallback() {
+      const form = this.querySelector('form')!;
+      const rows = [...this.querySelectorAll<HTMLDetailsElement>('details.row')];
+      const output = form.querySelector('output')!;
+      const empty = this.querySelector<HTMLElement>('[data-empty]')!;
+      const update = () => {
+        const data = new FormData(form);
+        const words = String(data.get('q')).toLowerCase().split(/\s+/).filter(Boolean);
+        let count = 0;
+        for (const row of rows) {
+          row.hidden = !words.every(word => row.dataset.text!.includes(word)) ||
+            ['status', 'category', 'game'].some(k => data.get(k) && data.get(k) !== row.dataset[k]);
+          if (!row.hidden) count++;
+        }
+        output.value = count + ' of ' + rows.length + ' mods';
+        empty.hidden = count > 0;
+      };
+      form.addEventListener('input', update);
+      form.addEventListener('reset', () => setTimeout(update, 0));
+      form.addEventListener('submit', e => e.preventDefault());
+      form.hidden = false;
+      update();
+      const target = rows.find(row => '#' + row.id === location.hash);
+      if (target) target.open = true;
+    }
+  }
+  customElements.define('mod-catalog', ModCatalog);
+</script>
+<style>
+  .tested { --line: var(--sl-color-gray-5); margin: 1.4rem 0; }
+  .tested h2 { font-size: var(--sl-text-xl); margin-bottom: .4rem; }
+  .tested p { margin: .35rem 0; }
+  mod-catalog { display: block; margin: 1rem 0 .5rem; font-size: var(--sl-text-sm); }
+  [hidden] { display: none !important; }
+  form { display: grid; grid-template-columns: minmax(10rem,1fr) auto auto auto; gap: .5rem .75rem; }
+  label { display: grid; gap: .2rem; font-weight: 600; }
+  input, select { width: 100%; min-width: 0; font: inherit; font-weight: 400; padding: .4rem .55rem; min-height: 2.6rem;
+    background: var(--sl-color-bg); color: var(--sl-color-white); border: 1px solid var(--sl-color-gray-4); border-radius: .35rem; }
+  .counter, .links { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
+  .counter { grid-column: 1 / -1; margin-bottom: .3rem; }
+  button { background: none; border: 0; padding: .3rem 0; cursor: pointer; font: inherit; }
+  button, .entry a { color: var(--sl-color-text-accent); text-decoration: underline; text-underline-offset: .2em; }
+  .grid { display: grid; grid-template-columns: minmax(0,1fr) 10rem 5.6rem 4.2rem 6rem 1rem; gap: .55rem;
+    align-items: center; padding: .78rem .7rem; overflow-wrap: anywhere; }
+  .head { background: var(--sl-color-gray-6); font-size: .8rem; font-weight: 600; border-radius: .4rem .4rem 0 0; }
+  .row { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover, .row[open] summary { background: var(--sl-color-gray-6); }
+  summary::after { content: ''; width: .5rem; height: .5rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .row[open] summary::after { transform: rotate(225deg); }
+  .name, h3, h4 { color: var(--sl-color-white); font-weight: 600; }
+  summary b { display: none; }
+  .status { display: inline-flex; gap: .45rem; align-items: center; font-weight: 600; }
+  .status i { display: block; width: .6rem; height: .6rem; border-radius: 50%; background: var(--sl-color-gray-3); }
+  [data-status=compatible] i { background: #219869; }
+  [data-status=patch_required] i, [data-status=limited] i { background: #df8a27; }
+  [data-status=incompatible] i { background: #d55c50; }
+  small { display: block; margin-left: 1rem; font-size: .8rem; }
+  .entry { padding: .75rem 1rem 1.1rem; overflow-wrap: anywhere; }
+  .meta, .note { color: var(--sl-color-gray-2); font-size: var(--sl-text-sm); }
+  .limits { margin-top: .75rem; padding: .05rem .75rem; border-left: 3px solid var(--sl-color-accent); }
+  .entry h4 { font-size: 1em; margin-top: .75rem; }
+  ul { margin: .25rem 0; padding-left: 1.25rem; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: .15rem 1rem; margin: .8rem 0 0; }
+  dt { font-weight: 600; }
+  dd { margin: 0; }
+  .run + .run { margin-top: 1rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+  .tested { container-type: inline-size; }
+  @container (max-width: 44rem) {
+    .head { display: none; }
+    form { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+    label { min-width: 0; }
+    .row { border-top: 1px solid var(--line); border-bottom: 0; }
+    summary.grid { display: flex; position: relative; flex-wrap: wrap; padding: .85rem 1.5rem .85rem .15rem; gap: .25rem .7rem; }
+    summary b { display: inline; font-weight: 500; }
+    summary .name, summary > span:nth-child(2) { width: 100%; font-size: .95rem; }
+    summary > span:nth-child(n+3) { font-size: .8rem; }
+    summary::after { position: absolute; top: 1.2rem; right: .5rem; }
+    .entry { padding: .5rem .2rem 1rem; }
+    dl { grid-template-columns: 1fr; }
+    dt { margin-top: .35rem; }
+    .links code { font-size: .78rem; }
+  }
+</style>
