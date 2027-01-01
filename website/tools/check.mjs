@@ -229,6 +229,20 @@ try {
   await page.goto(origin + 'help/');
   expect(await page.evaluate(() => document.documentElement.dataset.theme) === 'dark', 'Help pages do not keep the color scheme');
   await page.screenshot({ path: join(reports, 'help-dark.png') });
+  await page.goto(origin + 'help/compatibility/');
+  const mods = page.locator('mod-catalog');
+  const entries = data('tested-mods.json');
+  const listedMods = mods.locator('details:visible');
+  expect(await listedMods.count() === entries.length, 'Missing compatibility entries');
+  await mods.locator('input').fill(entries[0].workshopId);
+  await mods.locator('#mod-' + entries[0].workshopId + ' summary').click();
+  expect(await mods.locator('details[open] .links a').first().getAttribute('href') === entries[0].steamUrl,
+    'Wrong Workshop link for a tested mod');
+  await mods.locator('input').fill('no such mod 0000000000000000000000');
+  expect(await mods.locator('[data-empty]').isVisible(), 'Missing empty filter result');
+  await mods.locator('button[type=reset]').click();
+  await mods.locator('[data-empty]').waitFor({ state: 'hidden' });
+  expect(await listedMods.count() === entries.length, 'Reset lost compatibility entries');
   await page.goto(origin + 'devices/?q=turntable');
   expect(await page.locator('device-catalog li:visible').count() === 3, 'The catalog should list three turntables');
   const without = data('catalog.json').filter(d => !d.guide).map(d => d.defName);
@@ -261,7 +275,7 @@ try {
 
   // Phone layout.
   const phone = await open({ viewport: { width: 375, height: 800 }, reducedMotion: 'reduce' });
-  for (const path of ['', 'guide/', 'guide/belts/', 'decisions/', 'history/', 'credits/', 'help/', 'help/troubleshooting/', 'devices/', 'devices/logistics/conveyors/prf-conveyor-simple-i/', 'releases/', 'trailer/', 'steam/', 'steam/notes/', ...[...translated.keys()].map(f => f.replace('index.html', ''))]) {
+  for (const path of ['', 'guide/', 'guide/belts/', 'decisions/', 'history/', 'credits/', 'help/', 'help/compatibility/', 'help/troubleshooting/', 'devices/', 'devices/logistics/conveyors/prf-conveyor-simple-i/', 'releases/', 'trailer/', 'steam/', 'steam/notes/', ...[...translated.keys()].map(f => f.replace('index.html', ''))]) {
     await phone.goto(origin + path);
     const extra = await wide(phone);
     expect(extra <= 0, `${path || 'home'}: ${extra}px too wide for a phone`);
