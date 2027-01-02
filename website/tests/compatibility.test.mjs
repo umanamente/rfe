@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { result } from '../src/compatibility.mjs';
-import { catalog, withoutTable } from '../tools/compatibility.mjs';
+import { catalog, present, withoutTable } from '../tools/compatibility.mjs';
 
 const build = { game: '1.7', version: '1.4.0' };
 const mod = { name: 'One', packageId: 'demo.one', workshopId: '19',
@@ -28,7 +28,11 @@ test('keep previous checks and flag a different game, release or Workshop build 
   assert.equal(row.tests[0].status, 'compatible');
   assert.equal(result(history, { ...build, game: '1.8' }).warning, 'Older game version');
   assert.equal(result(history, { ...build, version: '1.5.0' }).warning, 'Retest needed');
-  assert.equal(result({ ...history, latestManifestId: '755245089483905289' }, build).warning, 'Retest needed');
+  assert.equal(result({ ...history, latestManifestId: '755245089483905289' }, build).warning, 'New build on Steam since this test');
+  assert.equal(result({ ...history, latestManifestId: history.tests.at(-1).workshopManifestId }, build).warning, '');
+  assert.equal(result(history, build).check, 'feature');
+  assert.equal(result({ ...history, tests: [{ ...history.tests.at(-1), coverage: 'smoke' }] }, build).check, 'smoke');
+  assert.throws(() => result({ ...history, tests: [{ ...history.tests.at(-1), coverage: 'guess' }] }, build), /kind of check/);
 });
 
 test('reject duplicate Workshop listings and links to another listing', () => {
@@ -42,4 +46,14 @@ test('keep old guides intact and substitute the interactive list once the guide 
   assert.equal(withoutTable(next), next);
   assert.equal(withoutTable('Intro\n\n' + table + next), 'Intro\n\n' + next);
   assert.equal(withoutTable('Intro\n\n' + table), 'Intro\n\n');
+});
+
+test('the present build on Steam is added when Steam names one', async () => {
+  const other = { ...mod, workshopId: '20', steamUrl: mod.steamUrl.replace('19', '20') };
+  const asked = [];
+  const mods = await present([mod, other], async ids => { asked.push(ids); return { 19: '7' }; });
+  assert.deepEqual(asked, [['19', '20']]);
+  assert.equal(mods[0].latestManifestId, '7');
+  assert.equal('latestManifestId' in mods[1], false);
+  assert.deepEqual(await present([], () => assert.fail('Nothing to ask')), []);
 });
