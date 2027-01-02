@@ -6,7 +6,7 @@ One static site made of three parts: the guide with live scenes, the illustrated
 
 The [compatibility page](https://umanamente.github.io/rfe/help/compatibility/#tested-mods) reads `Docs/Gamers/Compatibility/mods.json` from the mod revision selected for the site. Add runs in that repository. The importer replaces the GitHub table with searchable entries and keeps the rest of the guide. The first catalog is pinned separately for releases that predate the file. The release copy takes precedence as soon as one exists.
 
-The latest check determines the filters. Previous checks remain in the details. A game or Evolved version change, or an observed newer Workshop manifest, flags the result for review. The site does not query Steam.
+The latest check determines the filters. Previous checks remain in the details. A game or Evolved version change flags the result for review. While it imports the list, the build asks Steam once for the present build of every mod and marks a mod whose build is newer than the tested one. Without an answer from Steam the site is built without these marks. The column "Checked by" tells a scenario that used the features of the mod from the general check of loading and saving (`coverage` in the list).
 
 ## Build
 
